@@ -6,7 +6,6 @@ Key reference information for xLights.
 * Video Reference: [http://videos.xlights.org]
 * Forum: [http://nutcracker123.com/forum/]
 * Online Manual: [https://manual.xlights.org/ Website]
-* PDF Manual (dated): [http://xlights.org/xLights_User_Manual.pdf PDF Manual]
 * Zoom.us Free Help Line: [https://zoom.us/j/175801909?pwd=&status=success Zoom Room]
 ::Formal calls are held:
 ::* United States - Wednesday 7pm-Late Eastern
