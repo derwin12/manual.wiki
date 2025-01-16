@@ -8,6 +8,6 @@ Key reference information for xLights.
 * Online Manual: [https://manual.xlights.org/ Website]
 * Zoom.us Free Help Line: [https://zoom.us/j/175801909?pwd=&status=success Zoom Room]
 ::Formal calls are held:
-::* United States - Wednesday 8pm-Late Eastern - All other times open 24/7 --- Just jibberish chat about lights
+::* United States - Wednesday 8pm-Late Eastern 
 ::* Australia - Friday 7pm-Late Eastern
-::Informally the room is used at random times and posts to facebook are commonly used to ask for assistance in the zoom room.
+::Informally the room is open 24/7 and posts to facebook are commonly used to ask for assistance in the zoom room.
