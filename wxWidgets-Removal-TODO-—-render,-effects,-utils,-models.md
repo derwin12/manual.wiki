@@ -32,16 +32,18 @@ Currently `SequenceMedia` manages image caching/embedding (`ImageCacheEntry`). E
 
 **What this replaces:** Every effect that currently does `IsFileInShowDir(xLightsFrame::CurrentDir, filename)` or resolves files via `FixFile()` would instead go through `SequenceMedia` to locate/cache/embed the file.
 
-**Media types to support:**
+**Media types to support (sequence-level, via SequenceMedia):**
 | Type | Used by |
 |------|---------|
-| Images (png, jpg, gif, webp) | PicturesEffect, FacesEffect, ImageModel, ImageObject |
+| Images (png, jpg, gif, webp) | PicturesEffect |
 | Videos | VideoEffect |
 | Shaders (.fs) | ShaderEffect |
 | SVGs | ShapeEffect, RippleEffect, VUMeterEffect, SketchEffect |
 | Glediator files | GlediatorEffect |
 | Text files | TextEffect (text from file) |
-| Mesh files (obj, 3ds) | MeshObject |
+
+**Model-level media (NOT sequence-specific, not via SequenceMedia):**
+Images/meshes for models (ImageModel, ImageObject, MeshObject) and face definition images (FacesEffect) are tied to the model, not the sequence. These need file resolution at model loading time rather than through SequenceMedia. The same show-dir/media-dir path resolution and copy/embed enforcement should apply, but handled by the model loading layer instead.
 
 **Architecture:**
 - Generalize `ImageCacheEntry` or add parallel cache entry types for non-image media (videos, shaders, etc. don't need the same pixel caching but do need path resolution and embedding).
