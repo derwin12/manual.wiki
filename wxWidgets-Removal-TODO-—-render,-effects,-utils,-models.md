@@ -11,7 +11,7 @@ Nearly every directory references `xLightsFrame` for:
 - **`CleanupFileLocations(xLightsFrame* frame)`** — used in BaseObject, Model, and ~12 effects. The frame is used to access the show directory and call file-move helpers. **Fix:** Replace with an interface/context object that provides show dir, media dirs, and file-move capability without coupling to the UI frame.
 - **`xLightsFrame::CurrentDir`** — static member accessed from effects (Faces, Glediator, Pictures, Ripple, Shape, Sketch, Video, VUMeter) and models (ImageModel, ImageObject, MeshObject). **Fix:** Route all media/extra file access through `SequenceMedia` (see 1e below).
 - **`xLightsFrame::CurrentSeqXmlFile`** — accessed from RenderBuffer.cpp and ValueCurve.cpp. **Fix:** Pass sequence file reference through render context.
-- **`xLightsApp::GetFrame()`** — called from EffectLayer.cpp, Effect.cpp, RenderCache.cpp, BaseObject.cpp, ModelScreenLocation.cpp, Model.cpp. **Fix:** Replace with dependency injection or a non-UI service locator.
+- **`xLightsApp::GetFrame()`** — called from EffectLayer.cpp, Effect.cpp, RenderableEffect.cpp (`adjustSettings` for SubModel buffer style migration), RenderCache.cpp, BaseObject.cpp, ModelScreenLocation.cpp, Model.cpp. **Fix:** Replace with dependency injection or a non-UI service locator.
 - **`xLightsFrame::IsCheckSequenceOptionDisabled()`** — called from SketchEffect.cpp, CustomModel.cpp. **Fix:** Pass config/options through context.
 - **`xLightsFrame::FindNode()`** — called from FacesEffect.cpp. **Fix:** Move to a utility function.
 
@@ -20,46 +20,30 @@ Nearly every directory references `xLightsFrame` for:
 - Key hotspots: ip_utils.cpp, Curl.cpp/h, MultiPointModel.cpp, ShaderEffect.cpp, ShapeEffect.cpp, TextEffect.cpp, MetalSpiralsEffect.mm.
 - Use `std::format` or `fmt::format` instead of `wxString::Format`.
 
-### 1c. `wxLogNull` suppression
-- Used in PicturesEffect.cpp, FacesEffect.cpp, SketchEffect.cpp. **Fix:** Remove from the effect files, but first verify that `wxLogNull` exists in the UI layer where wxImages are loaded from files. If not, add it there before removing it from the effect layer.
+### 1c. `wxLogNull` suppression — DONE
+- ~~Used in PicturesEffect.cpp, FacesEffect.cpp, SketchEffect.cpp.~~ Removed. `wxLogNull` already exists in `ui/wxUtilities.cpp` (lines 228, 559) where wxImages are loaded from files.
 
 ### 1d. `ui/wxUtilities.h` includes
-- Included from: RenderBuffer.cpp, Render.cpp, SequenceFile.cpp, SequenceElements.cpp, SequenceMedia.cpp, DataLayer.cpp, TextEffect.cpp, SketchEffect.cpp, ShapeEffect.cpp, plus several model files.
-- **Fix:** Audit what's actually used from wxUtilities in each file and provide non-wx alternatives.
+- **Removed from (DONE):** DataLayer.cpp, PicturesEffect.cpp, FacesEffect.cpp, SketchEffect.cpp, ShapeEffect.cpp, TextEffect.cpp. These files only used wxString wrapper overloads of `IsFileInShowDir`/`FixFile`/`MakeRelativeFile` — switched to std::string versions from `UtilFunctions.h` by calling `.ToStdString()` on `xLightsFrame::CurrentDir`. Also moved `EffectsGrid::FindOpenLayer` to `Element::FindOpenLayer` so TextEffect.cpp no longer needs `EffectsGrid.h` (which pulled in `wx/wx.h`).
+- **Still included from:** RenderBuffer.cpp (`xlColorToWxColour`), Render.cpp (`ToStdString`, `Split`), SequenceFile.cpp (`DisplayError`, `FixFile`), SequenceElements.cpp (`DisplayError`, `Split`, `FixEffectFileParameter`), SequenceMedia.cpp (`GetExifOrientation`, `ApplyOrientation`), plus model files and remaining effect files (VideoEffect, PianoEffect, GlediatorEffect, ShaderEffect, VUMeterEffect, RippleEffect).
+- **Fix:** These remaining files have deeper wx dependencies (DisplayError with wxWindow*, xlColorToWxColour, GetExifOrientation/ApplyOrientation) that need abstraction interfaces before the include can be removed.
 
-### 1e. Expand `SequenceMedia` to handle all media types
-Currently `SequenceMedia` manages image caching/embedding (`ImageCacheEntry`). Expand it to be the single point of access for **all** media files needed by rendering — images, videos, shaders, text files, SVGs, Glediator files, etc. This eliminates `xLightsFrame::CurrentDir` usage from effects and models.
+### 1e. Expand `SequenceMedia` to handle all media types — DONE
 
-**What this replaces:** Every effect that currently does `IsFileInShowDir(xLightsFrame::CurrentDir, filename)` or resolves files via `FixFile()` would instead go through `SequenceMedia` to locate/cache/embed the file.
-
-**Media types to support (sequence-level, via SequenceMedia):**
-| Type | Used by |
-|------|---------|
-| Images (png, jpg, gif, webp) | PicturesEffect |
-| Videos | VideoEffect |
-| Shaders (.fs) | ShaderEffect |
-| SVGs | ShapeEffect, RippleEffect, VUMeterEffect, SketchEffect |
-| Glediator files | GlediatorEffect |
-| Text files | TextEffect (text from file) |
+**Completed:**
+- `MediaCacheEntry` base class with `MediaType` enum (Image, SVG, Shader, TextFile, BinaryFile, Video)
+- New entry types: `TextMediaCacheEntry`, `SVGMediaCacheEntry`, `ShaderMediaCacheEntry`, `BinaryMediaCacheEntry`, `VideoMediaCacheEntry`
+- `SequenceMedia` expanded with type-specific retrieval (`GetTextFile`, `GetSVG`, `GetShader`, `GetBinaryFile`, `GetVideo`), cross-type queries (`HasMedia`, `GetAllMediaPaths`, `GetMediaCount`), and generalized embed/extract
+- Backward-compatible XML serialization (new element types: `<SVG>`, `<Shader>`, `<TextFile>`, `<BinaryFile>`, `<Video>`)
+- All sequence-level effects migrated: TextEffect, GlediatorEffect, ShapeEffect, RippleEffect, VUMeterEffect, ShaderEffect, VideoEffect, SketchEffect, PicturesEffect
+- `xLightsFrame::CurrentDir` eliminated from all sequence-level media access in effects
+- "Images" tab renamed to "Media" in SeqSettingsDialog
+- ManageMediaPanel updated to display all media types in three-level tree (type → directory → file)
+- Embed/extract/remove work across all types; Video entries disabled for embedding
+- `BulkEditFilePickerCtrl` now enforces media location: prompts to copy, embed, or keep when selecting files outside show/media dirs
 
 **Model-level media (NOT sequence-specific, not via SequenceMedia):**
-Images/meshes for models (ImageModel, ImageObject, MeshObject) and face definition images (FacesEffect) are tied to the model, not the sequence. These need file resolution at model loading time rather than through SequenceMedia. The same show-dir/media-dir path resolution and copy/embed enforcement should apply, but handled by the model loading layer instead.
-
-**Architecture:**
-- Generalize `ImageCacheEntry` or add parallel cache entry types for non-image media (videos, shaders, etc. don't need the same pixel caching but do need path resolution and embedding).
-- `SequenceMedia` resolves files by searching show directory, configured media directories, and embedded data — replacing direct `FixFile()`/`CurrentDir` usage.
-- Effects access media via `RenderBuffer::GetSequenceMedia()` (already exists).
-
-**UI changes:**
-- The "Images" tab in SequenceSettings becomes "Media", grouping entries by type (Images, Videos, Shaders, etc.).
-- When invoked from a specific context (e.g., the PicturesEffect image picker), the media panel filters to show only the relevant type.
-- Embed/extract operations work for all media types, not just images.
-
-**Media location enforcement:**
-- When a user selects a media file from outside the show directory or configured media directories, prompt to either copy it into one of those locations or embed it in the sequence. This is already done for images — extend the same behavior to all media types (videos, shaders, SVGs, meshes, etc.).
-- Effects should only store paths relative to the show/media directories, never absolute paths to arbitrary locations.
-
-**Implementation is similar to the existing embedded image work** — extend the pattern to cover additional file types with appropriate caching strategies per type.
+Images/meshes for models (ImageModel, ImageObject, MeshObject) and face definition images (FacesEffect) are tied to the model, not the sequence. These need file resolution at model loading time rather than through SequenceMedia — still TODO.
 
 ---
 
@@ -98,6 +82,7 @@ The `RenderBuffer` class itself is mostly wx-free. All heavy wx usage (wxImage, 
 - Primarily `xLightsFrame*` parameter dependencies (see 1a above).
 - EffectLayer.cpp calls `xLightsApp::GetFrame()->RenderMainThreadEffects()` and `GetEffectManager()`.
 - Effect.cpp calls `xLightsApp::GetFrame()->GetEffectTextFromWindows()` — this is UI-dependent.
+- `EffectsGrid::FindOpenLayer` was a static method on a UI class that only operated on `Element` data. **DONE:** Moved to `Element::FindOpenLayer()`. `EffectsGrid::FindOpenLayer` now delegates to it. Note: The only non-UI caller was TextEffect's old multi-line text migration code, which has been removed (see 3d).
 
 ### 2e. PixelBuffer.h/cpp
 - `xLightsFrame* frame` member and constructor parameter.
@@ -125,6 +110,7 @@ The `RenderBuffer` class itself is mostly wx-free. All heavy wx usage (wxImage, 
 - wxImage for text rendering cache, wxBitmap conversion
 - `std::unordered_map<CachedTextInfo, wxImage*, ...> textCache`
 - wxFont bitmap access (`font->get_bitmap()`)
+- `ui/wxUtilities.h` include removed; `EffectsGrid.h` include removed (was only needed for `FindOpenLayer`, now on `Element`). Old multi-line text migration code (~150 lines) removed — `adjustSettings` now only fixes file paths.
 - **Fix:** Depends on RenderBuffer text abstraction (2a). Replace wxImage cache with xlImage.
 
 **ShapeEffect.cpp:**
@@ -137,12 +123,25 @@ The `RenderBuffer` class itself is mostly wx-free. All heavy wx usage (wxImage, 
 - **Fix:** Replace with `std::string::find`.
 
 ### 3b. `xLightsFrame::CurrentDir` access (see 1a)
-Files: FacesEffect.cpp, GlediatorEffect.cpp, PicturesEffect.cpp, RippleEffect.cpp, ShapeEffect.cpp, SketchEffect.cpp, VideoEffect.cpp, VUMeterEffect.cpp
+**DONE:** All sequence-level media effects now use SequenceMedia instead of `xLightsFrame::CurrentDir`:
+- PicturesEffect, ShapeEffect, SketchEffect, TextEffect, GlediatorEffect, RippleEffect, VideoEffect, VUMeterEffect, ShaderEffect — all migrated to SequenceMedia (`GetImage`, `GetSVG`, `GetTextFile`, `GetBinaryFile`, `GetVideo`, `GetShader`).
+- Remaining `CurrentDir` references in effects are model-level (FacesEffect `parse_model` for papagayo config, FacesEffect `CheckEffectSettings` for face images) and commented-out debug code (MovingHeadEffect). These are out of scope for SequenceMedia.
 
 ### 3c. `CleanupFileLocations(xLightsFrame*)` (see 1a)
 Files: RenderableEffect.h (base), ShapeEffect, TextEffect, SketchEffect, GlediatorEffect, PicturesEffect, RippleEffect, ShaderEffect, VideoEffect, VUMeterEffect
 
-### 3d. Panel files (LOW PRIORITY — these ARE UI code)
+### 3d. Ancient effect migration code removed — DONE
+Commit 3fd320bd7 removed all pre-2020 `adjustSettings` migration code (~1200 lines). Sequences from before 2020 now prompt the user rather than silently migrating.
+
+**Removed entirely** (no longer override `adjustSettings`): ColorWashEffect, DMXEffect, FireEffect, FireworksEffect, OnEffect, PianoEffect, PinwheelEffect, ShimmerEffect, SnowflakesEffect, TendrilEffect, TreeEffect, WarpEffect.
+
+**Reduced to minimal** (still override `adjustSettings` for post-2020 migrations): TextEffect (file path fixing only), PicturesEffect (checkbox→choice migration), ShaderEffect (file path + param rename), VUMeterEffect (sensitivity default), SketchEffect (trivial — just calls base, could be removed).
+
+**RenderableEffect base `adjustSettings`** still exists with post-2024.05 SubModel buffer style migration that calls `xLightsApp::GetFrame()`. Also removed `RemoveDefaults()` and `AdjustSettingsToBeFitToTime()` helper methods.
+
+**Cleanup opportunity:** RenderableEffect.cpp still includes `FanEffect.h`, `PinwheelEffect.h`, `SpiralsEffect.h` — these were only needed for migration constants and can now be removed.
+
+### 3e. Panel files (LOW PRIORITY — these ARE UI code)
 All *Panel.cpp files are expected to have wx deps. These will remain wx-dependent or be rewritten for the new UI. Not part of this cleanup.
 
 ---
