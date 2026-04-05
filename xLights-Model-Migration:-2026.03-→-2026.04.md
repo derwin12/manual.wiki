@@ -209,6 +209,25 @@ The 2026.04 release includes a **breaking API change** for model XML attributes.
 
 ---
 
+### PolyLineModel
+
+| 2026.03 Attr | 2026.04 Attr | 04 Member Variable | Notes |
+|--------------|--------------|-------------------|-------|
+| `parm1` | `lightsPerNode` | `_lightsPerNode` | Lights per node |
+| `parm2` | `nodesPerString` | `_totalLightCount` | Total light count |
+| `parm3` | `polyStrings` | `_strings` | Number of strings |
+| `DropPattern` | `dropPatternString` | `_dropPatternString` | Drop pattern string |
+| `AlternateNodes` | `alternateNodes` | `_alternateNodes` | Alternate pattern |
+| `ModelHeight` | `modelHeight` | `_height` | Model height |
+| `Seg1-SegN` | `Seg1-SegN` | `_polyLineSizes[]` | Segment sizes (only if !autoDistribute) |
+| `Corner1-CornerN` | `Corner1-CornerN` | `_polyCorner[]` | Corner settings |
+| `PolyNode1-PolyNodeN` | `PolyNode1-PolyNodeN` | `_polyLineSizes[]` | Individual node sizes |
+| `PolySegsExpanded` | `segsExpanded` | `_segsCollapsed` | Segments expanded flag |
+
+**Note:** PolyLineModel uses `PolyPointScreenLocation` for complex multi-point configurations. Segment sizes, corner settings, and individual node sizes are serialized dynamically based on model state.
+
+---
+
 ### StringModel
 
 | 2026.03 Attr | 2026.04 Attr | 04 Member Variable | Notes |
@@ -322,6 +341,27 @@ void BaseSerializingVisitor::Visit(const CircleModel& model) {
 1. Add `CircleCenterPercentAttribute = "centerPercent"` to `XmlNodeKeys.h`
 2. Add `model->SetCenterPercent(...)` to `DeserializeCircle()`
 3. Add `attrs.Add(XmlNodeKeys::CircleCenterPercentAttribute, ...)` to `CircleModel::Visit()`
+
+---
+
+## DMX Models
+
+DMX models **do NOT use the parm1/parm2/parm3 pattern** in either 2026.03 or 2026.04. They use named attributes throughout.
+
+### DMX Models Summary
+
+| Model | 2026.03 Attrs | 2026.04 Attrs | Changes |
+|-------|---------------|---------------|---------|
+| DmxFloodArea | DmxFixture, base DmxModel | DmxFixture, base DmxModel | None |
+| DmxFloodlight | DmxFixture, base DmxModel | DmxFixture, base DmxModel | None |
+| DmxGeneral | DmxFixture, base DmxModel | DmxFixture, base DmxModel | None |
+| DmxMovingHead | DmxFixture, DmxStyle, HideBody, PanMotor, TiltMotor | Same | None |
+| DmxMovingHeadAdv | DmxFixture, PanMotor, TiltMotor, BaseMesh, YokeMesh, HeadMesh | Same | None |
+| DmxServo | DmxFixture, NumServos, Bits16, Brightness, Transparency, Servo/StaticImage/MotionImage | Same | None |
+| DmxServo3d | DmxFixture, NumServos, NumStatic, NumMotion, Bits16, Brightness, Linkage, Servo/StaticMesh/MotionMesh | Same | None |
+| DmxSkull | DmxFixture, DmxEyeBrtChannel, HasJaw/Pan/Tilt/Nod/EyeUD/EyeLR/Color, Bits16, MeshOnly, Orient settings, Servos, Meshes | Same | None |
+
+**Note:** All DMX models have been stable with no parm1/parm2/parm3 migration needed.
 
 ---
 
