@@ -12,8 +12,8 @@ Each pixel contains 3 LED per pixel so there are 3 lights per node.
 
 #Layered Arch
 
-With Layered Arch enabled,  a multi layered arch will be created. 
-The Layers attribute value describe the concentric arches in the model. 
+With Layered Arch enabled,  a multi layered arch will be created. \n
+The Layers attribute value describe the concentric arches in the model. \n
 This will create node count settings for each layer. 
 The sum of the node counts must add up to the number of nodes in the model. 
 'Hollow %' will set the space "under" the arch.
