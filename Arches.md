@@ -10,6 +10,48 @@ The Arch Tilt will tilt the arches "hops" left or right. This is useful for arch
 The example above will contain two arches of 25 pixels each, for a total of 50 pixels. 
 Each pixel contains 3 LED per pixel so there are 3 lights per node.
 
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+#blank
+
+
+
+
 #Layered Arch
 
 With Layered Arch enabled,  a multi layered arch will be created. \n
