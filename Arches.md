@@ -1,4 +1,4 @@
-#Arches Model
+# Arches Model
 The ‘# Arches’ value can be set to the number of arches that the model represents (normally one). 
 Similarly you can set the nodes per arch and lights per node (normally 1). 
 The Arc Degrees determines the portion of a circle's circumference the arches use. 
@@ -84,7 +84,7 @@ Each pixel contains 3 LED per pixel so there are 3 lights per node.
 
 
 
-#Layered Arches
+# Layered Arches
 
 With Layered Arch enabled,  a multi layered arch will be created. \n
 The Layers attribute value describe the concentric arches in the model. \n
