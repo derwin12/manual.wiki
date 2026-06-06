@@ -84,7 +84,7 @@ Each pixel contains 3 LED per pixel so there are 3 lights per node.
 
 
 
-#Layered Archs
+#Layered Arches
 
 With Layered Arch enabled,  a multi layered arch will be created. \n
 The Layers attribute value describe the concentric arches in the model. \n
