@@ -13,7 +13,7 @@ The ‘# Arches’ value can be set to the number of arches that the model repre
 
 The example above will contain two arches of 25 pixels each, for a total of 50 pixels. Each pixel contains 3 LED per pixel so there are 3 lights per node.
 
-### Layered Archs
+### Layered Arches
 <img width="411" height="232" alt="image" src="https://github.com/user-attachments/assets/4b3b0da2-59db-4a12-9d54-3116ec814405" />
 
 
