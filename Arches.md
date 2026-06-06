@@ -1,12 +1,15 @@
 # Arches Model
 
-## Arches Model
-
 The ‘# Arches’ value can be set to the number of arches that the model represents (normally one). Similarly you can set the nodes per arch and lights per node (normally 1). The Arc Degrees determines the portion of a circle's circumference the arches use. 180 degrees mean the arch is half the circumference of a circle and 90 would be one forth circumference of a circle. The Arch Tilt will tilt the arches "hops" left or right. This is useful for arches on a incline.
 
 <img width="645" height="221" alt="image" src="https://github.com/user-attachments/assets/77492b3d-0e3b-4c94-92d1-0a47d99e9b7b" />
 <img width="526" height="305" alt="image" src="https://github.com/user-attachments/assets/b4e6897b-9292-4f53-8c70-b3915d45ff9f" />
 
+<img width="645" height="221" alt="image" src="https://github.com/user-attachments/assets/77492b3d-0e3b-4c94-92d1-0a47d99e9b7b" />
+<img width="526" height="305" alt="image" src="https://github.com/user-attachments/assets/b4e6897b-9292-4f53-8c70-b3915d45ff9f" />
+
+<img width="645" height="221" alt="image" src="https://github.com/user-attachments/assets/77492b3d-0e3b-4c94-92d1-0a47d99e9b7b" />
+<img width="526" height="305" alt="image" src="https://github.com/user-attachments/assets/b4e6897b-9292-4f53-8c70-b3915d45ff9f" />
 
 The example above will contain two arches of 25 pixels each, for a total of 50 pixels. Each pixel contains 3 LED per pixel so there are 3 lights per node.
 
