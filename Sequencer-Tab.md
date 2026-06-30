@@ -4,7 +4,7 @@ The Sequencer tab is where you create and edit your light show sequences.
 Each row represents a model (or model group), and each column represents a time interval.
 Effects are placed in cells to define what each model does at each point in time.
 
-![xLights main window](images/xlights-main-window.png)
+![xLights Sequencer tab](images/xlights-sequencer-tab.png)
 
 ---
 

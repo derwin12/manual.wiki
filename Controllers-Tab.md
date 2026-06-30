@@ -1,5 +1,7 @@
 # Controllers Tab
 
+![xLights Controllers tab](images/xlights-controllers-tab.png)
+
 The Controllers tab is where you configure the lighting controllers in your show.
 A controller receives data from xLights (via E1.31, DMX, Artnet, etc.) and drives your physical lights.
 
