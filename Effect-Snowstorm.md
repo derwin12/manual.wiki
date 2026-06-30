@@ -1,5 +1,8 @@
 # Snowstorm Effect
 
+![Effect-Snowstorm settings](images/effect-snowstorm.png)
+
+
 Swirling multi-trail snowstorm effect driven by a wind model.
 
 ## Parameters

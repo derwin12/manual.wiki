@@ -1,5 +1,8 @@
 # DMX Effect
 
+![Effect-DMX settings](images/effect-dmx.png)
+
+
 Sends raw DMX channel values for intelligent/moving-head fixtures — heads, gobos, prisms, and more.
 
 ## Parameters

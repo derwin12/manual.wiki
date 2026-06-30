@@ -1,5 +1,8 @@
 # Morph Effect
 
+![Effect-Morph settings](images/effect-morph.png)
+
+
 Animates a moving stroke from a start line to an end line — perfect for sweeping arches and lines.
 
 ## Parameters

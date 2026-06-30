@@ -1,5 +1,8 @@
 # Butterfly Effect
 
+![Effect-Butterfly settings](images/effect-butterfly.png)
+
+
 Draws animated mathematical butterfly curves with configurable styles and color schemes.
 
 ## Parameters

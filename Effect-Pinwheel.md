@@ -1,5 +1,8 @@
 # Pinwheel Effect
 
+![Effect-Pinwheel settings](images/effect-pinwheel.png)
+
+
 Spinning pinwheel blades from a center point with twist, 3D rotation, and acceleration.
 
 ## Parameters

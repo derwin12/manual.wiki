@@ -1,5 +1,8 @@
 # Warp Effect
 
+![Effect-Warp settings](images/effect-warp.png)
+
+
 Dissolve and warp transition effects that distort the previous render layer.
 
 ## Parameters

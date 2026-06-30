@@ -1,6 +1,6 @@
 # Layout Tab
 
-![xLights Layout tab](images/xlights-layout-tab.png)
+![Layout Tab](images/xlights-layout-tab.png)
 
 The Layout tab is where you define the physical layout of your display.
 Each prop in your yard is represented as a **Model** — a named group of pixels or channels.
@@ -51,3 +51,6 @@ Group related models together so you can apply effects to the whole group at onc
 - [[Controllers-Tab]]
 - [[Sequencer-Tab]]
 - [[Arches]]
+
+---
+*Last updated: 2026-06-30*

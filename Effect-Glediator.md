@@ -1,5 +1,8 @@
 # Glediator Effect
 
+![Effect-Glediator settings](images/effect-glediator.png)
+
+
 Streams pixel data from a Glediator `.gled` file for real-time matrix control.
 
 ## Parameters

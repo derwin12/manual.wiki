@@ -1,5 +1,8 @@
 # Shape Effect
 
+![Effect-Shape settings](images/effect-shape.png)
+
+
 Animates moving geometric shapes that grow, shrink, and fade across the display.
 
 ## Parameters

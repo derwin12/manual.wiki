@@ -1,5 +1,8 @@
 # Liquid Effect
 
+![Effect-Liquid settings](images/effect-liquid.png)
+
+
 Physics-based fluid simulation with configurable gravity, particle sources, and barriers.
 
 ## Parameters

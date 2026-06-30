@@ -1,5 +1,8 @@
 # MovingHead Effect
 
+![Effect-MovingHead settings](images/effect-movinghead.png)
+
+
 Controls pan, tilt, color, and beam parameters for intelligent moving-head fixtures.
 
 ## Parameters

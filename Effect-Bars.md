@@ -1,5 +1,8 @@
 # Bars Effect
 
+![Effect-Bars settings](images/effect-bars.png)
+
+
 Animated vertical or horizontal bars that move, expand, or compress with optional 3D and highlight effects.
 
 ## Parameters

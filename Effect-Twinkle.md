@@ -1,5 +1,8 @@
 # Twinkle Effect
 
+![Effect-Twinkle settings](images/effect-twinkle.png)
+
+
 Random pixels twinkle with fade-in/fade-out using count and step controls.
 
 ## Parameters

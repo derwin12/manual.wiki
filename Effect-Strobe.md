@@ -1,5 +1,8 @@
 # Strobe Effect
 
+![Effect-Strobe settings](images/effect-strobe.png)
+
+
 Rapid on/off flashing with count, duration, and optional music-triggered pattern.
 
 ## Parameters

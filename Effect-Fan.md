@@ -1,5 +1,8 @@
 # Fan Effect
 
+![Effect-Fan settings](images/effect-fan.png)
+
+
 Rotating fan blades emanating from a configurable center point with speed, acceleration, and blade options.
 
 ## Parameters

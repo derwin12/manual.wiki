@@ -1,5 +1,8 @@
 # Sketch Effect
 
+![Effect-Sketch settings](images/effect-sketch.png)
+
+
 Draws animated paths on the display, tracing user-defined bezier sketches over time.
 
 ## Parameters

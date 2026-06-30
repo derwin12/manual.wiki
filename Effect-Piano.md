@@ -1,5 +1,8 @@
 # Piano Effect
 
+![Effect-Piano settings](images/effect-piano.png)
+
+
 Displays MIDI note events as keys lighting on a piano keyboard layout.
 
 ## Parameters

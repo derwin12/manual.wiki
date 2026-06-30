@@ -1,5 +1,8 @@
 # Guitar Effect
 
+![Effect-Guitar settings](images/effect-guitar.png)
+
+
 Visualizes guitar chord/note data from a timing track with strum animations.
 
 ## Parameters

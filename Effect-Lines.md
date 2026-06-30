@@ -1,5 +1,8 @@
 # Lines Effect
 
+![Effect-Lines settings](images/effect-lines.png)
+
+
 Draws animated lines across the display with configurable count, speed, and fade.
 
 ## Parameters

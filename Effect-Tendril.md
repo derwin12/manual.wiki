@@ -1,5 +1,8 @@
 # Tendril Effect
 
+![Effect-Tendril settings](images/effect-tendril.png)
+
+
 Organic flowing tendril that wanders across the display with physics-based motion.
 
 ## Parameters

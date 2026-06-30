@@ -1,5 +1,8 @@
 # Fill Effect
 
+![Effect-Fill settings](images/effect-fill.png)
+
+
 Progressively fills the display from one edge, with band and skip options for striped fills.
 
 ## Parameters

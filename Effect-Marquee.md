@@ -1,5 +1,8 @@
 # Marquee Effect
 
+![Effect-Marquee settings](images/effect-marquee.png)
+
+
 Classic scrolling marquee light border with configurable band width, skip, and stagger.
 
 ## Parameters

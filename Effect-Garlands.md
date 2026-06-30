@@ -1,5 +1,8 @@
 # Garlands Effect
 
+![Effect-Garlands settings](images/effect-garlands.png)
+
+
 Flowing decorative garland patterns that scroll across the display with configurable shapes.
 
 ## Parameters

@@ -1,5 +1,8 @@
 # Lightning Effect
 
+![Effect-Lightning settings](images/effect-lightning.png)
+
+
 Branching lightning bolts striking across the display with fork and width controls.
 
 ## Parameters

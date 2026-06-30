@@ -1,5 +1,8 @@
 # Plasma Effect
 
+![Effect-Plasma settings](images/effect-plasma.png)
+
+
 Animated color noise with sine-wave interference patterns and rich flowing colors.
 
 ## Parameters

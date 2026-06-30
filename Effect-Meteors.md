@@ -1,5 +1,8 @@
 # Meteors Effect
 
+![Effect-Meteors settings](images/effect-meteors.png)
+
+
 Falling or moving meteor trails with configurable length, swirl, and music reactivity.
 
 ## Parameters

@@ -1,5 +1,8 @@
 # Music Effect
 
+![Effect-Music settings](images/effect-music.png)
+
+
 Visualizes audio frequency spectrum as bars, waveforms, waterfall, or spectrum displays.
 
 ## Parameters

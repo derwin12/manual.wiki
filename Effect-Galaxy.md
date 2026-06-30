@@ -1,5 +1,8 @@
 # Galaxy Effect
 
+![Effect-Galaxy settings](images/effect-galaxy.png)
+
+
 Rotating spiral arms emanating from a center point — a scaled-down galaxy or pinwheel variant.
 
 ## Parameters

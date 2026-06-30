@@ -1,5 +1,8 @@
 # Shockwave Effect
 
+![Effect-Shockwave settings](images/effect-shockwave.png)
+
+
 Single expanding ring from a center point with configurable start/end radius, width, and acceleration.
 
 ## Parameters

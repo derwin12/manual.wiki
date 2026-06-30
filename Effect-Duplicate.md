@@ -1,5 +1,8 @@
 # Duplicate Effect
 
+![Effect-Duplicate settings](images/effect-duplicate.png)
+
+
 Repeats tiles of another effect across the model, useful for tiling patterns on large displays.
 
 ## Parameters

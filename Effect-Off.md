@@ -1,5 +1,8 @@
 # Off Effect
 
+![Effect-Off settings](images/effect-off.png)
+
+
 Turns the model completely off (black) or renders a transparent layer for mask purposes.
 
 ## Parameters

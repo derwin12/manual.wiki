@@ -1,5 +1,8 @@
 # SingleStrand (Chase) Effect
 
+![Effect-SingleStrand settings](images/effect-singlestrand.png)
+
+
 Moving light chases along a strand with configurable color count, fade, and speed.
 
 ## Parameters

@@ -1,5 +1,8 @@
 # Fireworks Effect
 
+![Effect-Fireworks settings](images/effect-fireworks.png)
+
+
 Bursting particle explosions with gravity, fade, and music-reactive triggering.
 
 ## Parameters

@@ -1,5 +1,8 @@
 # Candle Effect
 
+![Effect-Candle settings](images/effect-candle.png)
+
+
 Simulates realistic flickering candle flames driven by wind and agility parameters.
 
 ## Parameters

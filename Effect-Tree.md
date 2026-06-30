@@ -1,5 +1,8 @@
 # Tree Effect
 
+![Effect-Tree settings](images/effect-tree.png)
+
+
 Draws a spiral pattern that mimics lights wrapped around a Christmas tree.
 
 ## Parameters

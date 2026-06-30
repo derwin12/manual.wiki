@@ -1,5 +1,8 @@
 # Wave Effect
 
+![Effect-Wave settings](images/effect-wave.png)
+
+
 Draws animated sine, square, sawtooth, or triangle waves with fill and direction control.
 
 ## Parameters

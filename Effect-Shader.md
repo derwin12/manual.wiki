@@ -1,5 +1,8 @@
 # Shader Effect
 
+![Effect-Shader settings](images/effect-shader.png)
+
+
 Runs a GLSL fragment shader for custom GPU-rendered effects.
 
 ## Parameters

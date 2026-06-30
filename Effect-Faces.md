@@ -1,5 +1,8 @@
 # Faces Effect
 
+![Effect-Faces settings](images/effect-faces.png)
+
+
 Drives singing-face models that lip-sync to audio using phoneme timing data.
 
 ## Parameters

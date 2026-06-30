@@ -1,5 +1,8 @@
 # Pictures Effect
 
+![Effect-Pictures settings](images/effect-pictures.png)
+
+
 Displays and animates image files (PNG, JPG, GIF) on the model with scroll and scale controls.
 
 ## Parameters

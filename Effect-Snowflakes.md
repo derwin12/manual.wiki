@@ -1,5 +1,8 @@
 # Snowflakes Effect
 
+![Effect-Snowflakes settings](images/effect-snowflakes.png)
+
+
 Falling snowflakes with multiple shapes, speed, and accumulation or driving modes.
 
 ## Parameters

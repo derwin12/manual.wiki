@@ -1,5 +1,8 @@
 # VUMeter Effect
 
+![Effect-VUMeter settings](images/effect-vumeter.png)
+
+
 Comprehensive audio visualization with 20+ display modes including spectrum, waveform, and timing event displays.
 
 ## Parameters

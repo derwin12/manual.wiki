@@ -1,5 +1,8 @@
 # Circles Effect
 
+![Effect-Circles settings](images/effect-circles.png)
+
+
 Draws expanding, contracting, or bouncing circles across the display.
 
 ## Parameters

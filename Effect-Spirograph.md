@@ -1,5 +1,8 @@
 # Spirograph Effect
 
+![Effect-Spirograph settings](images/effect-spirograph.png)
+
+
 Draws animated mathematical spirograph hypotrochoid/epitrochoid curves.
 
 ## Parameters

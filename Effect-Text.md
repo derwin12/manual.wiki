@@ -1,5 +1,8 @@
 # Text Effect
 
+![Effect-Text settings](images/effect-text.png)
+
+
 Renders animated text on the model with font, scroll, and color-per-word options.
 
 ## Parameters

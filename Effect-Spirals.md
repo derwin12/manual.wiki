@@ -1,5 +1,8 @@
 # Spirals Effect
 
+![Effect-Spirals settings](images/effect-spirals.png)
+
+
 Rotating spiral bands wrapping around the model with band count and direction control.
 
 ## Parameters

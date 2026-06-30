@@ -1,5 +1,8 @@
 # Curtain Effect
 
+![Effect-Curtain settings](images/effect-curtain.png)
+
+
 Opens and closes like theater curtains from a specified edge with optional swag drape.
 
 ## Parameters

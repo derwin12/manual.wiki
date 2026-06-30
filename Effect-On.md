@@ -1,5 +1,8 @@
 # On Effect
 
+![Effect-On settings](images/effect-on.png)
+
+
 Displays solid or fading palette colors with optional shimmer and brightness ramp.
 
 ## Parameters

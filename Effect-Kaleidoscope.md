@@ -1,5 +1,8 @@
 # Kaleidoscope Effect
 
+![Effect-Kaleidoscope settings](images/effect-kaleidoscope.png)
+
+
 Mirrors and tiles patterns in symmetric kaleidoscope designs with configurable fold count.
 
 ## Parameters

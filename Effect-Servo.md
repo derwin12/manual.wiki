@@ -1,5 +1,8 @@
 # Servo Effect
 
+![Effect-Servo settings](images/effect-servo.png)
+
+
 Controls servo motor position for DMX-based servo channels, with interpolation.
 
 ## Parameters

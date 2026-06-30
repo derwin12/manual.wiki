@@ -1,5 +1,8 @@
 # ColorWash Effect
 
+![Effect-ColorWash settings](images/effect-colorwash.png)
+
+
 Fills the display with blended palette colors with optional horizontal/vertical fading and shimmer.
 
 ## Parameters

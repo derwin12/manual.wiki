@@ -1,5 +1,8 @@
 # State Effect
 
+![Effect-State settings](images/effect-state.png)
+
+
 Selects and displays predefined named color states (from the model's State definition) driven by timing data.
 
 ## Parameters

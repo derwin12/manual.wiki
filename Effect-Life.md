@@ -1,5 +1,8 @@
 # Life Effect
 
+![Effect-Life settings](images/effect-life.png)
+
+
 Conway's Game of Life cellular automaton — random seed generates evolving pixel patterns.
 
 ## Parameters

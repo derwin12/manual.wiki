@@ -1,5 +1,8 @@
 # Shimmer Effect
 
+![Effect-Shimmer settings](images/effect-shimmer.png)
+
+
 Rapid palette color blinking with duty-cycle control — the classic lamp shimmer effect.
 
 ## Parameters

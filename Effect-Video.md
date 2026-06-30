@@ -1,5 +1,8 @@
 # Video Effect
 
+![Effect-Video settings](images/effect-video.png)
+
+
 Plays a video file directly on the model with playback speed, crop, and looping options.
 
 ## Parameters

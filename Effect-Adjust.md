@@ -1,5 +1,8 @@
 # Adjust Effect
 
+![Effect-Adjust settings](images/effect-adjust.png)
+
+
 Modifies brightness, hue, saturation, and gamma of whatever is already rendered beneath this layer.
 
 ## Parameters

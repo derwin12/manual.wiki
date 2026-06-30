@@ -1,5 +1,8 @@
 # Ripple Effect
 
+![Effect-Ripple settings](images/effect-ripple.png)
+
+
 Expanding rings or geometric shapes from a center point with shape, twist, and velocity control.
 
 ## Parameters

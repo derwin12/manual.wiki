@@ -1,5 +1,8 @@
 # Fire Effect
 
+![Effect-Fire settings](images/effect-fire.png)
+
+
 Realistic fire simulation with flames rising from a base location, supporting music-reactive growth.
 
 ## Parameters
