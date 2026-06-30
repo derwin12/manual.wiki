@@ -1,22 +1,28 @@
-# Quick Links
+# xLights Manual
 
 ## Welcome
-### Quick Start Guide
-### Installation
-### Controllers Tab
-### Layout Tab
-### Sequencer Tab
-### Menus
-### Advanced Features
+- [[xLights-Manual|Home]]
+- [[Quick-Start-Guide]]
+- [[Installation]]
+
+## Interface
+- [[Controllers-Tab]]
+- [[Layout-Tab]]
+- [[Sequencer-Tab]]
+- [[Menus]]
+- [[Advanced-Features]]
 
 ## Effects
-### Built-in Effects
+- [[Built-in-Effects]]
 
-## Appendicies
-### Glossary
-### Keyboard Shortcuts
+## Appendices
+- [[Glossary]]
+- [[Keyboard-Shortcuts]]
 
 ## Tutorials
-### Configure Matrix Panels
-### Coming from LOR
-### Editing xLights_rgb.xml
+- [[Configure-Matrix-Panels]]
+- [[Coming-from-LOR]]
+- [[Editing-xLights-rgb-xml]]
+
+---
+[xlights.org](https://xlights.org)
