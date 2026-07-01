@@ -19,10 +19,6 @@
 - [[Glossary]]
 - [[Keyboard-Shortcuts]]
 
-## Tutorials
-- [[Configure-Matrix-Panels]]
-- [[Coming-from-LOR]]
-- [[Editing-xLights-rgb-xml]]
 
 ---
 [xlights.org](https://xlights.org)
