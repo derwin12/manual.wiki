@@ -3,16 +3,16 @@
 ![Effect-Strobe settings](images/effect-strobe.png)
 
 
-Rapid on/off flashing with count, duration, and optional music-triggered pattern.
+Rapid random strobe flashes with configurable count, duration, and flash shape.
 
 ## Parameters
 
 | Parameter | Type | Range | Description |
 |-----------|------|-------|-------------|
-| Number of Strobes | slider | 1-50 | Flash count |
-| Strobe Duration | slider | 1-100 | Flash duration as % of cycle |
-| Strobe Type | slider | 0-3 | Flash pattern style |
-| Strobe Music | checkbox | true/false | Trigger flashes on audio beats |
+| Number Strobes | slider | 1-300 | How many strobe flashes are active at the same time. Higher values create a denser strobe field. |
+| Strobe Duration | slider | 1-100 | How many frames each strobe flash remains visible before fading out. Higher values make flashes linger longer. |
+| Strobe Type | slider | 1-4 | Shape of each strobe flash. Type 1 is a single pixel, type 2 adds a random cross arm, type 3 is a full plus shape, and type 4 alternates between plus and X shapes. |
+| Reacts to music | checkbox | true/false | When enabled, the number of active strobes scales with the current music volume level. |
 
 ## Tips
 
@@ -23,4 +23,4 @@ Be mindful of photosensitivity when using strobe effects in public displays.
 - [[Built-in-Effects]]
 
 ---
-*Last updated: 2026-06-30*
+*Last updated: 2026-07-01*

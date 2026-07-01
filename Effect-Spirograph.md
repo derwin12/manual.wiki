@@ -3,27 +3,29 @@
 ![Effect-Spirograph settings](images/effect-spirograph.png)
 
 
-Draws animated mathematical spirograph hypotrochoid/epitrochoid curves.
+Draws an animated spirograph (hypotrochoid/epitrochoid) pattern traced by a point on a circle rolling inside a larger fixed circle.
 
 ## Parameters
 
 | Parameter | Type | Range | Description |
 |-----------|------|-------|-------------|
-| R | slider | 1-100 | Fixed circle radius |
-| r | slider | 1-100 | Rolling circle radius |
-| d | slider | 1-100 | Pen distance from rolling circle center |
-| Animate | slider | -50 to 50 | Animate parameter value |
-| Speed | slider | 0-50 | Animation speed |
-| Length | slider | 0-50 | Visible trace length |
-| Width | slider | 1-50 | Line thickness |
+| Speed | slider | 0-50 | Controls how fast the spirograph pattern rotates over time. Higher values make the drawing point orbit more quickly. |
+| R - Radius of outer circle | slider | 1-100 | Radius of the fixed outer circle as a percentage of the buffer width. This sets the overall size of the spirograph pattern. |
+| r - Radius of inner circle | slider | 1-100 | Radius of the rolling inner circle as a percentage of the buffer width. The ratio of R to r determines the number of lobes in the pattern. Must be less than or equal to R. |
+| d - Distance | slider | 1-100 | Distance of the drawing point from the center of the inner circle as a percentage of the buffer width. Controls how far the lobes extend outward. |
+| a - Animation | slider | -50 to 50 | Gradually changes the distance parameter (d) over time, causing the spirograph pattern to morph and evolve as it draws. |
+| Length | slider | 0-50 | How much of the spirograph curve is drawn each frame, measured in degrees. Higher values draw more of the pattern, creating a longer visible trail. |
+| Width | slider | 1-50 | Thickness of the drawn spirograph line in pixels. The line is drawn along the normal to the curve at each point. |
+
+Note: r should be <= R.
 
 ## Tips
 
-The ratio R:r determines the number of petals. Try R=5, r=3, d=80 for a classic 5-petal rose.
+The ratio of R to r determines the number of lobes in the pattern. Use the Animation (a) parameter to make the pattern morph continuously rather than tracing a single static curve.
 
 ## See Also
 
 - [[Built-in-Effects]]
 
 ---
-*Last updated: 2026-06-30*
+*Last updated: 2026-07-01*

@@ -3,19 +3,23 @@
 ![Effect-Snowstorm settings](images/effect-snowstorm.png)
 
 
-Swirling multi-trail snowstorm effect driven by a wind model.
+Snowstorm particles wander across the buffer, each leaving a fading trail behind it.
 
 ## Parameters
 
 | Parameter | Type | Range | Description |
 |-----------|------|-------|-------------|
-| Count | slider | 1-100 | Number of snow trails |
-| Length | slider | 1-100 | Trail length in pixels |
-| Speed | slider | 0-50 | Drift speed |
+| Max flakes | slider | 0-100 | Number of snowstorm particles wandering across the buffer. Each particle leaves a fading trail behind it. |
+| Trail Length | slider | 0-100 | Maximum length of the fading trail behind each particle. Longer trails create streaky, wind-blown looks. |
+| Speed | slider | 1-50 | Controls how fast each particle moves and how quickly trails grow and decay. Higher values produce more energetic, rapid movement. |
+
+## Tips
+
+Increase Trail Length for a more wind-blown, streaky look, or reduce it for short, discrete flakes. Raise Speed for a more energetic, fast-moving storm.
 
 ## See Also
 
 - [[Built-in-Effects]]
 
 ---
-*Last updated: 2026-06-30*
+*Last updated: 2026-07-01*
