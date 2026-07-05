@@ -26,11 +26,14 @@ A controller receives data from xLights (via E1.31, DMX, Artnet, etc.) and drive
 
 Once your sequence is ready:
 
-1. Go to **Tools > Upload Controller** or use **FPP Connect**
+1. Go to **Tools > Upload Controller** or use **[[FPP-Connect]]**
 2. Select the controller IP
 3. Click **Upload**
 
 > Make sure your computer and controller are on the same network subnet.
+
+See [[FPP-Connect]] for full details on uploading sequences, media, models,
+and controller configuration to Falcon Player instances.
 
 ## Controller Visualizer
 

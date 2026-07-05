@@ -62,6 +62,8 @@ See [[Sequencer-Tab]] for full details.
 1. Go to **Tools > FPP Connect** (or your controller upload tool)
 2. Select your sequence and click Upload
 
+See [[FPP-Connect]] for a full walkthrough of the dialog and upload options.
+
 ---
 
 ## See Also

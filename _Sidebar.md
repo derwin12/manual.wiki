@@ -10,6 +10,7 @@
 - [[Layout-Tab]]
 - [[Sequencer-Tab]]
 - [[Menus]]
+- [[FPP-Connect]]
 - [[Advanced-Features]]
 
 ## Effects

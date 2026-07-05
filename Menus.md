@@ -37,7 +37,7 @@
 | Test | Hardware test — send test patterns to controllers |
 | Check Sequence | Validate sequence for errors |
 | Batch Render | Render multiple sequences at once |
-| FPP Connect | Upload sequences to Falcon Pi Player |
+| [[FPP-Connect]] | Upload sequences, media, models, and controller config to Falcon Player |
 | Bulk Controller Upload | Upload to multiple controllers |
 | Generate Custom Model | Wizard to build a Custom model from an image |
 | Generate 2D Path | Create a motion path |
