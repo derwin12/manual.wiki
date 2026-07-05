@@ -19,6 +19,8 @@ currently open sequence has unsaved changes, prompts you to save it first.
 
 ## Dialog Layout
 
+![FPP Upload dialog](images/fpp-connect-dialog.png)
+
 The **FPP Upload** window is split into two resizable panes.
 
 ### Top pane — FPP Instance list
