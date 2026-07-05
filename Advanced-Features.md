@@ -13,6 +13,8 @@ bad edit, a corrupted file, or an accidental save.
 
 Open **Tools > Preferences > Backup** to set:
 
+![Backup preferences](images/advanced-features-backup-preferences.png)
+
 | Option | Purpose |
 |---|---|
 | **Backup On Save** | Take a backup every time you save a sequence. |
@@ -28,6 +30,8 @@ Open **Tools > Preferences > Backup** to set:
 - **File > Alternate Backup** (`F11`) — backs up to the **Alternative Backup
   Directory** instead, useful for keeping a copy on a different drive or
   network share.
+
+![File menu backup commands](images/advanced-features-file-menu.png)
 
 Either command prompts to confirm before copying all `.xml` and `.xsq` files
 under the size limit into a new dated folder, e.g.:
@@ -59,6 +63,8 @@ sequence is open — close your current sequence first.
 - **Restore Files** copies the checked files over your current show folder,
   after a final "this will override any open file" confirmation.
 
+![Restore Backup dialog](images/advanced-features-restore-backup.png)
+
 ## Search Effects
 
 The **Search Effects** panel finds effects across your whole sequence by
@@ -81,6 +87,8 @@ hides the panel again.
 | **Regex** | Off by default — searches are a case-insensitive substring match. Check this to search with a full regular expression instead. |
 | **Find** | Runs the search. |
 | **Select All** | Selects every effect in the results list. |
+
+![Search Effects panel](images/advanced-features-search-effects.png)
 
 The search only looks inside each effect's **settings** and **palette**
 values — it does not match against effect names, model names, or timing
