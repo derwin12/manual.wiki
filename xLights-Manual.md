@@ -18,7 +18,7 @@ xLights is a free, open-source sequencer for lighting displays. It runs on Windo
 - [[Layout-Tab]] — Build your display layout and define models
 - [[Sequencer-Tab]] — Create and edit light sequences
 - [[Menus]] — Full menu reference
-- [[Advanced-Features]] — Render farm, xSchedule, FPP integration
+- [[Advanced-Features]] — Backup/Restore and Search Effects
 
 ### Effects
 - [[Built-in-Effects]] — Reference for every built-in effect
