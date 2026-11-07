@@ -14,7 +14,7 @@ Groups are listed on the **Groups** page of the Layout tab's left panel. It has 
 
 ![The Groups page](images/layout/groups-list.png)
 
-![Adding models to a group](images/layout/group-models-lists.png)
+![Group Settings with the Add to Group and Models in Group lists](images/layout/group-models-lists.png)
 
 ### Add Group
 
