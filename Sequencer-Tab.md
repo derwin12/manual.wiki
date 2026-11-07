@@ -81,12 +81,34 @@ When you are ready to preview or export your sequence:
 
 ---
 
+## In This Section
+
+- [Sequencer](Sequencer-Tab-Sequencer)
+- [Rendering](Sequencer-Tab-Rendering)
+- [Timeline and Waveform](Timeline-and-Waveform)
+- [Adding An Effect](Adding-An-Effect)
+- [Changing An Effect](Changing-An-Effect)
+- [Layers](Sequencer-Tab-Layers)
+- [Render All](Render-All)
+- [Windows](Sequencer-Tab-Windows)
+- [Value Curves](Value-Curves)
+- [Effect Presets](Effect-Presets)
+- [Views](Sequencer-Tab-Views)
+- [Models](Sequencer-Tab-Models)
+- [Singing Faces](Singing-Faces)
+- [Pixel Editor](Pixel-Editor)
+- [Shortcuts](Sequencer-Tab-Shortcuts)
+- [Command Palette](Command-Palette)
+- [Song Structure Regions](Song-Structure-Regions)
+
 ## See Also
 
-- [[Effects-Panel]] — detailed effect settings reference
+- [[Effects Panel|Built-in-Effects]] — detailed effect settings reference
 - [[Layer-Blending]] — blending mode descriptions
-- [[Timing-Marks]] — working with beats and phrases
+- [[Timing Marks|Timing-Tracks]] — working with beats and phrases
 - [[Keyboard-Shortcuts]] — sequencer keyboard shortcuts
 
 ---
 *Last updated: 2026-06-30*
+
+<!-- manual-source: chapters/chapter-four-sequencer/README.md @ 72771a0 (wiki text kept, sub-page list added) -->

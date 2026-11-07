@@ -3,7 +3,7 @@
 [Controllers Tab](Controllers-Tab) › **Controllers Settings**
 
 > [!NOTE]
-> As described under [Quick Start Guide](https://github.com/xLightsSequencer/manual/blob/main/chapters/chapter-two-quick-start-guide/README.md), you can start with a default set of configuration values and then come back to change or update the details before testing your lights physical output. Or you can chose to not define any network information at the beginning until you wish to test from within xLights.
+> As described under [Quick Start Guide](Quick-Start-Guide), you can start with a default set of configuration values and then come back to change or update the details before testing your lights physical output. Or you can chose to not define any network information at the beginning until you wish to test from within xLights.
 
 ## Controllers List
 

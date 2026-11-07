@@ -1,0 +1,45 @@
+# Testing
+
+[Quick Start Guide](Quick-Start-Guide) › **Testing**
+
+## Testing
+
+If you have a set of lights connected to your controller, you can test them directly via xLights.
+
+To ensure that the Controller channels and outputs setting match xLight, an Upload to Controller must be preformed. To do this, switch to the controller tab highlight the controller to test.
+
+![](images/manual/image-1146.png)
+
+Click the 'Upload Input' and 'Upload Output' to configure the controller. 'Upload Input' must be preformed first. Some controller types do not require the 'Upload Input' action to be preformed and this button may be grayed out. A dialog may appear asking the user to override the previous controller setting, Click 'Yes' on this dialog.
+
+![](images/manual/image-363.png)
+
+If successful, an Upload Compete message will appear in the bottom left status bar.
+
+![](images/manual/image-815.png)
+
+Then select the Test option from the Tools menu.
+
+![](images/manual/image-114.png)
+
+You will be presented with a screen that shows the controller and all the channels configured via the Controller Tab.
+
+![](images/manual/image-306.png)
+
+You can select the channels you want to test or in this case select the controller which then selects all channels.
+
+Ensure that ‘Output to Lights’ is selected.
+
+Select the test function (example Background Only) and use the sliders to increase the intensity.
+
+To display Model groups or Models instead, click on Model Groups or Models across the top.
+
+![](images/manual/image-771.png)
+
+![](images/manual/image-378.png)
+
+Different test functions are available for RGB, non RGB lights as well as the option to execute different test cycles. Set the Tools->Test section for more information.
+
+See [Test](Tools-Test).
+
+<!-- manual-source: chapters/chapter-two-quick-start-guide/testing.md @ 72771a0 -->

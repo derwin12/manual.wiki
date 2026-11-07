@@ -24,3 +24,7 @@ The Controllers tab is used to define the locations of the Show directory and th
 <!-- manual-source: chapters/chapter-four-set-up/README.md, chapters/chapter-four-set-up/set-up.md @ 72771a0 -->
 
 <!-- manual-source: chapters/chapter-four-set-up/README.md, chapters/chapter-four-set-up/set-up.md @ 72771a0 -->
+
+<!-- manual-source: chapters/chapter-four-set-up/README.md, chapters/chapter-four-set-up/set-up.md @ 72771a0 -->
+
+<!-- manual-source: chapters/chapter-four-set-up/README.md, chapters/chapter-four-set-up/set-up.md @ 72771a0 -->

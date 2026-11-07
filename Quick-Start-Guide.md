@@ -66,8 +66,24 @@ See [[FPP-Connect]] for a full walkthrough of the dialog and upload options.
 
 ---
 
+## In This Section
+
+- [Installation](Quick-Start-Guide-Installation)
+- [Defining a Show Directory](Defining-a-Show-Directory)
+- [Controllers](Quick-Start-Guide-Controllers)
+- [Layout and Background Image definition](Layout-and-Background-Image-definition)
+- [Model Definition](Model-Definition)
+- [Model Group Definition](Model-Group-Definition)
+- [Creating a New Sequence](Creating-a-New-Sequence)
+- [Adding Effects](Adding-Effects)
+- [Saving the Sequence](Saving-the-Sequence)
+- [Backup and Exit](Backup-and-Exit)
+- [Testing](Quick-Start-Guide-Testing)
+
 ## See Also
 - [[Controllers-Tab]]
 - [[Layout-Tab]]
 - [[Sequencer-Tab]]
 - [[Keyboard-Shortcuts]]
+
+<!-- manual-source: chapters/chapter-two-quick-start-guide/README.md @ 72771a0 (wiki text kept, sub-page list added) -->

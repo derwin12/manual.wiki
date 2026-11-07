@@ -47,6 +47,18 @@ Group related models together so you can apply effects to the whole group at onc
 
 ---
 
+## In This Section
+
+- [Layout](Layout-Tab-Layout)
+- [Models](Layout-Tab-Models)
+- [Download/Import Models](Download-Import-Models)
+- [Model Groups](Model-Groups)
+- [Objects](Layout-Tab-Objects)
+- [Layout Preview](Layout-Preview)
+- [Editing Layout Preview](Editing-Layout-Preview)
+- [Moving Model/Objects](Moving-Model-Objects)
+- [SubModels](Layout-Tab-SubModels)
+
 ## See Also
 - [[Controllers-Tab]]
 - [[Sequencer-Tab]]
@@ -54,3 +66,5 @@ Group related models together so you can apply effects to the whole group at onc
 
 ---
 *Last updated: 2026-06-30*
+
+<!-- manual-source: chapters/chapter-four-tabs/README.md @ 72771a0 (wiki text kept, sub-page list added) -->

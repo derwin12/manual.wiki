@@ -72,6 +72,18 @@ Import effects from other sequencers (LOR, Vixen, HLS, etc.).
 
 ---
 
+## In This Section
+
+- [File](Menus-File)
+- [Edit](Menus-Edit)
+- [Tools](Menus-Tools)
+- [View](Menus-View)
+- [Audio](Menus-Audio)
+- [Import](Menus-Import)
+- [Help](Menus-Help)
+
 ## See Also
 - [[Keyboard-Shortcuts]]
 - [[Sequencer-Tab]]
+
+<!-- manual-source: chapters/chapter-five-menus/README.md @ 72771a0 (wiki text kept, sub-page list added) -->
