@@ -98,7 +98,7 @@ The label shows the node count, for example *Strand/Node Names (100 nodes)*. Cli
 
 Names are useful for single channel models that are grouped together (singing faces, tombstones, DMX props etc.). In the sequencer the strands and nodes are shown with these names.
 
-<!-- SCREENSHOT: Strand/Node Names dialog -->
+![Strand/Node Names dialog](images/layout/strand-node-names.png)
 
 ## Faces, States and SubModels
 
@@ -114,7 +114,7 @@ The dialog asks before closing with **Cancel** if you have made changes.
 
 The dimming curve changes the brightness and gamma of this model's lights in the rendered output.
 
-<!-- SCREENSHOT: Dimming Curves dialog with the Single Brightness/Gamma tab -->
+![Dimming Curves dialog](images/layout/dimming-curves.png)
 
 | Choice | Meaning |
 |---|---|
@@ -135,7 +135,7 @@ Read-only rows. **In Model Groups** lists the groups that contain the model. **I
 
 These settings are used when uploading to a controller (see [Controllers](Controllers-Tab)). Not all controllers support every setting, and some only allow one value per port.
 
-<!-- SCREENSHOT: Controller Connection section expanded for a pixel model, showing Port, Protocol and the Set ... options -->
+![Controller Connection section](images/layout/model-controller-connection.png)
 
 | Setting | Meaning |
 |---|---|
@@ -188,7 +188,7 @@ For **Superstring**, **Colours** sets how many colors there are, with a color fo
 
 How the model is drawn in the Layout tab, House Preview and model windows.
 
-<!-- SCREENSHOT: Appearance section expanded -->
+![Appearance section](images/layout/model-appearance.png)
 
 | Setting | Meaning |
 |---|---|
@@ -207,7 +207,7 @@ Shown only when the layout has a **Ruler** 3D object. **Width**, **Height** and 
 
 Where the model is in the layout and how big it is. The values change as you move, size and rotate the model, so you normally do not need to type them.
 
-<!-- SCREENSHOT: Size/Location section expanded for a matrix model -->
+![Size/Location section of a matrix](images/layout/model-size-location.png)
 
 | Setting | Meaning |
 |---|---|

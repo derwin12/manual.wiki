@@ -135,7 +135,7 @@ The **SubBuffer** tab selects an area of the model's render buffer instead of a 
 
 ## Action Menu
 
-<!-- SCREENSHOT: Action... button menu -->
+![SubModels Action menu](images/layout/submodels-action-menu.png)
 
 | Item | What it does |
 |---|---|

@@ -26,7 +26,7 @@ These are the Custom-specific settings. Name, start channel, controller connecti
 
 ![](images/manual/custom-candy-cane.jpg)
 
-<!-- SCREENSHOT: Custom Model editor dialog (current version) with a small model entered -->
+![Custom Model editor](images/layout/custom-model-editor.png)
 
 Set **Width** and **Height** (1-1000 each) to size the grid, then type a node number into each cell that has a light. **Depth** adds layers for a 3D custom model; each layer has its own numbered tab.
 

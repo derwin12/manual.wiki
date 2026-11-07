@@ -21,7 +21,7 @@ Click the **DMX** button in the model bar and pick the kind of fixture:
 | **Servo 3D** | Servos that move 3D meshes. Only offered when the layout is in 3D mode. |
 | **Skull** | An animatronic skull with jaw, pan, tilt, nod and eye servos, including Skulltronix skulls. |
 
-<!-- SCREENSHOT: Layout > Models, DMX button menu open showing General ... Skull -->
+![DMX button menu](images/layout/dmx-menu.png)
 
 ## Settings on every DMX model
 

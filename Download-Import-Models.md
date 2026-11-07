@@ -6,7 +6,7 @@
 
 The **Download** and **Import Custom** buttons are in the row of model buttons above the Layout preview.
 
-<!-- SCREENSHOT: right end of the model button row, with the Download and Import Custom buttons highlighted -->
+![Download, Import Custom and Add Object buttons](images/layout/toolbar-end.png)
 
 ## Import Custom
 
@@ -30,7 +30,7 @@ Use **Download** to add a model from a vendor's catalog.
 2. Click on the preview and drag out a box, then release. This marks where the model goes.
 3. In the dialog, pick the model and click **Insert Model**.
 
-<!-- SCREENSHOT: vendor model download dialog with the vendor/category tree, the "Filter models..." box, a selected model with its picture and the Insert Model button -->
+![Vendor model download dialog](images/layout/vendor-download.png)
 
 | Part of the dialog | What it does |
 |---|---|

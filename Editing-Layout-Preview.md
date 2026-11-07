@@ -13,7 +13,7 @@ The **Preview** dropdown above the layout lists the available previews, lets you
 
 Enter a name for the preview and click OK. The names *Default*, *All Models* and *Unassigned*, and names already in use, are not allowed.
 
-<!-- SCREENSHOT: "Create New Preview" name prompt -->
+![Create New Preview prompt](images/layout/create-new-preview.png)
 
 The new preview is created and selected. It starts with the same background image as the Default preview.
 
@@ -35,6 +35,6 @@ When a preview is deleted (after you confirm), all models assigned to it become 
 
 Once you have your own previews, the **View** menu has a **Previews** submenu. Click a preview's name to show or hide it in its own window while sequencing. **Show All** shows or hides all of them.
 
-<!-- SCREENSHOT: View > Previews submenu listing user previews and Show All -->
+![View > Previews submenu](images/layout/view-previews.png)
 
 <!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/xLightsMain.cpp); originally from manual chapters/chapter-four-tabs/editing-layout-preview.md -->

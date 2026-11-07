@@ -136,7 +136,7 @@ With more than one model selected the menu also has **Bulk Edit**, **Align**, **
 
 Shows how to wire the model, based on its settings. Right-click the dialog to print it, export it (also as DXF), change the theme (Dark, Gray, Light), change the font size, rotate it, or switch between **Front** and **Rear** views.
 
-<!-- SCREENSHOT: Wiring View dialog of a matrix, with its right-click menu open -->
+![Wiring View of a candy cane with its right-click menu](images/layout/wiring-view-menu.png)
 
 > [!WARNING]
 > By default the Wiring View shows the **rear** of the model. Choose **Front** from the right-click menu to see the front.

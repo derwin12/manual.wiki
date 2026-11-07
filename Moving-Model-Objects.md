@@ -31,7 +31,7 @@ Locked models (red handles) cannot be moved. Use **Unlock** on the right-click m
 
 Models can be linked into a **set** so they move as one. Once linked, dragging any member of the set moves all of its models together and keeps their positions relative to each other. This is useful for props made of several models, such as the parts of one physical prop.
 
-<!-- SCREENSHOT: right-click menu on two selected models showing "Link as Set...", and the "Set" submenu on a member of a set -->
+![Right-click menu with two models selected, including Link as Set](images/layout/multi-select-menu.png)
 
 - Select two or more models, right-click and choose **Link as Set...**, then enter a name.
 - Right-click a member of a set for the **Set** submenu:
@@ -57,7 +57,7 @@ Select several models, right-click and choose **Bulk Edit** › **Rotate X**, **
 
 Select several objects, right-click and choose **Align**. The other objects are lined up with the **primary** selected object - the one you selected first. Ctrl+click an already selected object to make it the primary one.
 
-<!-- SCREENSHOT: Align submenu on several selected models in the 2D preview -->
+![Align submenu](images/layout/align-submenu.png)
 
 | Menu | Items |
 |---|---|

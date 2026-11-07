@@ -60,7 +60,7 @@ The filter box above the Models list (and the one above the Groups list) narrows
 - `*` and `?` are wildcards.
 - `/pattern/` is a regular expression.
 
-<!-- SCREENSHOT: Models page with text typed in the "Filter models..." box and a filtered list -->
+![Models page filtered to one model](images/layout/filtered-models.png)
 
 ## Docking and Floating Panels
 
@@ -89,7 +89,7 @@ Right-click an empty part of the preview for these items. With models selected, 
 
 **Print Layout Image...** opens a print preview.
 
-<!-- SCREENSHOT: Print Layout dialog showing the preview image and the Preview, Resolution, Show Names, Show Start Channel, Label Size, Label Color and Invert Colors For Printing controls -->
+![Print Layout dialog](images/layout/print-layout.png)
 
 | Setting | Meaning |
 |---|---|
@@ -109,7 +109,7 @@ Click **Print...** to print.
 
 Right-click a model and choose **Replace Model(s) With This Model...** to replace other models with a copy of this one. The copies take the old models' names, so groups and sequences keep working.
 
-<!-- SCREENSHOT: "Replace Model(s) With" dialog with the filter, checked model list, the "For each replaced model, also" checkboxes and the Model Groups options -->
+![Replace Model(s) With dialog](images/layout/replace-models.png)
 
 | Option | Meaning |
 |---|---|

@@ -6,7 +6,7 @@
 
 If **Auto Layout Models** is turned on for a controller (see [Controller Settings](Controllers-Settings)), xLights calculates the start and end channels of the models on it from their controller port.
 
-<!-- SCREENSHOT: model properties pane with Controller set to a controller name, and Port, Protocol and Model Chain filled in -->
+![A model wired to a controller: Controller, Port, Protocol and Model Chain](images/layout/start-channel-props.png)
 
 1. Set **Controller** to the controller the model connects to.
 2. In **Controller Connection**, set the **Port** and **Protocol**.
