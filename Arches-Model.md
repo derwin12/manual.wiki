@@ -2,41 +2,43 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Arches Model**
 
-## Arches Model
+The Arches model draws one or more arches (half circles or shallower arcs) side by side. Use it for pixel or traditional-light arches, including a run of identical arches driven as one model, and for multi-layer (concentric) arches such as "rainbow" arches.
 
-The ‘# Arches’ value can be set to the number of arches that the model represents (normally one). Similarly you can set the nodes per arch and lights per node (normally 1). The Arc Degrees determines the portion of a circle's circumference the arches use. 180 degrees mean the arch is half the circumference of a circle and 90 would be one forth circumference of a circle. The Arch Tilt will tilt the arches "hops" left or right. This is useful for arches on a incline.
+A new Arches model is created as one arch of 50 nodes. It is a three-point model: the green and blue handles mark the ends, and the third handle sets the arch height.
 
 ![](images/manual/image-597.png)
 
-![](images/manual/image-813.png)
+The example above is two arches of 25 nodes each (50 nodes in total), built as one model with **# Arches** set to 2.
 
-The example above will contain two arches of 25 pixels each, for a total of 50 pixels. Each pixel contains 3 LED per pixel so there are 3 lights per node.
+![Properties of an Arches model](images/layout/model-properties-arches.png)
 
-### Layered Arch
+## Layered arches
+
+Tick **Layered Arches** to build a multi-layer arch made of concentric rows of nodes. The grid then swaps **# Arches** / **Nodes Per Arch** / **Gap Between Arches** for **Nodes**, **Layers**, **Hollow %** and **Zig-Zag Layers**, and **Starting Location** gains inside/outside choices.
 
 ![](images/manual/image-286.png)
 
-With Layered Arch enabled,  a multi layered arch will be created. The Layers attribute value describe the concentric arches in the model. This will create node count settings for each layer. The sum of the node counts must add up to the number of nodes in the model. 'Hollow %' will set the space "under" the arch.
+When **Layers** is more than 1, a node count appears for each layer: the first is labelled **Inside**, the last **Outside**, and the ones between **Layer 2**, **Layer 3**, and so on. **Nodes** is updated to the total of the layer counts.
 
-![](images/manual/image-999.png)
+<!-- SCREENSHOT: Arches model with Layered Arches ticked, Model Properties grid showing Layers expanded -->
 
-## Model Settings
+## Settings
 
-<!-- TODO: screenshot -->
+These are the Arches-specific settings. Name, start channel, controller connection, string type, dimming and the other settings shared by all models are described in [Model Settings](Model-Settings).
 
-| **Options/Setting** | **Description** |
+| Setting | Meaning |
 | --- | --- |
-| **Layered Arches** | When enabled, builds a multi-layered (concentric) arch instead of a single arch. Toggling this switches the property set between the single-arch and layered-arch options below. |
-| **# Arches** | Number of separate arches the model represents (single-arch mode). Range 1-100, normally 1. |
-| **Nodes Per Arch** | Number of nodes along each arch. Range 1-1000 in single-arch mode (1-10000 as **Nodes** in layered mode). |
-| **Nodes** | (Layered mode) Total number of nodes in the layered arch. Range 1-10000. |
-| **Layers** | (Layered mode) Number of concentric arch layers. Each layer gets its own node-count entry, and the layer node counts must sum to the total node count. |
-| **Hollow %** | (Layered mode) Sets the empty space "under" the arch as a percentage. Range 0-95. |
-| **Zig-Zag Layers** | (Layered mode) When enabled, wiring zig-zags between layers. |
-| **Lights Per Node** | Number of individual lights/LEDs per node. Range 1-250, normally 1. |
-| **Arc Degrees** | Portion of a circle's circumference the arch spans. 180 = a half circle, 90 = a quarter circle. Range 1-180. |
-| **Arch Tilt** | Tilts the arch "hops" left or right, useful for arches on an incline. Range -180 to 180. |
-| **Gap Between Arches** | (Single-arch mode) Spacing inserted between each arch. Range 0-500. |
-| **Starting Location** | Sets the corner/side where the wiring starts (e.g. Green Square / Blue Square, with inside/outside variants in layered mode). |
+| **Layered Arches** | Switches between a row of single arches (off) and one multi-layer arch (on). Turning it on sets the model to a single arch with one layer. |
+| **# Arches** | Number of separate arches in the model. 1-100. Single-arch mode only. |
+| **Nodes Per Arch** | Number of nodes in each arch. 1-1000. Single-arch mode only. |
+| **Nodes** | Total number of nodes in the layered arch. 1-10000. Layered mode only; follows the sum of the layer counts. |
+| **Layers** | Number of concentric layers, 1-100. With more than one layer, each layer gets its own node count (**Inside**, **Layer 2** ... **Outside**, 1-1000 each). Layered mode only. |
+| **Hollow %** | How much of the arch's height is left empty under the innermost layer. 0-95. Layered mode only. |
+| **Zig-Zag Layers** | Layered mode only. When ticked, the wiring reverses direction on each layer instead of every layer starting at the same end. |
+| **Lights Per Node** | Number of physical lights each node drives (for example 3 for a 3-LED pixel). 1-250. |
+| **Arc Degrees** | How much of a circle each arch spans. 180 is a half circle, 90 a quarter circle. 1-180. |
+| **Arch Tilt** | Tilts the arches left or right, useful for arches on a slope. -180 to 180. |
+| **Gap Between Arches** | Space left between neighbouring arches. 0-500. Single-arch mode only. |
+| **Starting Location** | Where the wiring starts. Single-arch mode: **Green Square** or **Blue Square**. Layered mode: **Green Square Inside**, **Green Square Outside**, **Blue Square Inside**, **Blue Square Outside**. |
 
-<!-- manual-source: chapters/chapter-four-tabs/models/arches-model.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/ArchesPropertyAdapter.cpp, src-core/models/ArchesModel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/arches-model.md -->

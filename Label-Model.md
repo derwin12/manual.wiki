@@ -2,20 +2,21 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Label Model**
 
-### Label Model
+The Label model is a line of text placed on the layout. It is not meant to drive lights: use it to annotate your layout, mark areas of the display, or put readable names next to other models. The text is drawn centred in the model's box. A new Label shows the text "Label" in white at font size 14.
 
-The Label Model is a simple text model that displays a line of text directly in the layout and preview. It does not control any lights or channels - instead it is used to annotate the layout, add signage, mark areas of a display, or otherwise place readable text alongside your other models. The text is drawn centered on the model and scales with the model's size in the layout.
+<!-- SCREENSHOT: Label model on the layout next to other props, with its Model Properties grid -->
 
-<!-- TODO: screenshot -->
+## Settings
 
-The following properties are available for the Label Model:
+These are the Label-specific settings. Name, preview and the other settings shared by all models are described in [Model Settings](Model-Settings).
 
-| **Options/Setting** | **Description** |
+| Setting | Meaning |
 | --- | --- |
-| **Label Text** | The text that is displayed by the model. Defaults to "Label". |
-| **Font Size** | The font size used to render the text. Can be set between 8 and 40, with a default of 14. |
-| **Text Color** | The color used to draw the text. Defaults to white. |
+| **Label Text** | The text to show. |
+| **Font Size** | Size of the text. 8-40. |
+| **Text Color** | Colour of the text. |
 
-<!-- TODO: screenshot -->
+> [!NOTE]
+> **Faces**, **Dimming Curves**, **States**, **Strand/Node Names**, **SubModels**, **Pixel Size**, **Pixel Style** and **Black Transparency** do not apply to Label models and are greyed out. Check Sequence skips Label models in its channel checks.
 
-<!-- manual-source: chapters/chapter-four-tabs/models/label-model.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/LabelPropertyAdapter.cpp, src-core/models/LabelModel.cpp, src-core/models/ModelManager.cpp, src-core/diagnostics/SequenceChecker.cpp); originally from manual chapters/chapter-four-tabs/models/label-model.md -->

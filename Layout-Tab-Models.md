@@ -4,154 +4,158 @@
 
 ## Models
 
-A model in xLights defines the entire required characteristic about a single physical element of your display. Typically it will represent a common item such as an arch, a matrix, a straight line, flood light as well as more esoteric and custom made items such as singing trees, candy canes, a snowman etc.
+A model in xLights describes a single physical element of your display. Typically it is a common item such as an arch, a matrix, a straight line or a flood light, but it can also be a custom-made item such as a singing tree, a candy cane or a snowman.
 
-It defines the type of lights(RGB, Single Channel, etc), the number of channels, and other characteristics required to render the sequence data. When a model is defined, it is retained in the xLights configuration "xlights\_rgbeffects.xml" file in the show directory. It can be reused for all subsequent sequences.
+It defines the type of lights (RGB, single channel, etc.), the number of channels, and the other details needed to render sequence data. Models are saved in the `xlights_rgbeffects.xml` file in the show directory and are used by every sequence.
 
 > [!NOTE]
 > A model is made up of one or more strands, and each strand is made up of one or more nodes.
 
 ### Adding Models
 
-At the top of the layout screen is a row of Model icons. If you hover the cursor on each icon, the model name will be displayed. The model icons represent an Arch, Candy Cane, Circle, Custom model, Icicles Matrix, Single Line, Spinner, Star, Tree, Window Frame, Wreath and Import Custom. The last icon labelled ‘Import’ Custom enables you to import and create a custom model that has been exported from another sequence.
+Above the preview is a row of model buttons. Hover over a button to see its name.
 
-![](images/manual/image-644.png)
+![Model buttons above the Layout preview](images/layout/add-model-toolbar.png)
 
-To define a new Model, click on the Model icon that you wish to create once. The model icon will have a dark blue square around it. Then with your mouse left button click on the layout canvas , and keep your mouse button still held down. The model shape will appear on the canvas in yellow. If it does not , then left click on the canvas and drag slightly. At the same time , a model is created and displayed in the Model panel that is normally to the left of the Layout screen.
+| Button | What it does |
+|---|---|
+| Arches, Candy Canes, Channel Block, Circle, Cube, Custom, Icicles, Image, Label, Matrix, Poly Line, Single Line, Sphere, Spinner, Star, Tree, Window Frame | Draw a new model of that type |
+| **DMX** | Opens a menu: General, Floodlight, Area Flood, Moving Head Adv, Moving Head, Servo, Servo 3D (3D mode only) and Skull |
+| **Download** | Download a vendor model. See [Download/Import Models](Download-Import-Models) |
+| **Import Custom** | Import an `.xmodel` file. See [Download/Import Models](Download-Import-Models) |
+| **Add Object** | Add a 3D object. Only enabled in 3D mode on the Default preview. See [Objects](Layout-Tab-Objects) |
 
-Depending on the type of model, it will either be bounded by four, three points or two points.
+To add a model:
 
-In this image, the Candy canes have three points. The bottom left is green and marks the beginning of the model, the bottom right is blue and marks the end of the model and the top center is blue and is used to rotate the model.
+1. Click the model button once. It shows as pressed.
+2. Click on the preview and drag. The model is drawn as you drag.
+3. Release the mouse. The model is added to the Models list and its settings appear in the properties pane.
 
-![](images/manual/base641e0656fcb919992a.png)
+Depending on the type of model, it has four, three or two handles.
 
-If you cannot locate your model after it has been created, click on the model name in the panel and the model image will be highlighted.
+In this image the candy canes have three handles. The bottom left (green) marks the start of the model, the bottom right (blue) marks the end, and the top center is used to rotate the model.
 
-Note that the Preview window has the ‘Default’ preview displayed - indicating that the model that is being created will be assigned to and displayed on the default House Preview window.
+<!-- SCREENSHOT: a Candy Canes model just drawn in the 2D preview, showing the green start handle, blue end handle and the rotate handle -->
 
-By clicking and holding in the center of the model - you can drag the model to the required position. You can also use the three points to size the model on the layout.
+If you cannot find a model after creating it, click its name in the Models list and it is highlighted in the preview.
 
-When the model is aligned horizontally, a red horizontal line will be displayed.
+A new model is added to the preview that is currently selected in the **Preview** dropdown (*All Models* adds it to *Default*).
+
+Drag the middle of the model to move it. Drag the handles to size it.
+
+When a two-point model (such as a Single Line) is level, a red line is drawn between its handles.
 
 ![](images/manual/base64553463e2a95197ce.png)
 
-When the model is aligned vertically, a blue vertical line will be displayed.
+When it is exactly vertical, the line is drawn in the handle color.
 
 ![](images/manual/base64b3248eca57169d9b.png)
 
-In this image, the Single Line model has two points. The bottom left is green and marks the beginning of the model, the bottom right is blue and marks the end of the model. The red superimposed red line indicates horizontal alignment.
+In this image the Single Line model has two handles. The left one (green) marks the start of the model, the right one (blue) marks the end. The red line shows it is level.
 
 ![](images/manual/base649c5b2715ff00d1fb.png)
 
-If you double click on the Single Line model icon (instead of using a single click) , then you can draw a single line (say as part of the roof line), then click on the layout again and draw another segment from the end of the first segment - this will create another model and so on. Or you can use this technique to draw multiple arches at the same time. Click on the model icon again to deselect it.
+### Adding Several Models in a Row
+
+Click a model button **twice**. It stays selected after each model is drawn, so you can draw one model after another (for example several roofline segments or several arches). Click the button again to stop.
 
 > [!TIP]
-> Both of the above examples have alternate ways of being implemented (using the Poly Line model or using the ‘# of Arches ‘ attribute’ in the model definition of the Arch model.
+> There are other ways to do both of these: use a **Poly Line** model for a roofline, or the **# Arches** setting of the Arches model.
 
-On the left of the layout canvas is a window which displays the name of the model that has just been created and the settings of the model.
+### Model Settings
 
-![](images/manual/base6422a5f746f3bf6621.png)
-
-These are default values and you can then edit the values to suit your requirements - (change the name, start channel , number of nodes etc).
+The properties pane on the left shows the new model's settings. These are default values. Change them to suit your prop (name, controller, number of nodes etc.).
 
 See [Model Settings](Model-Settings).
 
-Click on the Preview attribute and change the Preview window if you so require. Set it to ’Unassigned’ if the model is not to be displayed in the House Preview window.
+Use the **Preview** setting to show the model in a different preview, or set it to *Unassigned* if it should not appear in any preview.
 
-You can collapse or expand any of the windows of the model characteristics.
+You can collapse or expand each section of the settings.
 
 > [!NOTE]
-> If you hover on a model name, it will display details of the setup configuration such as the names and channel assignments the model maps to on your controller setup.
-
-> [!TIP]
-> If a Model group name is selected when you create a model , the model will automatically be assigned to the selected Model Group.
+> When you select a model in the list, its tooltip shows the controller and channel it maps to and its node count.
 
 ### Deleting Models
 
-To delete a model, highlight the model on the Layout canvas and press the Delete key or press Ctrl X. You can hold down the cursor and drag to form a rectangle around the model and then delete.
+Select the model and press **Delete**. You can Shift-drag a box in the preview to select several models first.
 
-![](images/manual/image-985.png)
-
-You can also Right Click on the Model name in the Model list panel. A ‘Delete’ pop up window will be displayed. Click on it to confirm and delete the model.
+You can also right-click the model in the Models list and choose **Delete Model** (or **Delete Models** when several are selected). Locked models cannot be deleted this way.
 
 ### Undo
 
-You can also use the Undo function i.e Ctrl-Z to remove the model that has just been added or undo the last model movement. The Undo function can be repeated.
+**Ctrl+Z** undoes the last change, such as adding or moving a model. It can be repeated.
 
-### Creating Multiple Model Instances
+### Copy, Cut and Paste
 
-You can select the model image on the canvas, press Ctrl-C to copy and then Ctrl-V to paste. A new model instance will be created. You can also double-click on the Model icon that you wish to create. The model icon will have a grey/light blue square around it. Then with your mouse left button click on the layout canvas. The model shape will appear on the canvas (surrounded by five blue squares). A left click on the canvas again at the required location will create another instance of the model. And so on. To end the process, click on any of the model icons once.
+Select a model, press **Ctrl+C** to copy it and **Ctrl+V** to paste. xLights picks a spot for the copy and only the new copy is selected. **Ctrl+X** cuts.
 
 ### Rename a Model
 
-A model (name) can be renamed by simply changing the Model name.
+Click the **Name** in the properties pane and type a new name. Model groups that contain the model are updated to the new name.
 
 > [!NOTE]
-> If the model is already part of a Model group, you should update the Model Group definition. If you don’t then xLights will subsequently provide an option to delete or select the new model name when the application is loaded again.
-
-### Modify a Model
-
-Details of a model configuration can be amended by updating the details in the relevant section of the model definition. Save the changes.
-
-### Copy a Model
-
-Once a model has been defined, a quick way to duplicate definitions is to select the model in the Layout window, then use a Ctrl-C to copy it and a Ctrl V to paste it. Save the changes.
+> The `@` character is removed from model names, because `@` is used for start channel references. Submodel, face and state names can contain `@`.
 
 ### Overlap Checks
 
-If the ‘Overlap checks enabled’ attribute is selected, when you click on the model name in the list, it will turn yellow in the layout display to the right. If there is a channel overlap with any other model, then the other model will turn red.
+When **Overlap checks enabled** (bottom of the preview) is ticked, selecting a model colors any other model whose channels overlap it. The overlap color is red by default and can be changed in [Preferences › Colors](Preferences-Colors).
 
-## Right Click Menu
+## Right-Click Menu
 
-![](images/manual/image-848.png)
+Right-click a model in the preview or in the Models list. Some items only appear for certain model types or in 3D mode.
 
-> [!NOTE]
-> The Right Click Menu has some entries that don't apply to individual models and they will not be covered in this section.
+![Right-click menu on a model in the preview](images/layout/preview-model-right-click.png)
 
-### Reset
+| Item | What it does |
+|---|---|
+| **Enter Segment Size** / **Add Point** / **Define Curve** / **Remove Curve** / **Delete Point** | Editing the points and segments of Poly Line and other multi-point models |
+| **Correct Aspect Ratio** | Matrix models only. Resizes the model so its nodes are evenly spaced across and down |
+| **Align With Ground** | 3D mode. Moves the model so its bottom sits on the ground |
+| **Lock** / **Unlock** | Lock a model so it cannot be moved. Locked models have red handles |
+| **Unlink from base show folder** / **Promote to Base Show Folder** | See [Layout › Base Show Folder](Layout-Tab-Layout#base-show-folder) |
+| **Node Layout** | Shows the model's nodes with their string (s1, s2...) and node (n1, n2...) numbers. The grid can be zoomed from 10% to 300% or fitted to the window |
+| **Wiring View** | Shows how to wire the model (see below) |
+| **Wire to Closest Controller with Open Port** | Assigns the model to the nearest controller that has enough free pixel ports in a row for all its strings |
+| **Export as Custom xLights Model** | Saves a built-in model type as a Custom model `.xmodel`. Use it if you wired a prop in a way the built-in type does not support |
+| **Export as 3D Custom xLights Model** | Same, keeping depth, for models that support it |
+| **Export xLights Model** | Saves the model as an `.xmodel` file |
+| **Export Faces/States/SubModels** | Copies this model's faces, states and submodels to other models you pick. It replaces what those models had and cannot be undone |
+| **Add to Existing Groups** / **Remove from Existing Groups** / **Create Group** | Group membership. In the Models list these are **Add Selections to Existing Groups** and **Create Group from Selections** |
+| **Flip Horizontal** / **Flip Vertical** | Mirror the model |
+| **Swap Start/End** | Single Line and Poly Line. Swaps the start and end points |
+| **Replace Model(s) With This Model...** | See [Layout › Replace Model](Layout-Tab-Layout#replace-model) |
+| **Link as Set...** / **Set** | See [Moving Model/Objects](Moving-Model-Objects#linking-models-into-sets) |
+| **Delete Model** | Models list only |
+| **Make Start Channel Valid** / **Make Start Channel Not Overlapping** | Models list only. Shown when the model's start channel is invalid or overlaps another model |
+| **Make All Start Channels Valid** / **Make All Start Channels Not Overlapping** | Models list only. Shown when any model has that problem |
+| **Delete All Aliases** | Models list only. Removes aliases from all models, groups and submodels |
 
-Resets the Current Window View to the default.
-
-### Correct Aspect Ratio
-
-This will resize the model so the number of node in the vertical and horizontal direction are equally spaced.
-
-### Node Layout
-
-The node layout window is then displayed. The s1, s2, etc. represent the string numbers, the n1,n2,n3,etc represent the node count.
-
-![Node Layout Dialog](images/manual/image-794.png)
-
-### Lock
-
-Lock a model in place to prevent it from being moved. The Model handles will appear red when a model is locked.
-
-![](images/manual/image-479.png)
-
-### Unlock
-
-Unlock a model so a model can be moved.
-
-### Export as a Custom xLights Model
-
-Create a Custom Model file from a built in Model Type. Use only if you wire your model in a non support format and a built in type will not work.
+With more than one model selected the menu also has **Bulk Edit**, **Align**, **Distribute** and **Resize**. See [Moving Model/Objects](Moving-Model-Objects).
 
 ### Wiring View
 
-Displays a view of how to wire your model based on the Model properties. This can be saved or printed by right clicking on the dialog.
+Shows how to wire the model, based on its settings. Right-click the dialog to print it, export it (also as DXF), change the theme (Dark, Gray, Light), change the font size, rotate it, or switch between **Front** and **Rear** views.
 
-![](images/manual/image-604.png)
+<!-- SCREENSHOT: Wiring View dialog of a matrix, with its right-click menu open -->
 
 > [!WARNING]
-> By default the Wiring View is set to the **backside** or **reverse view** of the model. To switch to the front side, Select "Front" from the right click menu.
+> By default the Wiring View shows the **rear** of the model. Choose **Front** from the right-click menu to see the front.
 
-### Export xLights Model
+## Bulk Edit
 
-Export a Model as a .xmodel file and save to the local disk.
+With several models selected, **Bulk Edit** sets one value on all of them:
 
-### Replace a Model with a Model
-
-"Swap" a new model with an existing model and kept the model name. Use this if want to change a model and keep the same name. This will prevent Model Groups and sequences from breaking.
+| Item | Sets |
+|---|---|
+| **Active** / **Inactive** | Whether the models are active |
+| **Controller Name** | The controller (only controllers with *Auto Layout Models* on are offered) |
+| **Tag Color**, **Pixel Size**, **Pixel Style**, **Transparency**, **Black Transparency** | Appearance settings |
+| **Shadow Model For** | The shadow model setting |
+| **Rotate X** / **Rotate Y** / **Rotate Z** | Rotation around one axis. Models that cannot rotate on that axis are skipped and listed |
+| **Controller Port**, **Controller Port and Increment**, **Controller Protocol** | Controller connection |
+| **Controller Smart Remote**, **Controller Smart Remote Type**, **Controller Direction**, **Controller Brightness**, **Controller Gamma**, **Controller Colour Order**, **Controller Start Null Nodes**, **Controller End Null Nodes**, **Controller Group Count** | Only when every selected model uses a pixel protocol |
+| **Preview** | Which preview the models are in |
+| **Dimming Curves** | Dimming curve |
 
 ## In This Section
 
@@ -176,4 +180,4 @@ Export a Model as a .xmodel file and save to the local disk.
 - [Window Frame Model](Window-Frame-Model)
 - [Wreath Model](Wreath-Model)
 
-<!-- manual-source: chapters/chapter-four-tabs/models/README.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/model/WiringDialog.cpp); originally from manual chapters/chapter-four-tabs/models/README.md -->

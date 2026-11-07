@@ -4,51 +4,60 @@
 
 ## Download/Import Models
 
-![](images/manual/image-626.png)
+The **Download** and **Import Custom** buttons are in the row of model buttons above the Layout preview.
 
-## Import Model
+<!-- SCREENSHOT: right end of the model button row, with the Download and Import Custom buttons highlighted -->
 
-![Import Model Button](images/manual/image-430.png)
+## Import Custom
 
-After Selecting the Import Model Button, You must click on the layout preview and drag out a box and release, to represent the imported model location.
+Use **Import Custom** to add a model from an `.xmodel` file (for example one made with **Export xLights Model**, or one from a vendor's website).
 
-![Empty Model Box](images/manual/image-207.png)
+1. Click the **Import Custom** button.
+2. Click on the preview and drag out a box, then release. This marks where the model goes.
+3. Choose the `.xmodel` file.
 
-Then select the local .xmodel file with the File Select Window
+<!-- SCREENSHOT: a model just imported with Import Custom, selected in the preview -->
 
-![File Select Window](images/manual/image-781.png)
+The imported model is the same model type it was exported as. If the `.xmodel` file contains a Custom model, the imported model is also a Custom model.
 
-![Imported Model ](images/manual/image-1138.png)
+A single `.xmodel` file can contain more than one model, so several models can be exported and imported together. When such a file is imported, the models keep their positions relative to one another.
 
-The imported model will be the same model type it was exported as. If the .xmodel file contains a custom Model, the imported model will also be a custom model.
+## Download
 
-A single .xmodel file can contain more than one model, allowing several models to be exported and imported together. When a multi-model file is imported, the models keep their relative positions to one another rather than being stacked on top of each other.
+Use **Download** to add a model from a vendor's catalog.
 
-When importing models from another layout, you can choose which groups the imported models should be added to. If the source layout has a ruler defined, the imported model sizes are scaled to match the destination layout's ruler so they arrive at a realistic real-world size.
+1. Click the **Download** button.
+2. Click on the preview and drag out a box, then release. This marks where the model goes.
+3. In the dialog, pick the model and click **Insert Model**.
 
-## Download Model
+<!-- SCREENSHOT: vendor model download dialog with the vendor/category tree, the "Filter models..." box, a selected model with its picture and the Insert Model button -->
 
-![Download Model Button](images/manual/image-986.png)
-
-After Selecting the Download Model button, You must click and drag out a box and release on the layout screen to represent the downloaded model location.
-
-The Model Dialog will appear where you can select the desired model you would like to insert.
-
-![Download Model Dialog](images/manual/image-424.png)
-
-The Model Download dialog supports multi-select, so you can choose several models and download them all at once.
-
-Click Insert and Model will be added to your layout.
-
-![ChromaFlake Model](images/manual/image-487.png)
+| Part of the dialog | What it does |
+|---|---|
+| **Filter models...** | Narrows the vendor/category/model tree to matching models |
+| Model tree | Vendors, their categories and models. You can select several models to download them at once |
+| Vendor details | The vendor's website, Facebook and other links |
+| **Don't download this vendors list of models** | Stops this vendor's catalog being downloaded |
+| **Insert Model** | Adds the selected model(s) to the layout |
 
 > [!NOTE]
-> Models for supported built in model types like trees, stars, wreaths(circle model) will NOT appear in the download model dialog.
+> Models are provided by the vendors, not by xLights. They are free to use in your layout, but the designs are copyrighted and not licensed for recreation or public distribution.
 
 > [!NOTE]
-> If a model is incorrect or missing please contact the specific vendor.
+> If a model is incorrect or missing, please contact the vendor. The catalog is filled by vendors that support the xLights project.
 
-> [!NOTE]
-> The Model Download Dialog is populated by Vendors that support the xLights project. Encourage your specific vendor to support the project if they want their models to be included.
+## Import from Another Layout
 
-<!-- manual-source: chapters/chapter-four-tabs/download-import-models.md @ 72771a0 -->
+To copy models from another show, right-click the preview and choose **Import Previews/Models/Groups/Viewpoints**, then pick that show's `xlights_rgbeffects.xml` file.
+
+<!-- SCREENSHOT: "Import Previews, Models and Viewpoints" dialog with the tree of previews, models, groups and viewpoints, the filter box and "Include empty model groups" -->
+
+- Tick the previews, models, groups and viewpoints to import. A filter box helps find them, and right-clicking the tree offers **Select All Model Groups**.
+- **Include empty model groups** also imports groups that are empty in the other show.
+- Previews that do not exist yet in your show are created.
+- You can choose which of your groups the imported models are added to.
+- If the other layout has a **Ruler**, imported model sizes are scaled to match your layout's ruler so they arrive at a realistic size.
+
+**Import LOR S5 Models/Groups** on the same menu imports from a Light-O-Rama S5 preview.
+
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/import_export/VendorModelDialog.cpp, src-ui-wx/model/ImportPreviewsModelsDialog.cpp); originally from manual chapters/chapter-four-tabs/download-import-models.md -->

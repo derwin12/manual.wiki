@@ -2,44 +2,33 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Circle Model**
 
-## Circle model
+The Circle model draws one or more concentric rings of nodes. Use it for pixel rings, circular props and "bullseye" props with several rings. A new Circle model is created as one ring of 50 nodes.
 
 ![](images/manual/base64ce80058f227636b5.png)
 
-### # of Strings
+<!-- SCREENSHOT: Circle model selected on Layout > Models, Model Properties grid with Layers expanded -->
 
-The # of Strings corresponds to the physical number of strings for that mode&#x6C;**.** This should match the number of controller ports you plan to use.
+## Layers
 
-### Nodes/String or Lights/String
-
-The Nodes per String or Lights per String represents the physical number of light nodes, bulbs or pixels in each string. If the # of Strings is set to 2 and the Nodes per String is 100, the model will contain 200 total nodes.
-
-### Center %
-
-The Center % is used to indicate how much area the empty area of the circle occupies. Decreasing it will drop the circles inwards and increasing it will push the circles outwards.
-
-### Layers
-
-The Layers attribute value describe the concentric rings in the circle. This will create node count settings for each layer. The sum of the node counts must add up to the number of nodes in the model.
-
-![](images/manual/image-732.png)
+**Layers** sets the number of concentric rings. With more than one layer, a node count appears for each ring: the innermost is labelled **Inside**, the outermost **Outside**, and the ones between **Layer 2**, **Layer 3**, and so on. When **# Strings** is 1, **Nodes/String** is updated to the total of the layer counts.
 
 ![](images/manual/base6437c0669337ad8541.png)
 
-### Starting Location
+**Center %** sets how much of the circle is left empty in the middle. Lower values pull the inner rings towards the centre; higher values push them out towards the outer ring.
 
-The default starting pixel is at the bottom of the circle, go clockwise on the outside ring and then the next inner ring wired and so on. The Starting Location can be changed to start at the top of circle, or start on the inter ring or run counterclockwise if needed.
+## Settings
 
-![](images/manual/image-104.png)
+These are the Circle-specific settings. Name, start channel, controller connection, string type, dimming and the other settings shared by all models are described in [Model Settings](Model-Settings).
 
-## Model Settings
-
-<!-- TODO: screenshot -->
-
-| **Options/Setting** | **Description** |
+| Setting | Meaning |
 | --- | --- |
-| **Center %** | How much of the circle is taken up by the empty center area (0-100). Decreasing it pulls the rings inward; increasing it pushes them outward. |
-| **Layers** | The number of concentric rings in the circle (1-100). When more than one layer is set, a node count is exposed for each layer (the innermost is labelled **Inside**, the outermost **Outside**, the rest **Layer 2**, **Layer 3**, etc., each 1-1000). The layer node counts must add up to the total number of nodes in the model. |
-| **Starting Location** | Where wiring begins and which way it runs. Choices: **Top Outer-CCW**, **Top Outer-CW**, **Top Inner-CCW**, **Top Inner-CW**, **Bottom Outer-CCW**, **Bottom Outer-CW**, **Bottom Inner-CCW**, **Bottom Inner-CW**. The default starts at the bottom of the outer ring and runs clockwise (Bottom Outer-CW). |
+| **# Strings** | Number of strings in the model, typically the number of controller connections the prop uses. 1-100. |
+| **Nodes/String** | Number of nodes (pixels) on each string. 1-2000. Labelled **Lights/String** for single-colour (single node) string types. |
+| **Center %** | Size of the empty centre as a percentage of the radius. 0-100. |
+| **Layers** | Number of concentric rings, 1-100, with a node count per ring (**Inside**, **Layer 2** ... **Outside**, 1-1000 each) when there is more than one. |
+| **Starting Location** | Where the wiring starts and which way it runs: **Top Outer-CCW**, **Top Outer-CW**, **Top Inner-CCW**, **Top Inner-CW**, **Bottom Outer-CCW**, **Bottom Outer-CW**, **Bottom Inner-CCW**, **Bottom Inner-CW**. *Outer* starts on the outside ring and works inwards; *Inner* starts on the inside ring and works outwards. The default is **Bottom Outer-CW**. |
 
-<!-- manual-source: chapters/chapter-four-tabs/models/circle-model.md @ 72771a0 -->
+> [!TIP]
+> From 2026.20, **Symmetrize (Rotational)** (right-click in the SubModels tab) is available on Circle models again: define a submodel for one segment and it generates the rotated copies around the circle.
+
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/CirclePropertyAdapter.cpp, src-core/models/CircleModel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/circle-model.md -->

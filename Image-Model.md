@@ -2,24 +2,25 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Image Model**
 
-### Image Model
-
 ![Image Model](images/manual/image-641.png)
 
-The Image Model is used to represent single channel props like blow-molds, inflatables or incandescent cutouts/wire-frames. You load a picture of the prop and xLights will illuminate the picture based on the channel value. The Off brightness can be set to a value above zero(10% in the example) so it is still visible in the layout when the channel is off. This Model only works with Single Channel or Single Channel Intensity string types not RGB lights or pixels.
+The Image model shows a picture of a prop, lit according to the model's channel values. Use it for props you cannot show as dots of light, such as blow molds, inflatables and incandescent cut-outs or wire-frames. Load a photo or drawing of the prop and xLights brightens and dims the picture as the prop is sequenced.
 
-![Image Model Settings](images/manual/image-552.png)
+With a **Single Color** string type the picture is shown in its own colours and its brightness follows the channel. With an RGB string type the picture is turned into a greyscale image and tinted with the colour being sent, so it can show colour changes as well.
 
-When a JPG image includes an orientation (EXIF) tag, xLights honors it so the picture is displayed the right way up automatically, matching how it appears in other photo viewers.
+![Properties of an Image model](images/layout/model-properties-image.png)
 
-## Model Settings
+## Settings
 
-<!-- TODO: screenshot -->
+These are the Image-specific settings. Name, start channel, controller connection, string type and the other settings shared by all models are described in [Model Settings](Model-Settings).
 
-| **Options/Setting** | **Description** |
+| Setting | Meaning |
 | --- | --- |
-| **Image** | The picture file used to represent the prop. Supported formats include PNG, BMP, JPG/JPEG, GIF and WebP. |
-| **Off Brightness** | Brightness used to display the image when the channel is off, so the prop stays visible in the layout. Range 0&ndash;200; a value above 0 (for example 10%) keeps a dim outline visible when the channel value is zero. |
-| **Read White As Alpha** | When enabled, white/grey pixels in the image are treated as transparency (alpha) based on their brightness, letting the background show through instead of appearing as solid white. |
+| **Image** | The picture of the prop. Image files: png, bmp, jpg, gif, jpeg, webp. |
+| **Off Brightness** | How bright the picture is drawn when the channel is off, so the prop stays visible on the layout. 0-200; for example 10 keeps a dim picture showing. |
+| **Read White As Alpha** | For grey pixels (equal red, green and blue), uses the pixel's brightness as its transparency: black becomes fully transparent and white fully opaque. Useful for a picture of lights on a black background. |
 
-<!-- manual-source: chapters/chapter-four-tabs/models/image-model.md @ 72771a0 -->
+> [!NOTE]
+> **Faces**, **Dimming Curves**, **States**, **Strand/Node Names**, **SubModels**, **Pixel Size**, **Pixel Style** and **Black Transparency** do not apply to Image models and are greyed out.
+
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/ImagePropertyAdapter.cpp, src-core/models/ImageModel.cpp); originally from manual chapters/chapter-four-tabs/models/image-model.md -->

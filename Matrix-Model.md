@@ -2,44 +2,42 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Matrix Model**
 
-### Matrix Model
+The Matrix model is a flat rectangular grid of nodes: pixel matrices and panels, mega-matrices, and "curtains" of strings hung side by side. A new Matrix is 16 strings of 50 nodes, horizontal, starting at the top left.
 
 ![](images/manual/base648038b4f1a6b4b22f.png)
 
-The direction can be defined as horizontal (the most common) or vertical. The ‘# Strings’ refers to the number of controller connections of the matrix. The Nodes/String refers to the number of nodes in each string. The 'Strands/String' is the number of 'rows' or zigzags per string. With AC lights ‘# Strings’ is the number of channels the Lights/string is the lights per string.
+**Direction** is usually **Horizontal** (strings run across) or **Vertical** (strings run up and down). **# Strings** is the number of strings, typically the number of controller connections; **Nodes/String** is the number of nodes on each string; and **Strands/String** is how many rows (zig-zags) each string makes. For AC (single-colour) lights, **# Strings** is the number of channels and **Lights/String** the lights on each.
 
-The starting location indicates where the matrix is connected to the controller (or where channel 1 of the matrix is).
+**Starting Location** is the corner where the matrix connects to the controller, that is, where node 1 is.
 
-![](images/manual/image-1209.png)
-
-Above is an example of a horizontal matrix with 16 rows and 50 pixels per row.
+For example, a horizontal matrix of 16 strings x 50 pixels has 16 rows of 50 pixels:
 
 ![](images/manual/image-2-1.png)
 
-If the **Strands/String** is set to '2' it will add a zigzag and there will be 32 rows with 25 pixels per row.
-
-![](images/manual/image-4-1.png)
+Setting **Strands/String** to 2 folds each string once, giving 32 rows of 25 pixels:
 
 ![](images/manual/image-3-1-1.png)
 
-**Alternate Nodes** will "hop" every other node down and back to have the string start and stop at the same location.
+**Alternate Nodes** hops every other node on the way out and fills the gaps on the way back, so each string starts and ends at the same edge:
 
 ![](images/manual/image-5-1.png)
 
-### Don't Zig Zag
+With **Don't Zig Zag** ticked, every strand starts on the same side (bottom or left) and ends on the opposite side, instead of folding back at the ends.
 
-When Enabled all strands will start at the bottom and end at the top or start at left and end at the right. The strands normally "fold" or zigzag at the top and/or bottom.
+![Properties of a Matrix model](images/layout/model-properties-matrix.png)
 
-## Model Settings
+## Settings
 
-<!-- TODO: screenshot -->
+These are the Matrix-specific settings. Name, start channel, controller connection, string type, dimming and the other settings shared by all models are described in [Model Settings](Model-Settings).
 
-| **Options/Setting** | **Description** |
+| Setting | Meaning |
 | --- | --- |
-| **Direction** | Orientation of the matrix: **Horizontal** (the most common) or **Vertical**. |
-| **Alternate Nodes** | "Hops" every other node down and back so the string starts and stops at the same location. Disabled when **Don't Zig Zag** is enabled. |
-| **Don't Zig Zag** | When enabled, every strand starts at the bottom and ends at the top (or starts at the left and ends at the right) instead of folding/zigzagging at the ends. Disabled when **Alternate Nodes** is enabled. |
-| **Strands/String** | The number of rows (zigzags) per string (1-2500). Setting it to 2, for example, folds each string into two rows. Must divide evenly into Nodes/String. |
-| **Starting Location** | Where channel 1 of the matrix connects to the controller: **Top Left**, **Top Right**, **Bottom Left**, or **Bottom Right**. |
+| **Direction** | **Horizontal** or **Vertical**. |
+| **Alternate Nodes** | Hops every other node out and back so a string starts and ends at the same edge. Greyed out when **Don't Zig Zag** is ticked. |
+| **Don't Zig Zag** | Every strand runs the same way instead of folding back. Greyed out when **Alternate Nodes** is ticked. |
+| **# Strings** | Number of strings, typically the number of controller connections the prop uses. For a horizontal virtual matrix this is also its height. 1-10000. |
+| **Nodes/String** | Number of nodes on each string; for a horizontal virtual matrix, also its width. 1-10000. Labelled **Lights/String** for single-colour (single node) string types. |
+| **Strands/String** | How many times each string zig-zags (rows per string). 1-2500. Must divide evenly into **Nodes/String**; the field turns red if it does not. |
+| **Starting Location** | Where node 1 is: **Top Left**, **Top Right**, **Bottom Left**, **Bottom Right**. |
 
-<!-- manual-source: chapters/chapter-four-tabs/models/matrix-model.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/MatrixPropertyAdapter.cpp, src-core/models/MatrixModel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/matrix-model.md -->

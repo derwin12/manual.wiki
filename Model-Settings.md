@@ -4,249 +4,225 @@
 
 ## Model Settings
 
-The model settings determine the physical properties of the model or prop. These setting are critical for how xLights determines the render sequence data, start channels, and controller connections.
+The model settings describe the physical prop. They decide how xLights renders sequence data, works out start channels and connects the model to a controller.
 
-![](images/manual/image-678.png)
+Select a model to see its settings in the properties pane. The sections are described below, in the order they appear.
 
-### Name
-
-The name of the model. The Model name can be changed by clicking on the existing name and changing to a new value.
-
-### # Strings
-
-The # of Strings corresponds to the physical number of strings for that model and is generally 1.
-
-### Nodes/String
-
-Nodes per String denotes the number of nodes/pixels per string. If your model has 2 strings and 50 node per string, the total number of nodes is 100.
-
-### Lights/Node
-
-Lights per Node denotes the number of physical lights per node. (i.e. for pixel strips with 3 LEDs per controller chip, this would be 3).
-
-### Lights/String
+![Properties of a Single Line model](images/layout/model-properties-single-line.png)
 
 > [!NOTE]
-> ### **Only available when the 3/4 Channel RGB Selected or Single Color string type is selected.**
+> Models linked from the base show folder are shown greyed out and cannot be edited here.
 
-Lights per String denotes the number of lights per string. This will be used instead of the Nodes/String and Lights/Node settings.
+## Name
 
-### Start Location
+The name of the model. Click it and type a new name. Groups that contain the model are updated.
+Submodel names cannot be changed here.
 
-Location of the first pixel or first channel location. "Green Square" means the starting location is the green square on the layout and "Blue Square" means the starting location is the blue square.
+## Model Type Settings
+
+The first section is named after the model type (for example *Single Line*). Its settings depend on the type. Common ones are:
+
+| Setting | Meaning |
+|---|---|
+| **# Strings** | Number of strings. This is typically the number of connections from the prop to your controller |
+| **Nodes/String** | Number of nodes (pixels) per string. With 2 strings of 50 nodes the model has 100 nodes |
+| **Lights/Node** | Number of physical lights per node (for example 3 for a strip with 3 LEDs per chip) |
+| **Lights/String** | Shown instead of *Nodes/String* and *Lights/Node* when the whole string is one node, such as *3 Channel RGB* or *Single Color* string types |
+| **Starting Location** | Where the first pixel is. *Green Square* means the green handle on the layout, *Blue Square* means the blue handle |
 
 ![](images/manual/image-1145.png)
 
+See the page for each model type (listed on [Models](Layout-Tab-Models)) for its own settings.
+
 ## Controller
 
-xLights has two systems to define model start channel locations. If the controller dropdown is set to a controller name specified in the controller tab, the start channel will be auto generated based on the Controller Port and Model Chaining settings. **This is the preferred method of configuring start channels.**
+xLights has two ways to set a model's start channel.
 
-![](images/manual/image-700.png)
+| Controller value | Meaning |
+|---|---|
+| A controller name | The start channel is worked out from the **Port** and **Model Chain** settings. **This is the preferred method.** |
+| *Use Start Channel* | You set the **Start Channel** yourself |
+| *No Controller* | The model is not on any controller |
 
 > [!NOTE]
-> If no controller names appear in the dropdown, double check the Auto Layout Model is enabled in the Controller Tab.
+> Only controllers with **Auto Layout Models** turned on appear in the list. See [Controller Settings](Controllers-Settings).
 
 ## Start Channel
 
-![](images/manual/image-709.png)
+The start channel is the first channel of the model's first node. xLights calculates the end channel from the model settings.
 
-The Start Channel corresponds to the starting channel of the first node for the model. xLights will automatically calculate the end channel based on the model settings.
+It can only be edited when **Controller** is *Use Start Channel*. Click the cell and then the **...** button to open the **Start Channel** dialog, which supports absolute, universe, start/end of another model, and controller based addressing.
 
-If the controller dropdown is set to "Use Start Channel", by Default, xLights will "chain" all you models together, this means the start channels will just follow the previously model.
+See [Setting Start Channels](Setting-Start-Channels).
 
-In this example, the Start Channel has been set to start immediately after the ‘Candy Canes-2’ model.
+### Indiv Start Chans
 
-![](images/manual/image-284.png)
+For models with more than one string, tick **Indiv Start Chans** to set a separate start channel for each string. This is useful when the channels are not contiguous. It cannot be used when the model is assigned to a controller.
 
-xLights will automatically calculate the start channel and end channels, and if the ‘Candy Canes-2’ model’s channels change, then the start and end channels for this model will automatically be recalculated.
+## Model Chain
 
-Click the ellipse button (three periods) to edit the start channel.
-
-![](images/manual/image-126.png)
-
-Model Start Channel can use Absolute, Universe, Start/End of Model or Controller based addressing.
-
-![](images/manual/image-671.png)
-
-### Individual Start Channels
-
-For models with multiple strands or elements, you can specify the start channel for each strand individually if required. This is useful where the channel numbering is not contiguous.
-
-![](images/manual/image-1180.png)
+Shown when the model has a controller, protocol and port. It sets which model this one follows on the same port: *Beginning* (first on the port), or after another model.
 
 ## Shadow Model For
 
-Shadow Model allows model to be used as surrogates models for unique render styles or controller configuration. This will disable the channel overlap warnings, as it was intentional.
+A shadow model is a stand-in for another model, used for different render styles or controller setups. Overlap warnings are not shown for it, as the overlap is intended.
 
-## Preview Display
+When you pick the target model, xLights links the target's start channel to the shadow model (`@ShadowModel:1`) and clears the target's controller, unless the target already uses a model or controller reference.
 
-The Preview setting controls whether the model is to appear in the House Preview screen and also which Preview layout screen. Click within the setting to open up a window which lists all the available Previews. If you have created additional Preview layouts, they will be listed in the window.
+## Description
 
-The ‘Default’ value represents the default preview window.
+Free text for your own notes.
 
-![](images/manual/base64e4e88339c80b39b4.png)
+## Preview
 
-‘All Previews’ indicates that the Model is to be displayed in all Preview Windows.
+Which preview the model appears in.
 
-‘Unassigned’ indicates that the model will not be displayed as it is not assigned to a Preview window
-
-‘Unassigned’ is sometimes useful where the same physical item has been re-defined using more than one model definition for ease of programming the effects. One of them should have the Preview set to ‘Unassigned’ and the other should not.
-
-The ‘2nd Preview’ is one that has been user created.
+| Value | Meaning |
+|---|---|
+| **Default** | The default preview |
+| **All Previews** | Every preview (except *Unassigned*) |
+| **Unassigned** | No preview. Useful when the same physical item is defined by more than one model for easier sequencing - set one of them to *Unassigned* |
+| *Your previews* | Previews you created. See [Editing Layout Preview](Editing-Layout-Preview) |
 
 > [!NOTE]
-> There are 4 rules to determine if a model shows up on a Preview.
+> A model shows up on a preview when any of these is true:
 >
-> The model is assigned to the Preview.
->
-> 1. The model is assigned to All Previews.
-> 2. The model is a member of a model group that is assigned to the Preview.
-> 3. The model is a member of a model group that is assigned to All Previews.
+> 1. The model is assigned to the preview.
+> 2. The model is assigned to *All Previews*.
+> 3. The model is in a model group that is assigned to the preview.
+> 4. The model is in a model group that is assigned to *All Previews*.
 
-## Strand / Node Names
+## Strand/Node Names
 
-![](images/manual/image-388.png)
+The label shows the node count, for example *Strand/Node Names (100 nodes)*. Click **--Click To Edit--** to name each strand and node. The dialog has **Strand Names** and **Node Names** lists and a **Generate Node Names** button.
 
-Click the ellipse button (three periods) to edit the Strand / Node Names.
+Names are useful for single channel models that are grouped together (singing faces, tombstones, DMX props etc.). In the sequencer the strands and nodes are shown with these names.
 
-![](images/manual/pasted-image-0-40.png)
+<!-- SCREENSHOT: Strand/Node Names dialog -->
 
-Each strand and node can have a name assigned to it. This is useful where for example you have single channel models that are grouped together (singing faces, tombstones or DMX props etc). On the sequencer, double clicking on the strand reveals the nodes with meaningful names against them.
+## Faces, States and SubModels
 
-## Faces
+The labels show how many are defined, for example *Faces (2)*, *States (1)*, *SubModels (4)*. Clicking any of them opens the **Model Definitions** dialog on that tab. Faces, States and SubModels are tabs in one dialog with a shared model preview.
 
-This setting is used to specify the Faces definition for custom models that support Singing faces.
+- Faces: see [Singing Faces](Singing-Faces).
+- States: see [State](Effect-State).
+- SubModels: see [SubModels](Layout-Tab-SubModels).
 
-![](images/manual/image-282.png)
-
-Click the ellipse button (three periods) to edit the Faces.
-
-Functionality has been covered in the Singing Faces section.
-
-See [Singing Faces](Singing-Faces).
+The dialog asks before closing with **Cancel** if you have made changes.
 
 ## Dimming Curves
 
-![](images/manual/image-257.png)
+The dimming curve changes the brightness and gamma of this model's lights in the rendered output.
 
-The Dimming Curves setting can be used to change/reduce the brightness of the lights for a specific model. The intensity of the lights is accordingly changed/reduced from its default value of 100%. Use the "Brightness" slider where you can reduce (or increase, but 99% of the time, you reduce) the brightness of the model in the FSEQ. Change the gamma curve of each of the red, blue or green values.
+<!-- SCREENSHOT: Dimming Curves dialog with the Single Brightness/Gamma tab -->
 
-You can select from the options to have a single gamma value or change individual gamma values. You can also select the values from a file, in which case you are prompted for the location of the file.
+| Choice | Meaning |
+|---|---|
+| **Single Brightness/Gamma** | One **Brightness** and **Gamma** for all colors |
+| **RGB Brightness/Gamma** | Separate **Brightness** and **Gamma** for **Red**, **Green** and **Blue** |
+| **Single Curve From File** | One curve loaded from a file |
+| **RGB From File** | A curve per color loaded from files |
 
-![](images/manual/base64bc7cb70c23e7dc47.png)
+## Aliases
 
-| **Color**       | RGB Values        |
-| --------------- | ----------------- |
-| Orange          | R:255 G:37 B:0    |
-| Orange          | R:255 G:48 B:0    |
-| Darker Orange   | R:255 G:29 B:0    |
-| Hot Pink        | R:255 G:0 B:93    |
-| Turquoise       | R:8 G:255 B:143   |
-| Congo Blue      | R:33 G:0 B:148    |
-| J. Winter Blue  | R:0 G:0 B:140     |
-| Jade            | R:0 G:181 B:165   |
-| JAS Green       | R:86 G:222 B:0    |
-| Med Yellow      | R:255 G:247 B:0   |
-| Oklahoma Yellow | R:255 G:211 B:0   |
-| Bastard Pink    | R:255 G:115 B:107 |
-| Grass Green     | R:0 G:109 B:44    |
-| Royal Purple    | R:40 G:0 B:123    |
+The label shows how many aliases the model has. Aliases are alternate names for this model which might match a model in a sequence you are importing from. They are used by the **Auto Map** button when importing.
 
-> [!NOTE]
-> It helps when all of your LEDs have the same wavelength of colors in them. If one set has a darker red or blue you'll get different colors out of those on the same values.
+## In Model Groups / In Model Set
 
-## State
+Read-only rows. **In Model Groups** lists the groups that contain the model. **In Model Set** shows the [model set](Moving-Model-Objects#linking-models-into-sets) it belongs to.
 
-![](images/manual/image-1175.png)
+## Controller Connection
 
-This setting is used to specify the State definition for custom models. Functionality has been covered in the State Effect section.
+These settings are used when uploading to a controller (see [Controllers](Controllers-Tab)). Not all controllers support every setting, and some only allow one value per port.
 
-See [State](Effect-State).
+<!-- SCREENSHOT: Controller Connection section expanded for a pixel model, showing Port, Protocol and the Set ... options -->
 
-## Sub-Models
+| Setting | Meaning |
+|---|---|
+| **Port** | The controller output the model is on. For a serial protocol such as DMX this is the serial port; for a pixel protocol such as WS2811 it is the pixel output |
+| **Protocol** | The pixel or serial protocol |
+| **Use Smart Remote** / **Smart Remote Type** / **Smart Remote** | Smart remote (receiver) settings, on controllers that support them |
+| **Max Cascade Remotes** | Number of smart remotes on a chain to use. If the start is B and this is 2, remotes B and C are used |
+| **Cascade On Port** | When ticked the order is 1A 1B 1C...; when not ticked it is 1A 2A 3A 4A 1B... |
+| **Set Start Null Pixels** / **Set End Null Pixels** | Override the number of null pixels at the start or end |
+| **Set Brightness** / **Set Gamma** / **Set Color Order** / **Set Pixel Direction** / **Set Group Count** / **Set Zig Zag** / **Set Smart Ts** | Tick to override the controller's value for this model, then set the value |
+| **Unit ID**, **Start Pixel**, **340 Pixels Per Port**, **String Unit IDs** | Light-O-Rama enhanced protocols only |
+| **Speed**, **Channel** | Serial protocols |
 
-![](images/manual/image-230.png)
+## String Properties
 
-This setting is used to specify parts of a model to be controlled as if it were its own model. This is used for example if you have a wire frame with 2 arm positions you then can sub model those and control them without the need for adding a 2nd or 3rd model.
+### String Type
 
-Click the ellipse button (three periods) to edit the Sub-Models
+The String Type sets the kind of lights and their color order.
 
-![Submodel Dialog](images/manual/image-1126.png)
+| Type | Use | Channels |
+|---|---|---|
+| RGB Nodes, RBG Nodes, GBR Nodes, GRB Nodes, BRG Nodes, BGR Nodes | Smart RGB pixels in that color order | 3 per node |
+| Node Single Color | Single color pixels, each individually controlled. These are very uncommon | 1 per node |
+| 3 Channel RGB | "Dumb" RGB strings or RGB flood lights | 3 per string |
+| 4 Channel RGBW, 4 Channel WRGB | "Dumb" RGBW strings or RGBW flood lights | 4 per string |
+| Strobes | Strobe lights | 1 per string |
+| Single Color | One color string of lights. Responds to its color in the sequence | 1 per string |
+| Single Color Intensity | One color string of lights. Responds to any color | 1 per string |
+| Superstring | Several single color strings. Each responds to its own color | 1 per color |
+| WRGB, WRBG, WGBR, WGRB, WBRG, WBGR Nodes and RGBW, RBGW, GBRW, GRBW, BRGW, BGRW Nodes | RGB + white pixels in that order | 4 per node |
+| RGBWW Nodes | RGB, cool white and warm white pixels | 5 per node |
 
-You will find the sub-model listed as parent model name/sub model name. This can be added to groupings and added to sequencing as a stand alone model.
+### Color
 
-See the Sub-Models Section for more info.
+For the single color types, the color the string responds to. If it is set to White, it only lights when white is on in the sequence. If it is set to Red, it lights when red is on (255,0,0) or when white is on (because white is 255,255,255).
 
-See [SubModels](Layout-Tab-SubModels).
+For **Superstring**, **Colours** sets how many colors there are, with a color for each.
 
-## Controller connection
+### RGBW Color Handling
 
-The Controller Connection settings are used for the Upload to Controller Options in the Controller Tab. Port specify which output of the controller is being used by this model. Protocol is the pixel type or serial type. If a serial protocol is set i.e. DMX the Port setting sets which DMX Port is used on the controller. If the Protocol is set to a pixel protocol i.e. ws2811 the Port setting sets which pixel output is used on the controller board. The additional settings(Null Pixels, Brightness, Gamma, Color Order, etc) will override the setting in the controller if checked. Not all controllers support all settings and some controllers only support one setting per controller port.
-
-![](images/manual/image-116.png)
-
-Upload to Controller is covered under controller tab.
-
-## String properties
-
-#### String Type
-
-The String Type enables you to set or change the ‘RGB’ orientation of your nodes.
-
-The first six options in the list below are used for Pixels - these can also be set in the hardware controller. Dumb pixels are set to either 3 Channel RGB or 4 channel RGB and single “A/C” or store bought fairy lights are set to single channel.
-
-![](images/manual/base648a4df27cffcabea4.png)
-
-<table data-full-width="false"><thead><tr><th>Type</th><th width="312">Option</th><th>Channels</th></tr></thead><tbody><tr><td>RGB Nodes</td><td>3 Color Pixel Strings. Standard WS2811 Bullet Type Pixels</td><td>3 Channels per Node(Pixel)</td></tr><tr><td>Node Single Color</td><td>Single Color Pixel Strings</td><td>1 Channels per Node(Pixel)</td></tr><tr><td>3 Channel RGB</td><td>3 Channel 'Dumb' RGB Pixel Strings or RGB Flood Lights</td><td>4 Channels per String</td></tr><tr><td>4 Channel RGBW/WRGB</td><td>4 Channel 'Dumb' RGB Pixel String or RGBW Flood Lights</td><td>4 Channels per String</td></tr><tr><td>Strobes</td><td>Single Channel Strobe Bulb, Flashes every 7th frame of sequence</td><td>1 Channels per String</td></tr><tr><td>Single Color</td><td>Single Color String of Lights, Ex: LED/Incandescent Strings. String will responds to that color in the Sequencer.</td><td>1 Channels per String</td></tr><tr><td>Single Color Intensity</td><td>Single Stand String of Lights, Ex: LED/Incandescent Strings. String will responds to ANY color in the Sequencer.</td><td>1 Channels per String</td></tr><tr><td>Superstring</td><td>Multiple Single Color String of Lights. Strings will responds to the colors in the Sequencer.</td><td>Number of Colors * 1 Channels per String</td></tr><tr><td>WRGB Nodes</td><td>RGB and White Color Pixels</td><td>4 Channels per Node(Pixel)</td></tr><tr><td>RGBWW Nodes</td><td>RGB, Cool White, Warm White Color Pixels</td><td>5 Channels per Node(Pixel)</td></tr></tbody></table>
-
-#### Color
-
-The Color setting is used for Single Color/Node Single Color String types to define which color the string responds to. If set to White , then only when the White is on, on the sequence , will it light. If set to say Red , then it will light if Red is on (which is 255,0,0) or if White is on (because White sets 255,255,255 on).
-
-#### RGBW Color Handling
-
-#### RGB -> W
-If the RGB color values are all equal ( R == B == G ), the White Channel is used and the RGB are disabled.
-
-#### RGB
-If the RGB color channels are used and the White Channel is disabled.
-
-#### White Only
-If the White channel are used and the RGB color Channels is disabled.
-
-#### Advanced
-The Hue value of the RGB color is calculated for the White Channel values RGB Channel is darkened to compensate for the white color value.
-
-#### While On All
-If the RGB color values are all equal ( R == B == G ), the White Channel is used and the RGB Channel also output the color data.
+| Value | Meaning |
+|---|---|
+| **R=G=B -> W** | If the red, green and blue values are all equal, the white channel is used and RGB are off |
+| **RGB Only** | Only the RGB channels are used; white is off |
+| **White Only** | Only the white channel is used |
+| **Advanced** | White is calculated from the color and the RGB channels are darkened to make up for it |
+| **White On All** | If red, green and blue are equal, the white channel is used and RGB also output the color |
 
 ## Appearance
 
-The Appearance setting is used to determine how a particular element is displayed when viewed in the Layout, House Preview and Model windows. By increasing the Pixel Size, the appearance of the element (a flood or any other small element) can be made to display a bigger size. The Transparency and Black Transparency values can be used to adjust how opaque or transparent the element is on the display. If the Active option is unchecked the model will not be shown in the layout screen.
+How the model is drawn in the Layout tab, House Preview and model windows.
 
-![](images/manual/screen-shot-2021-08-13-at-22304-pm.png)
+<!-- SCREENSHOT: Appearance section expanded -->
 
-Tag Color adds at color indicator before the model name in the sequence tab.
+| Setting | Meaning |
+|---|---|
+| **Active** | If unticked the model is not shown in the layout |
+| **Pixel Size** | Draws each pixel bigger, useful for floods or other small props |
+| **Pixel Style** | How a pixel is drawn: Square, Smooth, Solid Circle or Blended Circle |
+| **Transparency** | How see-through the model is |
+| **Black Transparency** | How see-through the model's unlit (black) pixels are |
+| **Tag Color** | A color mark shown next to the model's name in the model list |
 
-![Tag Color](images/manual/screen-shot-2021-08-13-at-22931-pm.png)
+## Dimensions
+
+Shown only when the layout has a **Ruler** 3D object. **Width**, **Height** and (for models that can be scaled in depth) **Depth** show the model's real-world size in the ruler's units, and can be typed in. See [Objects](Layout-Tab-Objects#ruler).
 
 ## Size/Location
 
-The size/location settings describes where on the Layout screen a model has been place, and its relative size to the model grid. XYZ are the center point of the model. ScaleXYZ determine the size of the model. If a model is locked it cannot be moved. Locked models will have red handles in the layout window.
+Where the model is in the layout and how big it is. The values change as you move, size and rotate the model, so you normally do not need to type them.
 
-![](images/manual/screen-shot-2021-08-13-at-22444-pm.png)
+<!-- SCREENSHOT: Size/Location section expanded for a matrix model -->
 
-These values "auto adjusts" as you move or change the size and orientation of the model image and normally does not have to be manually set or adjusted. Model can be locked and unlocked with the right click menu.
+| Setting | Meaning |
+|---|---|
+| **Locked** | A locked model cannot be moved. Locked models have red handles. You can also lock and unlock from the right-click menu |
+| **X**, **Y**, **Z** | Position of the model's center |
+| **ScaleX**, **ScaleY**, **ScaleZ** | Size |
+| **RotateX**, **RotateY**, **RotateZ** | Rotation |
 
-![Model's Right Click Menu](images/manual/screen-shot-2021-08-13-at-23324-pm.png)
-
-![Locked Model](images/manual/screen-shot-2021-08-13-at-23159-pm.png)
+Two-point models (lines, arches, canes) show **WorldX/Y/Z** and the two end points **X1/Y1/Z1** and **X2/Y2/Z2** instead. Some also have **Height**, **Shear** and rotation settings.
 
 > [!TIP]
-> In the event that the model has ‘disappeared’ from the screen or has shrunk or is hidden behind another model, then adjusting these values to a larger value can help to locate the model after which the model image can be adjusted as usual.
+> If a model has "disappeared", shrunk to nothing or is hidden behind another model, typing larger values here can help you find it again.
 
 ## In This Section
 
 - [Setting Start Channels](Setting-Start-Channels)
 
-<!-- manual-source: chapters/chapter-four-tabs/models/model-attribute/README.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, ScreenLocationPropertyHelper.cpp, PropertyGridHelpers.cpp, src-ui-wx/model/ModelDimmingCurveDialog.cpp, StrandNodeNamesDialog.cpp, ModelDefinitionsDialog.cpp); originally from manual chapters/chapter-four-tabs/models/model-attribute/README.md -->

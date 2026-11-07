@@ -4,23 +4,34 @@
 
 ## Layout Previews
 
-![](images/manual/base6478f3ec5f3990199a.png)
+![The Preview dropdown](images/layout/preview-dropdown.png)
 
-You can select which models you wish to see on your Layout Preview.  This is done by first selecting the Preview that you want to be active from the Preview selection window.
+The **Preview** dropdown above the layout chooses which preview you are looking at and editing. The Models and Groups lists only show the models and groups in that preview.
 
-There are three built in preview options: ‘Default’, ‘All Models’ and ‘Unassigned’. You also have the ability to create new preview windows.
+There are three built-in choices: **Default**, **All Models** and **Unassigned**. You can also create your own previews with **&lt;Create New Preview&gt;** (see [Editing Layout Preview](Editing-Layout-Preview)).
+
+| Choice | Shows |
+|---|---|
+| **Default** | Models whose **Preview** setting is *Default* or *All Previews*, and the models in groups set to those |
+| **All Models** | Every model and group in the show |
+| **Unassigned** | Models whose **Preview** setting is *Unassigned* |
+| *Your previews* | Models and groups set to that preview or to *All Previews* |
+| **&lt;Create New Preview&gt;** | Creates a new preview |
 
 ### Default
 
-If you only plan on having one preview, which is what most people will have, then this is the one to use.
+If you only plan to have one preview, which is what most people have, this is the one to use.
 
-Select the default ‘Default’ preview which will then display the models where either:
+The Default preview shows the models where either:
 
-* The Preview attribute against the model definition has been set to ‘Default’.
-* The Model is part of a Model Group where the Preview attribute has been set to ‘Default’.
+* the model's **Preview** setting is *Default* or *All Previews*, or
+* the model is in a model group whose **Preview** setting is *Default* or *All Previews*.
 
-![](images/manual/base6492457928724c70f.png)
+New models are added to the preview that is selected. When *All Models* is selected, new models go to *Default*.
 
-![](images/manual/base647995c46abc9831ee.png)
+> [!NOTE]
+> 3D objects can only be added on the *Default* preview.
 
-<!-- manual-source: chapters/chapter-four-tabs/layout-preview.md @ 72771a0 -->
+See [Model Settings › Preview](Model-Settings#preview) for how to change a model's preview.
+
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/layout-preview.md -->

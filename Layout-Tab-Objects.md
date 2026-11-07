@@ -4,56 +4,99 @@
 
 ## 2D Background Image
 
-The Background image to the layout section i.e your house/yard can be set or changed via the Background Image setting section.
+The background of the layout (a photo of your house and yard, for example) is set in **Background Properties**. This pane shows when nothing is selected.
 
-Click where indicated and browse to and select the background image. Change the file type if required.
+![Background Properties](images/layout/background-properties.png)
 
-![](images/manual/base64a0178ae2b61ac05b.png)
+| Setting | Meaning |
+|---|---|
+| **Background Image** | Click to browse for the image file |
+| **Fill** | Stretch the image to fill the preview |
+| **Width** / **Height** | Size of the layout canvas (0 to 16384). Only shown on the *Default*, *All Models* and *Unassigned* previews |
+| **Brightness** | Brightness of the image (0 to 100) |
+| **Transparency** | How see-through the image is (0 to 100) |
+| **2D Bounding Box** | Draw the outline of the 2D layout area |
+| **2D Grid** / **2D Grid Spacing** | Show a grid in 2D, and its spacing (5 to 200) |
+| **X0 Is Center** | Put X = 0 in the middle of the layout instead of at the left |
 
-Adjust the width, height and brightness attributes to your preference. The width and height depends on your screen size and resolution.  If unsure, start with a .jpg or .bmp image with a resolution of around 1100 \* 500 and adjust the width and height for the best fit. The ‘fill’ attribute will scale the image to best fit your window.  Click on the Save button to save the Layout settings.
+Each preview you create has its own background image, fill, brightness and transparency. See [Editing Layout Preview](Editing-Layout-Preview).
+
+Click **Save** to save the layout.
 
 ## 3D Objects
 
+3D objects are added with the **Add Object** button at the end of the model buttons. It is only enabled in 3D mode (tick **3D** at the bottom of the preview) on the *Default* preview. The objects are listed on the **3D Objects** page of the left panel, which is only shown in 3D mode.
+
+<!-- SCREENSHOT: Add Object button menu open, showing Image, Gridlines, Terrain, Mesh and Ruler -->
+
+| Object | Use |
+|---|---|
+| **Image** | A picture placed in 3D, for example on the ground or as the house backdrop |
+| **Gridlines** | A grid to help align models |
+| **Terrain** | A ground surface with an image and a grid, whose height can be shaped |
+| **Mesh** | A 3D model of your house or other object, from an OBJ file |
+| **Ruler** | Gives the layout real-world units. Only one ruler is allowed, so it leaves the menu once added |
+
+Every object has an **Active** box and **Size/Location** settings like a model. Right-click an object on the 3D Objects page for **Delete**, and the base show folder options (see [Layout › Base Show Folder](Layout-Tab-Layout#base-show-folder)).
+
 ### Mesh
 
-In 3D Mode, Meshes/Renders of your house or other object can be added to the Layout. OBJ file type is currently supported. OBJ files normally require a MTL Materials files that also must be put next to the OBJ file. It is recommended to put both files in your show folder and also remove any spaces from the file name.
+Meshes of your house or other objects can be added in 3D mode. OBJ files are supported. An OBJ file normally needs an MTL materials file next to it. It is best to put both files in your show folder.
 
-Click Add OBJ button and Select the Mesh dropdown.
+| Setting | Meaning |
+|---|---|
+| **ObjFile** | The `.obj` file. Click the **...** button to choose it |
+| **Brightness** | Brightness of the mesh (0 to 100) |
+| **Mesh Only** | Draw the mesh as a wireframe instead of solid |
 
-![](images/manual/image-377.png)
-
-Click the Ellipsis(three dots) Button to select a OBJ file.
-
-![](images/manual/image-255.png)
-
-Once selected, the OBJ will be displayed in xLights.
-
-![](images/manual/image-367.png)
+> [!NOTE]
+> Material file names with spaces stop the materials working. When you pick an OBJ file that refers to such files, xLights offers to fix the OBJ file.
 
 ![](images/manual/image-1048.png)
 
-### Grid
+### Gridlines
 
-In 3D Mode, Grids can be added to help align models. The grids can be rotated and moved to the desired location.
+Grids help line up models. They can be moved and rotated like any object.
 
-![](images/manual/image-829.png)
+| Setting | Meaning |
+|---|---|
+| **Line Spacing** | Distance between grid lines |
+| **Grid Width** / **Grid Height** | Size of the grid |
+| **Grid Color** | Color of the lines |
+| **Axis Lines** | Draw the center lines in axis colors |
+| **Point To Front** | Draw an arrow in the middle of the grid pointing to the front |
+| **Grid Spacing** | Read-only. The line spacing in real-world units, when the layout has a ruler |
 
-![](images/manual/image-359.png)
+<!-- SCREENSHOT: a Gridlines object selected in the 3D preview with its properties -->
 
-### Pictures
+### Image
 
-In 3D Mode, Multiple Pictures can be added to the Layout. Images can be placed on the ground and also used as the house backdrop.
-
-![](images/manual/image-385.png)
-
-Click the Ellipsis(three dots) Button to select a image file.
-
-![](images/manual/image-1160.png)
-
-The file name will appear after a image is selected.
-
-![](images/manual/image-245.png)
+Pictures can be placed in the 3D layout, for example on the ground or as the house backdrop. Set **Image** to the picture file, then set **Transparency** and **Brightness**.
 
 ![](images/manual/image-852.png)
 
-<!-- manual-source: chapters/chapter-four-tabs/objects.md @ 72771a0 -->
+### Terrain
+
+| Setting | Meaning |
+|---|---|
+| **Image** / **Transparency** / **Brightness** | A picture drawn on the terrain |
+| **Line Spacing** | Spacing of the terrain grid |
+| **Terrain Width** / **Terrain depth** | Size of the terrain |
+| **Grid Color**, **Hide Grid**, **Hide Image** | How the terrain is drawn |
+| **Edit Terrain** / **Brush Size** | Tick **Edit Terrain** to raise and lower the terrain in the preview. **Brush Size** sets how many points around the one you drag are changed |
+| **Terrain Spacing** | Read-only. The grid spacing in real-world units, when the layout has a ruler |
+
+### Ruler
+
+Add a ruler and set its length to a known real-world size. Models then show a **Dimensions** section with their real size (see [Model Settings](Model-Settings#dimensions)).
+
+| Setting | Meaning |
+|---|---|
+| **Units** | Meters, Centimeters, Millimeters, Yards, Feet or Inches |
+| **Real Length** | The real-world length of the ruler |
+
+## FPP
+
+The 3D object files are uploaded to FPP 10 and later for its 3D virtual display. See [FPP Connect](FPP-Connect).
+
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/layout/ViewObjectPanel.cpp, src-ui-wx/modelproperties/adapters/*ObjectPropertyAdapter.cpp, src-core/models/MeshObject.cpp, GridlinesObject.cpp); originally from manual chapters/chapter-four-tabs/objects.md -->

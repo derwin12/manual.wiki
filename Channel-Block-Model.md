@@ -2,30 +2,25 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Channel Block Model**
 
-## Channel Block Model
+The Channel Block model is a set of individual single channels. Use it for anything that is driven one channel at a time rather than as pixels: AC light strings, relays, smoke or bubble machines, and so on. Each channel shows as one bulb on the layout.
 
-The Channel Block can be used to define an arbitrary amount of channels. It can be used to 'model' generic channel to be used or AC Lights, relays, smoke machines, etc.
+A new Channel Block is created with 16 channels.
 
 ![](images/manual/image-293.png)
 
-### # Channels
+<!-- SCREENSHOT: Channel Block model selected on Layout > Models, Model Properties grid with Indiv Colors expanded -->
 
-Number(#) of Channels defines the size of the channel block. These Individual channels can then be used to control specific channels on a device or controller.
+## Settings
 
-### Channel Color
+These are the Channel Block-specific settings. Name, start channel, controller connection, dimming and the other settings shared by all models are described in [Model Settings](Model-Settings).
 
-Channel Color determines what color in the sequencer will "activate" this channel block channel. If set to 'White' all three RGB channel values will be use to set the output channel value. If set to 'Red' only the Red channel values will be use to set the output channel value.
-
-#### ![](images/manual/image-86.png)
-
-## Model Settings
-
-<!-- TODO: screenshot -->
-
-| **Options/Setting** | **Description** |
+| Setting | Meaning |
 | --- | --- |
-| **# Channels** | Number of channels in the channel block, defining its size. Range 1-128. Each channel can then be used to control a specific channel on a device or controller. |
-| **Indiv Colors** | Group header for the per-channel color settings below (read-only). |
-| **Channel Color (1, 2, 3, ...)** | Sets the color that "activates" each individual channel in the block. One color entry is shown per channel. If set to White, all three RGB channel values set the output; if set to Red, only the Red channel value is used. |
+| **# Channels** | Number of channels in the block. 1-128. |
+| **Indiv Colors** | Read-only heading for the per-channel colours below it. |
+| **ChannelColor1**, **ChannelColor2**, ... | One entry per channel: the colour that channel represents. It decides which part of the sequenced colour drives the channel. With **White**, all three of red, green and blue count towards the channel's level. With **Red**, only the red value is used. New channels default to white. |
 
-<!-- manual-source: chapters/chapter-four-tabs/models/channel-block-model.md @ 72771a0 -->
+> [!NOTE]
+> Each channel in a Channel Block is a single-colour node, so **String Type** and **Color** under String Properties are greyed out for this model. Set each channel's colour with the ChannelColor entries instead.
+
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/ChannelBlockPropertyAdapter.cpp, src-core/models/ChannelBlockModel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/channel-block-model.md -->

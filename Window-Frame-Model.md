@@ -2,27 +2,27 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Window Frame Model**
 
-### Window Frame Model
-
 ![](images/manual/base648543fa503852717f.png)
 
-This model is used to represent window frames and door outlines. The # Lights Top is the number of light across the top of the window frame. The # Lights Left/Right is the number of lights per side. xLight will assume the sides are the same length and use this number for both sides. The # Lights Bottom is the number of light across the bottom. This can be set to zero for Door Frames. Direction specified the wiring direction. Starting Location is the location of the first node.
+The Window Frame model is a rectangle of lights around a window, or three sides of one around a door. A new Window Frame has 16 lights across the top, 50 down each side and 16 across the bottom.
 
-![](images/manual/image-447.png)
+**# Lights Top** is the number of lights across the top. **# Lights Left/Right** is the number down each side; both sides are assumed to be the same length. **# Lights Bottom** is the number across the bottom, and can be 0 for a door frame. **Starting Location** is the corner where node 1 is, and **Direction** is the way the string runs around the frame.
 
 > [!WARNING]
-> Double check the node layout and wiring view to verify your Window Frame definition matches your model. Depending on number of lights per side and the Direction/Starting Location the wiring can change.
+> Check the Node Layout and Wiring View to make sure the model matches your frame. Depending on the number of lights per side and the Direction and Starting Location, the wiring can change.
 
-## Model Settings
+![Properties of a Window Frame model](images/layout/model-properties-window-frame.png)
 
-<!-- TODO: screenshot -->
+## Settings
 
-| **Options/Setting** | **Description** |
+These are the Window Frame-specific settings. Name, start channel, controller connection, string type, dimming and the other settings shared by all models are described in [Model Settings](Model-Settings).
+
+| Setting | Meaning |
 | --- | --- |
-| **# Lights Top** | Number of lights across the top of the frame. Range 0&ndash;1000. |
-| **# Lights Left/Right** | Number of lights per side. xLights assumes both sides are the same length and uses this value for both the left and right sides. Range 0&ndash;1000. |
-| **# Lights Bottom** | Number of lights across the bottom of the frame. Set to 0 for a door frame (no bottom run). Range 0&ndash;1000. |
-| **Starting Location** | Corner where the first node is located: **Top Left**, **Top Right**, **Bottom Left**, or **Bottom Right**. |
-| **Direction** | Wiring direction around the frame: **Clockwise** or **Counter Clockwise**. |
+| **# Lights Top** | Lights across the top of the frame. 0-1000. |
+| **# Lights Left/Right** | Lights down each side; used for both sides. 0-1000. |
+| **# Lights Bottom** | Lights across the bottom. 0 for a door frame. 0-1000. |
+| **Starting Location** | Corner where node 1 is: **Top Left**, **Top Right**, **Bottom Left**, **Bottom Right**. |
+| **Direction** | **Clockwise** or **Counter Clockwise**. |
 
-<!-- manual-source: chapters/chapter-four-tabs/models/window-frame-model.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/WindowFramePropertyAdapter.cpp, src-core/models/WindowFrameModel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/window-frame-model.md -->

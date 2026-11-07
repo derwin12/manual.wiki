@@ -2,36 +2,30 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Candy Cane Model**
 
-## Candy Cane model
+The Candy Cane model draws one or more candy canes (a straight stick with a curved crook) in a row. It suits pixel or traditional-light canes along a path or driveway. A new Candy Cane model is created as 3 canes of 18 nodes each.
 
-The ‘# Canes’ value can be set to the number of canes that the model represents (normally one).  Similarly you can set the nodes per cane and lights per node (normally 1). The angle of the cane can be adjusted by changing the Cane Rotation value, or grab and move the top of the cane clockwise or anti clockwise.
+It is a three-point model: the green handle marks the start, the blue handle the end, and the top handle rotates the canes. You can also set the angle with **Cane Rotation**.
 
 ![](images/manual/base6431c3e69dc8418eeb.png)
 
-Select the Reverse attribute to set the the crock of the cane facing the opposite direction.  Select the Sticks attribute to set the cane to be a straight line without the curved crock.
+In this example the model has three canes of 18 nodes each. With RGB pixels that is 54 nodes, or 162 channels.
 
-In this example, a Candy Cane model has three canes in one set. Each cane has 18 nodes in it.
+<!-- SCREENSHOT: Candy Cane model selected on Layout > Models, Model Properties grid -->
 
-![](images/manual/image-400.png)
+## Settings
 
-The start channel address is 1 and it is has  RGB pixel nodes so it will use 54 channels.
+These are the Candy Cane-specific settings. Name, start channel, controller connection, string type, dimming and the other settings shared by all models are described in [Model Settings](Model-Settings).
 
-Alternate Nodes will skip every other hole to allow wiring up and down each candy cane and prevent wire splicing.
-
-## Model Settings
-
-<!-- TODO: screenshot -->
-
-| **Options/Setting** | **Description** |
+| Setting | Meaning |
 | --- | --- |
-| **# Canes** | Number of canes the model represents (normally one). Range 1-20. |
-| **Nodes Per Cane** | Number of nodes in each cane. Range 1-250. Shown as **Lights Per Cane** when the model is a single-node (channel) type. |
-| **Lights Per Node** | Number of individual lights/LEDs per node. Range 1-250. Hidden for single-node string types. |
-| **Height** | Height of the cane. Floating-point value adjustable in steps of 0.1. |
-| **Cane Rotation** | Rotates the cane clockwise or anti-clockwise. Range -180 to 180. Can also be set by grabbing and moving the top of the cane. |
-| **Reverse** | Sets the crook of the cane to face the opposite direction. Disabled when **Sticks** is enabled. |
-| **Sticks** | Makes the cane a straight line without the curved crook. |
-| **Alternate Nodes** | Skips every other hole so wiring can run up and down each cane without splicing. Disabled for single-node string types. |
-| **Starting Location** | Sets the side where the wiring starts (Green Square / Blue Square). |
+| **# Canes** | Number of canes in the model. 1-20. |
+| **Nodes Per Cane** | Number of nodes in each cane. 1-250. Labelled **Lights Per Cane** when the String Type is a single-colour (single node) type. |
+| **Lights Per Node** | Number of physical lights each node drives. 1-250. Hidden for single-node string types. |
+| **Height** | Height multiplier for the canes (default 1.0). Decimal value, steps of 0.1. |
+| **Cane Rotation** | Rotates the canes. -180 to 180. Also set by dragging the top handle. |
+| **Reverse** | Turns the crook to face the other way. Greyed out when **Sticks** is ticked. |
+| **Sticks** | Draws each cane as a straight stick with no crook. |
+| **Alternate Nodes** | For canes where the wiring runs up one side and back down: every other hole is used on the way up and the rest on the way down, so no splice is needed at the top. Greyed out for single-node string types. |
+| **Starting Location** | Which end the wiring starts at: **Green Square** or **Blue Square**. |
 
-<!-- manual-source: chapters/chapter-four-tabs/models/candy-cane-model.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/CandyCanePropertyAdapter.cpp, src-core/models/CandyCaneModel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/candy-cane-model.md -->

@@ -4,78 +4,99 @@
 
 ## Model Groups
 
-A Model Group defines a collection of models. It is an optional entity, but very useful, in that many effects can be sequenced against the Model Group and xLights will then generate effects on all the Models in the group.
+A Model Group is a collection of models. Groups are optional but very useful: many effects can be sequenced on a group, and xLights then renders the effect across all the models in it.
 
-A Model can belong to more than one Model Group. An an example a model ‘Arch1’ can belong to the ‘All Models Group’ Model group as well as the ‘Arches Group’
+A model can belong to more than one group. For example a model *Arch1* can belong to an *All Models* group as well as an *Arches* group.
 
-You can also have models that do not belong to a Model Group - for example a matrix that you wish to sequence effects on separately such that dropping an effect on the” All Models” group does not affect the matrix.
+You can also have models that are not in any group - for example a matrix that you want to sequence separately, so that dropping an effect on the *All Models* group does not affect the matrix.
+
+Groups are listed on the **Groups** page of the Layout tab's left panel. It has its own filter box (see [Layout › Filter the Model List](Layout-Tab-Layout#filter-the-model-list)).
+
+![The Groups page](images/layout/groups-list.png)
+
+![Adding models to a group](images/layout/group-models-lists.png)
 
 ### Add Group
 
-To create a Model Group, from the layout tab right click within the Model list window. Click on Add Group, enter a Model Group name in the resultant window and click Ok.
+- Right-click in the Groups or Models list and choose **Add Empty Group**. Enter a name and click OK.
+- Or select several models (in the list or in the preview), right-click and choose **Create Group from Selections** (in the list) or **Create Group** (in the preview).
 
-![](images/manual/image-183.png)
+### Group Settings
 
-In the layout windows, a Model Group can be added by highlight multiple models, right click, and select 'Create Group'.
+Select a group on the Groups page to edit it in the pane below. Changes are saved to the group as you make them.
 
-![](images/manual/image-1010.png)
+| Setting | Meaning |
+|---|---|
+| **Model Group Name** | The group's name. Use **Rename Group** on the right-click menu to change it |
+| **Default Layout Mode** | How the group's render buffer is laid out (see below) |
+| **Default Camera** | *2D*, or a saved 3D viewpoint, used for the group's buffer |
+| **Max Grid Size** | The largest size of the group's buffer (10 to 4000, default 400) |
+| **Preview** | Which preview the group is in: *Default*, *All Previews*, *Unassigned* or one of your previews. Models in a group also show on the group's preview |
+| **Center Offset X / Y** | Moves the center of the buffer. Only available with *Minimal Grid*. In 2D you can also right-click the preview and choose **Set Center Offset Here** |
+| **Tag Color** | A color mark shown next to the group's name |
+| **Aliases** | Alternate names, used when mapping imported sequences |
+| **Show SubModels to Add** / **Show Inactive Models to Add** / **Show Model Groups to Add** / **Show Only Models In Current View** | Choose what the **Add to Group** list offers |
 
-In xLights, Model Groups are sequenced against an internal grid representation.
+#### Default Layout Mode
 
-The Default Layout Mode and Max Grid Size provides options on how the ‘internal grid’ is to be calculated when effects run across a model group.
+In xLights, groups are sequenced on an internal grid (the render buffer). The Default Layout Mode sets how that grid is built when an effect runs on the group with the *Default* render style.
 
-![](images/manual/2022-07-31-00h51-52.png)
-
-If ‘Grid as per preview’ is selected , then the buffer used will be exactly as to how the the house preview appears i.e will be quite large.
-
-If ‘Minimal Grid’ is selected then the buffer area will be an area just surrounding the model group.
-
-The **Per Model Default** layout option can also be chosen for a model group. When selected, any effect placed on the group that uses the _Default_ render style is automatically rendered per-model on that group, rather than across a single combined buffer.
-
-> [!TIP]
-> Select minimal grid wherever you can. Large grid sizes can significantly slow down rendering, particularly on some effects like fan and shockwave.
+| Mode | Meaning |
+|---|---|
+| **Grid as per preview** | The buffer matches how the models appear in the preview, so it can be large |
+| **Minimal Grid** | The buffer covers only the area around the group's models |
+| **Horizontal Stack**, **Vertical Stack** and their **- Scaled** versions | Models are placed side by side or one above the other |
+| **Horizontal Per Model**, **Vertical Per Model**, **Horizontal Per Model/Strand**, **Vertical Per Model/Strand** | Each model (or strand) gets its own row or column |
+| **Single Line**, **Single Line Model As A Pixel**, **Default Model As A Pixel** | All nodes, or each model as one pixel, in a line |
+| **Overlay - Centered**, **Overlay - Scaled** | Models are laid on top of each other |
+| **Per Model Default** | An effect with the *Default* render style is rendered on each model separately instead of across one combined buffer |
 
 ### Modify Group
 
-To modify the models that form part of a group, click on the group name.
+The models not in the group are in the **Add to Group** list (left), with a **Filter** box. The models in the group are in **Models in Group** (right).
 
-The models that are currently in the group will be displayed in the ‘Models in Group’ right list and the other models will be displayed in the ‘Add to Group’ left list. Use the arrows to add or remove models as required and click on the Save when done.
-
-> [!NOTE]
-> The order of the models in the ‘Models in Group’ determines the render order of the Group Render Styles. 'Per Model' group render styles are rendered in model order top to bottom.
-
-![](images/manual/image-579.png)
-
-The model group panel also provides **Sort By Name** and **Sort By Location** options to reorder the models in the group. Sorting by name lists the models alphabetically, while sorting by location orders them based on their position in the layout. Because the order of the models determines the render order for _Per Model_ group render styles, sorting is a quick way to set a sensible default order.
-
-### Delete Group
-
-To remove a Model Group, select the Model Group from the model list, right click and select Delete Group. This will not change or remove any of the underlying models, however any effects that have been placed at that group level on the sequencer will be removed and the Model group will be removed from the Layout display if it has been added to that display.
-
-![](images/manual/image-350.png)
-
-### Rename Group
-
-To rename a Model Group, select the Model Group from the same list , right click and select Rename Group. Enter the new name for the Model Group. 'Clone Group' will create a copy of the current group with the same models. 'Delete Empty Groups' will delete Model Group with containing no models.
-
-![](images/manual/image-1040.png)
+- Use the arrow buttons, or drag and drop, to add or remove models.
+- Use the up and down buttons to change the order.
 
 > [!NOTE]
-> Selecting a Model Group from the list, sets it as a filter and only that Model Group is active on the layout; as such only models that are part of that group are displayed on the Preview screen. In order to revert back to all the models , Click on the ‘eye’ next to the Model Group name to deselect it.
+> The order of the models in **Models in Group** is the render order for the group render styles. *Per Model* render styles are rendered in model order, top to bottom.
 
-### Clone Group
+Right-click the **Models in Group** list for:
 
-Create a copy or clone of the currently selected group.
+| Item | What it does |
+|---|---|
+| **Copy From...** | Adds the models of another group |
+| **Sort By Name** | Sorts the models alphabetically |
+| **Sort By Location** | Sorts the models from left to right by their position in the layout |
+| **Clear** | Removes all models from the group (asks first) |
 
-![](images/manual/image-373.png)
+Sorting is a quick way to set a sensible render order for *Per Model* render styles.
 
-### Delete Empty Groups
+## Groups Right-Click Menu
 
-Delete any model group that is empty and contains no models or groups.
+Right-click a group in the Groups list.
 
-![](images/manual/image-287.png)
+| Item | What it does |
+|---|---|
+| **Add Empty Group** | Creates a new, empty group |
+| **Add Selections to Existing Groups** | Adds the selected items to groups you pick |
+| **Create Group from Selections** | Creates a new group containing the selected items |
+| **Delete Group** / **Delete Groups** | Deletes the group(s). The models in them are not changed or removed, but effects placed on the group in sequences are lost |
+| **Rename Group** | Renames the group. Not available for groups from the base show folder |
+| **Clone Group** | Creates a copy of the group with the same models |
+| **Unlink Group from Base Show Folder** / **Promote Group to Base Show Folder** | See [Layout › Base Show Folder](Layout-Tab-Layout#base-show-folder) |
+| **Delete Empty Groups** | Deletes every group that contains no models or groups |
+| **Delete All Aliases** | Removes aliases from all models, groups and submodels |
+| **Bulk Edit Tag Color** / **Bulk Edit Preview** | With several groups selected, set the tag color or preview of all of them |
+
+Expanding a group in the list shows its models. Right-click one of them for **Remove Model From Group**, or for a submodel, **Add/Edit SubModel Alias**.
 
 > [!TIP]
-> It is useful to have a Model Group (say “All Models”) and include all the models for your show and include that model group on the layout tab.
+> It is useful to have a group (say "All Models") that contains all the models in your show.
 
-<!-- manual-source: chapters/chapter-four-tabs/model-groups.md @ 72771a0 -->
+## Using Groups Elsewhere
+
+- **Replace Model(s) With This Model...** has a **Model Groups** option that decides what happens to the replaced models' groups. See [Layout › Replace Model](Layout-Tab-Layout#replace-model).
+- [FPP Connect](FPP-Connect) model upload also sends model groups and submodels, so FPP 10 and later can run overlay effects on them.
+
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/ModelGroupPanel.cpp, src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/model-groups.md -->
