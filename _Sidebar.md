@@ -7,6 +7,12 @@
 
 ## Interface
 - [[Controllers-Tab]]
+  - [[Show-Directory]]
+  - [[Controllers-Settings]]
+    - [[USB-Controller]]
+    - [[Ethernet-Controller]]
+    - [[NULL-Controller]]
+    - [[Controller-Visualizer]]
 - [[Layout-Tab]]
 - [[Sequencer-Tab]]
 - [[Menus]]
