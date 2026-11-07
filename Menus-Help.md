@@ -14,7 +14,7 @@ A link to this Manual.
 
 This opens the default web-browser with a link to the xLights Zoom Meeting Room. This is a online meeting room with audio and video, where users can meet for technical support. Participants can share their computers desktop for remote assistance. It is Recommended to have a microphone to help other participants talk you through the issue. It is also possible to use your phone and call in for audio only assistance. There is a "Official" US meeting at every Wednesday 8pm EST , and Australian meeting every Friday, 8pm AEST. The Zoom Room is open 24/7 and can be used anytime for tech support questions.
 
-[https://zoom.us/j/175801909](https://zoom.us/j/175801909)
+Room details and schedule: [xlightszoom.com](https://xlightszoom.com)
 
 ### Key Bindings
 
@@ -26,7 +26,7 @@ Basic About Page with information about the tab the user is currently on.
 
 ### Forum
 
-Link to the [http://nutcracker123.com](http://nutcracker123.com) xLight Help forums.
+Opens the [xLights board on the Falcon Christmas forum](https://falconchristmas.com/forum/index.php?board=26.0) (since 2026.19; the old nutcracker123.com forum is no longer used).
 
 ### Video Tutorials
 

@@ -40,7 +40,7 @@ xLights is a free, open-source sequencer for lighting displays. It runs on Windo
 |---|---|
 | Downloads | [xlights.org/releases](https://xlights.org/releases/) |
 | Facebook Group | [facebook.com/groups/xLights](https://www.facebook.com/groups/xLights) |
-| Forum | [nutcracker123.com/forum](http://nutcracker123.com/forum/) |
+| Forum | [xLights board on falconchristmas.com](https://falconchristmas.com/forum/index.php?board=26.0) |
 | Video Tutorials | [videos.xlights.org](http://videos.xlights.org) |
 | xLights Gems YouTube | [youtube.com/@xlightsgems](https://www.youtube.com/@xlightsgems/videos) |
-| Help Zoom Room | [zoom.us/j/175801909](https://zoom.us/j/175801909) |
+| Help Zoom Room | [xlightszoom.com](https://xlightszoom.com) |
