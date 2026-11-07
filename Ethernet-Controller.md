@@ -1,79 +1,86 @@
 # Ethernet Controller
 
-[Controllers Tab](Controllers-Tab) › [Controllers Settings](Controllers-Settings) › **Ethernet Controller**
+[Controllers](Controllers-Tab) › [Controller Settings](Controllers-Settings) › **Ethernet Controller**
 
-## Ethernet Controller
+An Ethernet controller receives its data over Ethernet or Wi-Fi using E1.31, ArtNet, DDP or one of the
+other network protocols below. Add one with **Layout > Controllers > Add > Add E1.31/ArtNET/DDP**
+(or right-click > **Insert E1.31/ArtNET/DDP**), or let **Discover** find it.
 
-![](images/manual/image-1003.png)
+![Properties of an Ethernet (DDP) controller](images/controllers/controller-properties-ethernet.png)
 
-Ethernet Controller type is used to define a E1.31, Artnet, DDP or ZCPP controller. The controller will be attached to the PC thought the ethernet or Wifi interface.
+The [common settings](Controllers-Settings#common-settings) (Name, Vendor, Active, Auto Size, ...)
+come first, then the network settings below.
 
-![](images/manual/image-77.png)
+## Network Settings
 
-Click the Add Ethernet button to add a new Ethernet controller. Select a row to highlight the controller and change the settings.
+| Setting | Meaning |
+|---|---|
+| **Multicast** | *(E1.31 only)* Send to every subscribed controller on the network instead of one address. No IP address is needed |
+| **IP Address** | The controller's IP address or host name (for example `fpp10.local`). Hidden for multicast. Must be unique for DDP |
+| **FPP Proxy IP/Hostname** | *(E1.31, DDP, Twinkly, Player Only)* Send through an FPP that bridges your home network and the show network, typically that FPP's Wi-Fi address |
+| **Protocol** | See below |
+| **Force Local IP** | Send this controller's data from a specific network card on this computer. Blank uses the default (see also *Global Force Local IP*) |
+| **Priority** | *(E1.31)* 0-100. Some controllers use it to choose between several senders of the same channels |
+| **Models** | The models on this controller (read-only) |
+| **Managed** | Whether xLights manages this controller's setup (read-only) |
 
-## Ethernet Controller Settings
+## Protocols
 
-![](images/manual/image-823.png)
+With a **Vendor** chosen, the list only offers protocols that hardware supports. Without one, it offers:
 
-### Multicast
+| Protocol | Description |
+|---|---|
+| **E1.31** | Also called Streaming ACN or sACN: DMX512 data over the network, grouped into universes of up to 512 channels (510 or 512 work with most devices). An industry standard supported by most Ethernet controllers |
+| **ArtNet** | DMX512 over the network, also grouped into universes. Supported by most Ethernet controllers |
+| **DDP** | Distributed Display Protocol: a more efficient protocol than ArtNet or E1.31, with no universes. Supported by FPP/Kulp, HinksPix, Falcon v3/v4/v5, WLED, Genius and Minleon among others |
+| **OPC** | Open Pixel Control, used by some DIY Arduino/Raspberry Pi controllers |
+| **KiNet** | Philips Color Kinetics controllers |
+| **Twinkly** | Twinkly smart lights (found by **Discover**) |
+| **Player Only** | A show player with no lights of its own (for example the *FPP Player Only* model). xLights sends it no channel data |
+| **ZCPP** | **Deprecated.** Only offered when the controller's vendor declares it or a controller already uses it; choosing it shows a warning that it will be removed |
 
-**(ArtNet/E1.31)** When enabled, Multicast will send Ethernet data to all subscribed Ethernet controller on the network. IP address is not needed when enabled.
+## Protocol Settings
 
-![](images/manual/image-839.png)
+### E1.31 and ArtNet
 
-### IP Address
+| Setting | Meaning |
+|---|---|
+| **Start Universe** | First universe the controller listens on: 1-64000 for E1.31, 0-32767 for ArtNet. Don't overlap universes between controllers |
+| **Universe Count** | Number of universes. Multiplied by the universe size this gives the channel count. Set automatically with *Auto Size* |
+| **Universe Per String** | Resize each universe to match the channels of each string, so a model's strings line up with universes. For controllers without virtual strings, such as HinksPix. Needs *Auto Size* and a controller that supports it |
+| **Universes** | The resulting universe range (read-only) |
+| **Channels per Universe** | Universe size, up to 512. 510 is recommended; some controllers require 510 or 512. With *Auto Size*, xLights warns if the size is unusual |
+| **Individual Sizes** | Set each universe's size separately (adds a *Sizes* list). Not recommended |
+| **Force source port** | *(ArtNet only)* Send from the standard ArtNet port (6454) instead of a random port. Also passed on when uploading to FPP 9.5+ |
 
-Sets the IP Address of the Ethernet controller. The host name can also be entered in this field.
+### DDP
 
-### Protocol
+| Setting | Meaning |
+|---|---|
+| **Channels Per Packet** | Channels in each network packet, 1-1440. Leave at the default of 1440 |
+| **Keep Channel Numbers** | Send absolute channel numbers to the controller. Off means the controller's first channel is channel 1. On is recommended. Hidden for FPP |
+| **Channels** | Total channels used by the controller. Set automatically with *Auto Size* |
 
-| Protocol | Description                                                                                                                                                                                                                                                                                                                                                      |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ArtNet   | ArtNet is a protocol for sending DMX512 data over Ethernet or Wifi. Similar to E1.31, ArtNet group channels into Universes. ArtNet is upported by most ethernet based controllers.                                                                                                                                                                               |
-| DDP      | Distributed Display Protocol is a high efficiency data protocol. It is more efficiency than ArtNET or E.131. Currently, this protocol is not supported by all Ethernet based controllers. Supported on FPP/Kulp, HinksPix, Falcon v3/v4/v5, WLED, Genius, and Minleon.                                                                                           |
-| E1.31    | E1.31 (also called Streaming ACN or sACN) is a protocol for sending DMX512 data over Ethernet or Wifi. Channels of are grouped into blocks of channels called, Universes. Universes are can be any size up to 512 channels. Universe Size of 510 or 512 are supported by most devices. E1.31 is an industry standard and supported by most ethernet controllers. |
-| OPC      | Open Pixel Control is a protocol for controlling DIY Pixel Controllers. Used by some DIY Arduino/Raspberry controllers.                                                                                                                                                                                                                                          |
-| ZCPP     | Zero Configuration Pixel Protocol is a high efficiency specific data protocol with build in configuration data for the controller outputs. It was designed to automatically configure the controller outputs in real time. It is more efficiency than ArtNET or E.131. Currently, this protocol is only supported by Falcons based controllers.                  |
+### KiNet
 
-### Priority
+**Version**, **Start Port**, **Port Count**, **Ports** (range, read-only), **Individual Sizes** and **Channels per Port**.
 
-**(ZCPP/E1.31)** Priority is supported by some controllers and is used to determine which data packet to use is multiple packets are received controlling the same channels.
+### Twinkly
 
-### Start Universe
+**HTTP Port** and **Channels**.
 
-**(ArtNet/E1.31)** This sets what is the first universe for the controller to listen for data on. Can be any value from 1 to 63999. It is recommend to not overlap universe between controllers.
+### OPC
 
-### Universe Count
+**OPC Channel** and **Message Data Size**.
 
-**(ArtNet/E1.31)** The number of universe sets the number of channels allocated for the controller. This is multiplied by the universe size to get the total channels. If using Auto Size this will be grayed out and set automatically.
+### ZCPP (deprecated)
 
-### Universe Per String
+**Multicast Address**, **Supports Virtual Strings**, **Supports Smart Remotes**, **Send Data Multicast**,
+**Suppress Sending Configuration** and **Channels**.
 
-**(ArtNet/E1.31)** The number of channels in each universe will be resizes to match the number of channel in each string of a model. This will align the Model's string channels with the universes. This is needed for controllers that don't support 'virtual strings' and require data in a fixed structure. The option is only available when 'Auto Layout' is enabled. It is needed for the HinksPix Controllers.
+## See Also
 
-### Universe Size
+- [Controller Settings](Controllers-Settings): settings common to every controller, Show on Layout, uploading
+- [Controller Visualizer](Controller-Visualizer): wiring models to ports
 
-**(ArtNet/E1.31)** This sets the number of channel per universe. Universe can be any size up to 512 channels. Some controllers require a size of 510 or 512. 510 is recommended.
-
-If Auto Size is enabled together with an uncommon universe size, xLights displays a warning. Auto Size will change the channel count to fit the assigned models, and an unusual universe size combined with Auto Size can produce unexpected channel layouts, so the warning prompts you to confirm the configuration is intentional.
-
-### Individual Sizes
-
-**(ArtNet/E1.31)** When Enabled, this allows the user to manually set each universe size independent of each other. Not recommended.
-
-![](images/manual/image-838.png)
-
-### Channels Per Packet
-
-**(DDP)** The number of channels sent in each packet, this should be left to the default of 1440.
-
-### Keep Channels Per Packet
-
-**(DDP)** If checked absolute channel numbers will be sent, this sends the channel numbers to the controller. If unchecked the first channel sent to the DDP controller will be channel 1. Enabled is recommended.
-
-### Channels
-
-**(ZCPP/DDP)** Channels is the total number of channels that the controller is using. If using Auto Size this will be grayed out and set automatically.
-
-<!-- manual-source: chapters/chapter-four-set-up/lighting-networks/ethernet-controller.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/controllerproperties/ControllerEthernetPropertyAdapter.cpp, OutputPropertyAdapters.cpp); originally from manual chapters/chapter-four-set-up/lighting-networks/ethernet-controller.md -->

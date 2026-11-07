@@ -1,179 +1,102 @@
-# Controllers Settings
+# Controller Settings
 
-[Controllers Tab](Controllers-Tab) › **Controllers Settings**
+[Controllers](Controllers-Tab) › **Controller Settings**
+
+Select a controller on **Layout > Controllers** to see its settings in the **Controller Properties** pane.
+The settings change with the controller type and protocol; the ones below are common to every type.
+Protocol-specific settings are on the [Ethernet](Ethernet-Controller), [USB / Serial](USB-Controller)
+and [NULL](NULL-Controller) pages.
+
+| Falcon (Ethernet, DDP) | FPP (Pi Hat, DDP) |
+|---|---|
+| ![Properties of a Falcon controller](images/controllers/controller-properties-ethernet.png) | ![Properties of an FPP controller](images/controllers/controller-properties-fpp.png) |
+
+> [!TIP]
+> Start a new controller by choosing its **Vendor**, **Model/Category** and **Variant**. xLights then
+> knows which protocols, port counts and upload features the hardware supports, and hides settings
+> that don't apply.
+
+## Common Settings
+
+| Setting | Meaning |
+|---|---|
+| **Name** | Unique name. Models refer to their controller by this name, so renaming updates them. Shown in red if it is a duplicate or contains `:` |
+| **Description** | Free text for your own notes |
+| **Vendor**, **Model/Category**, **Variant** | The hardware, from xLights' controller list. Leave blank if yours isn't listed |
+| **Id** | A unique number used for start-channel addressing. Hidden for protocols that don't need it (E1.31, ArtNet, OPC, KiNet) |
+| **Auto Layout Models** | xLights works out the models' start channels from their controller port. Needed to move models between ports in the [Visualizer](Controller-Visualizer) |
+| **Auto Upload Configuration** | Upload the controller's configuration automatically when **Output to Lights** is turned on. Only for controllers that support it |
+| **Auto Size** | Size the controller's channels/universes to fit the models on it. Needs *Auto Layout Models* |
+| **Full xLights Control** | On upload, xLights clears the settings of ports that have no models, instead of leaving them as they were |
+| **Default Port Brightness**, **Default Port Gamma** | Brightness and gamma for ports with no model-specific value. Shown with *Full xLights Control* on supported controllers |
+| **Active** | **Active**: xLights and the show player send data. **xLights Only**: only xLights sends; when uploading to FPP or using xSchedule the controller is treated as inactive (for FPP players/remotes). **Inactive**: no data is sent. Inactive controllers are greyed out |
+| **Monitor** | Let the show player monitor whether the controller is reachable |
+| **Suppress Duplicate Frames** | Only send data when it changed since the last frame (see *Max Duplicate Frames To Suppress* in [global settings](Controllers-Tab#global-settings)). Useful for slow controllers; most E1.31 and DDP controllers should leave it off |
+| **Last Input Upload**, **Last Output Upload** | When the input/output configuration was last uploaded (read-only) |
+| **Show on Layout** | Show the controller as a box in the layout preview (see below) |
+
+Controllers linked from a base show folder are read-only, and no settings can be changed while
+**Output to Lights** is on.
+
+## Show on Layout
+
+![Show on Layout at the bottom of the property grid](images/controllers/controller-show-on-layout.png)
+
+A controller can be drawn as a movable, resizable box in the 2D or 3D preview, so you can place it where
+it physically sits.
+
+| Value | The box is shown |
+|---|---|
+| **Off** | Never (default) |
+| **Controller Tab Only** | Only while the Controllers page is selected |
+| **Layout Panel** | Anywhere in the layout editor, but not during playback |
+| **Always** | Everywhere |
+
+When it is not *Off*, more settings appear: **Show Label**, **Label Size (%)**, **Locked**, and the box
+position, scale and rotation (**X/Y/Z**, **ScaleX/Y/Z**, **RotateX/Y/Z**). The box is created in the middle
+of the preview the first time; drag it into place on the Controllers page.
+**Show on Layout** is also on the controller's right-click menu.
+
+## Adding, Removing and Discovering
+
+- **Add** (or right-click > **Insert ...**) adds an *E1.31/ArtNET/DDP* (Ethernet), *NULL* or *DMX/LOR/DLight/Renard* (serial) controller.
+- **Discover** finds FPP, ArtNet, Twinkly, PixLite, DDP and WLED controllers on the local network.
+  WLED devices are added as DDP controllers with Auto Size and Auto Layout on.
+- Right-click > **Delete** (or the Delete key) removes a controller. Models that used it become unassigned.
+
+## Uploading
+
+- **Upload Output** sends the port and model setup (pixel counts, protocols, smart remotes, brightness)
+  to the controller. xLights can upload to Falcon, Genius/Experience, PixLite/PixCon, SanDevices, J1SYS,
+  AlphaPix, HinksPix, ESPixelStick, Minleon, I Light That (ILT), PowerDMX, WLED and FPP-based hats/capes.
+  It works with universe and absolute addressing.
+- **Upload Input** sends the E1.31/ArtNet universe setup. It is only shown when **Preferences > Other > Link
+  controller upload** is *None*; otherwise it is part of Upload Output.
+- To upload several controllers at once use **Tools > Bulk Controller Upload**. For FPP players and
+  remotes use [FPP Connect](FPP-Connect).
 
 > [!NOTE]
-> As described under [Quick Start Guide](Quick-Start-Guide), you can start with a default set of configuration values and then come back to change or update the details before testing your lights physical output. Or you can chose to not define any network information at the beginning until you wish to test from within xLights.
-
-## Controllers List
-
-![](images/manual/image-80.png)
-
-The Controller Panel is divided into two parts. The list on left displays all the controllers defined by the user. The right grid displays the setting for the currently highlighted controller.
-
-Each controller should be defined as single line in controller list. These controllers are then used to determine the start channels for the models in the layout tab. The start channels can be automatically set by xLights or manually setup by the user.
-
-![](images/manual/image-71.png)
-
-### Controller Types
-
-| Type     | Description                                                                       |
-| -------- | --------------------------------------------------------------------------------- |
-| USB      | DMX, Pixelnet, LOR dongle, LOR optimized, D-Light, Renard, or OpenDMX Controllers |
-| Ethernet | Artnet, E1.31, DDP, or ZCPP Controllers                                           |
-| Null     | "Empty" Controllers                                                               |
-
-### Save
-
-Clicking on Save will save the current configuration to the "xlights\_networks.xml" file in the current show directory. After any changes are made to the Controller tab the Save button will turn red to identify there are unsaved changes.
-
-### Adding Controller
-
-To add a controller, click the add button for the desired controller type.
-
-![](images/manual/image-770.png)
-
-### Discovery
-
-This will automatically find ZCPP and DDP controllers already attached to the local network.
-
-## Controller Settings Grid
-
-![](images/manual/image-123.png)
-
-The controller setting grid displays the settings for the currently selected controller. If no controller is selected , the settings grid will display global settings that affect all the controllers. The controllers settings vary based on the controller type and the settings selection.
-
-### Name
-
-The controller name needs to be unique for each controller. This name is used by xLights to map the models to the controllers.
-
-![](images/manual/image-239.png)
-
-### Description
-
-The description field can be added by the user to add more details about the controller.
-
-### Id
-
-![](images/manual/image-799.png)
-
-For Artnet and E1.31 controllers, The ID field is used for the Universe ID's for the controller to receive data on. For other controller types the ID Filed can be see to an unique ID for use with start channel addressing.
-
-### Active
-
-![](images/manual/image-336.png)
-
-The "Active" drop-down determines if a controller is used when "Output to lights" is turned on. When "Active" xLights will output channel data to the controller. If "xLights Only" is selected, data will only be sent from xLights. If using xSchedule or when Uploading to FPP this controller will be set inactive. This is intended for FPP type controllers being used in Master/Slave mode. If set to "Inactive", no data output occurs. For example, if you have a controller not plugged in (testing a different controller) disabling that controller would not attempt to send anything to that specific controller. Trying to send data to a controller that is not connected and in some cases cause delays and lags on the output. When an controller is deactivated the row will be "grayed out" to show that it is not enabled.
-
-### Vendor, Controller, & Variant
-
-![](images/manual/image-260.png)
-
-The Vendor, Controller, and Variant fields are used to setup which hardware controller will be used. xLights will use this information to determine what protocols are supported and the max number of universe and/or channels allowed. Not all controller types require the variant field to be populated. If the controller being used is not listed, leave the fields blank.
-
-### Auto Size
-
-![](images/manual/image-152.png)
-
-When "Auto Size" is enabled, xLights will automatically adjust the controllers channel size based on the controller connections. This option only works when "Auto Layout Models" is enabled. It will **not** work with absolute or universe addressing.
-
-### Auto Layout Models
-
-![](images/manual/image-229.png)
-
-When "Auto Layout Models" is enabled, xLights will automatically change the models start channels based on the controller connections.
-
-### Auto Upload Configuration
-
-![](images/manual/image-128.png)
-
-When enabled, xLights will automatically upload the controller configuration when output to lights is turned on. This only works with FPP based controllers.
-
-### Full xLights Control
-
-![](images/manual/image-316.png)
-
-When "Full xLights Control" is enabled, xLights will erase all the current controller settings when preforming the upload process.
-
-### Suppress Duplicate Frames
-
-![](images/manual/image-73.png)
-
-By default, data will be sent every output frame, If this option is enabled, xLights will only output data if the data is different from the previous frame. This is useful for slow controllers to prevent lag. Most E1.31 and DDP controllers should not enable this option.
-
-### FPP Proxy IP/Hostname
-
-![](images/manual/image-352.png)
-
-This is needed when a FPP device is being used as proxy or bridge between your home network and show network, where the controller are attached.  This is typically the WIFI IP of a FPP instance that bridges the wifi and Ethernet networks. The FPP Proxy IP/Host option is used in conjunction with FPP 2.8+ Controller Proxy.
-
-## USB Controller
-
-USB Controller type is used to define a DMX, Pixelnet-Open, LOR dongle, LOR optimized, D-Light, Renard, or OpenDMX controller. The USB type can be used to for physical serial ports on the PC or "virtual" serial ports using a USB FTDI adapter.
-
-![](images/manual/image-725.png)
-
-See [USB Controller](USB-Controller).
-
-## Ethernet Controller
-
-Ethernet Controller type is used to define a E1.31, Artnet, DDP or ZCPP controller. The controller will be attached to the PC thought the ethernet or Wifi interface.
-
-![](images/manual/image-77.png)
-
-See [Ethernet Controller](Ethernet-Controller).
-
-## NULL Controller
-
-NULL controller type is used to generate channel blocks with no physical hardware or controller. This type of controller is used in setups, where the sequence output will not be used by xLights as a show player, but output data to be used for playback on a standalone controller.
-
-![](images/manual/image-733.png)
-
-See [NULL Controller](NULL-Controller).
-
-## Controller Buttons
-
-![](images/manual/image-360.png)
-
-### Visualise
-
-The Visualise buttons allows the user to visually arrange which models are connected to each controller.
-
-See [Controller Visualizer](Controller-Visualizer).
-
-### Upload Input
-
-Upload Input will copy all the E1.31 universe inputs defined to the selected controller. This requires a valid IP address, and that multicast is not being used. The E1.31 Input Definition's will only be preformed for the controller selected.
-
-> [!NOTE]
-> Input Upload is only required for E1.31 or ArtNET controllers. i.e FPP, Falcon, and SanDevices. Output Upload is required for all supported controllers types.
-
-### Upload Output
-
-Upload Output uses the parameters from models controller connections in the Layout tab/Visualise and uploads these settings to the controller. This feature is available for the following boards : Falcon, Pixlite/Pixcon, SanDevices, J1SYS, AlphaPix, HinksPix, Espixelstick, and most FPP caps and capes. This feature is compatible with both universe/channel addressing and absolute addressing.
-
-> [!NOTE]
-> The Visualise, Upload Inputs/Output functions will not work if the controller is displaying unmanaged mode. Unmanaged mode is set automatically by xLights when two controller outputs have the same IP address. While valid, this is highly **not** recommended and will disable these xLights functionality.
-
-### Open Controller
-
-Open the currently selected controller in the default web browser.
-
-### Delete
-
-This will delete the selected controller.
-
-### Controller Status Indicator
-
-![](images/manual/image-785.png)
-
-The green indicator identifies if the controller is connected and responding to ping requests. For serial ports this will indicate if the Com port can be opened. If red the controller is not responding.
+> Visualise and Upload are not available when two Ethernet controllers share the same IP address.
+> This is allowed but not recommended.
+
+## FPP Settings
+
+FPP-based controllers (Pi hats, BeagleBone capes, FPP players) also have:
+
+- **FPP Proxy IP/Hostname**: when the controller sits on a show network behind an FPP that bridges it
+  (for example FPP's Wi-Fi address). Used for E1.31, DDP and Twinkly. A proxy for every controller can
+  be set in the [global settings](Controllers-Tab#global-settings).
+- Serial outputs on the cape/hat, and USB serial adapters plugged into the controller
+  (ttyUSB0-7, ttyACM0-3), can carry DMX, Pixelnet, Renard or **LOR Enhanced** (models take a Unit ID
+  and Start Pixel). See [USB / Serial Controller](USB-Controller).
+- LED panel matrices: the *LED Panel Matrix - Hat/Cap/Cape* and *LED Panel Matrix - ColorLight*
+  protocols, and several matrices on one controller.
 
 ## In This Section
 
-- [USB Controller](USB-Controller)
+- [USB / Serial Controller](USB-Controller)
 - [Ethernet Controller](Ethernet-Controller)
 - [NULL Controller](NULL-Controller)
 - [Controller Visualizer](Controller-Visualizer)
 
-<!-- manual-source: chapters/chapter-four-set-up/lighting-networks/README.md @ 72771a0 -->
+<!-- maintained-in-wiki: rewritten for xLights 2026.19 from source (src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, layout/ControllerListPanel.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/README.md -->

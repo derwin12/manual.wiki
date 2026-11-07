@@ -1,140 +1,116 @@
 # Controller Visualizer
 
-[Controllers Tab](Controllers-Tab) › [Controllers Settings](Controllers-Settings) › **Controller Visualizer**
+[Controllers](Controllers-Tab) › [Controller Settings](Controllers-Settings) › **Controller Visualizer**
 
-## Controller Visualizer
+The Controller Visualizer is where you wire models to controller ports by drag and drop. Changes
+are applied immediately.
 
-![](images/manual/image-324.png)
+**To open it:** go to **Layout > Controllers**, select a controller and click **Visualise**, or
+double-click the controller in the list.
 
-The Controller Visualizer allows the user to drag and drop models onto the controller ports. All model setting are update and saved in real time. If the "Auto Layout Models" option is disabled for the controller, this dialog will only allow the user view the model port connections set in the layout tab.
+![Controller Visualiser for a Falcon controller](images/controllers/controller-visualiser.png)
 
-Hover over a model to display its current settings.
+The title shows the controller, its protocol, address and channel range. The window has:
 
-![](images/manual/image-372.png)
+- **Left:** the controller's ports. Each port lists its models with their pixel counts.
+- **Right:** the models you can add. **Hide models assigned to other controllers** narrows the list
+  to models that are free or already on this controller, and **Filter models...** narrows it by name.
+- **Bottom:** **Box Size** and **Font Size** sliders, and a status box.
 
-### Model Search
-
-A search box at the top of the model list lets you quickly jump to a model by name. Start typing part of a model name to filter or locate the matching model, which is useful when a show has a large number of models.
-
-<!-- TODO: screenshot -->
-
-### Base Show Folder Models
-
-Model boxes for models that come from the base show folder display a link icon. This indicates the model is shared from the base show folder rather than defined directly in the current show folder.
-
-<!-- TODO: screenshot -->
-
-### Size Adjustment Sliders
-
-![](images/manual/image-820.png)
-
-The Box Size and Font Size sliders will change the size of the drag and drop boxes and font size.
-
-### Status Message Box
-
-The Status Message Box will display errors that are found in the current controller configuration. If an error is displayed, xLights will not upload the controller configuration.
-
-![](images/manual/image-375.png)
-
-### Adding/Moving Models
-
-To add a model, Drag a model from the right model list to the desired controller port on the left.
-
-![](images/manual/visulalizer.gif)
+Hover over a model to see its current settings. A model you pick in the Visualiser is also
+highlighted in the Layout preview, in the colour set by **Model Picked In Visualiser** under
+[Preferences > Colors](Preferences-Colors) (Layout Tab colours).
 
 > [!NOTE]
-> If adding a model to a controller port and the wrong number of ports are used, adjust the model string count in the Layout Tab.
+> Visualise is not available for NULL controllers, or when two controllers of the same type share an IP address.
 
-### Removing Model
+## Which Models Are Listed
 
-To remove a model, drag a it from the controller port list on the right to the model list on the left.
+- Active, non-group models are listed. Models whose **Preview** is *Unassigned* are left out; when
+  more than 10 are left out, the status box says so.
+- If the controller does not have **Auto Layout Models** on, only models already in its channel range are
+  listed, and the status box shows *"Auto Layout not set. Some functionality disabled."*
+- Typing in **Filter models...** hides non-matching models in the list and dims non-matching models on the ports.
+- Models that come from the base show folder (only when *Enable Base Show Folder Settings* is on in
+  Preferences) show a link icon.
 
-![](images/manual/visulalizerremove.gif)
+## Status Box
 
-## Model Right Click Menu
+The status box lists problems with the controller setup, for example *Auto Size not set*,
+shadow models, or hidden *Unassigned* models. If it shows an error, xLights will not upload the
+controller configuration.
 
-![](images/manual/2022-08-02-11h03-38.png)
+## Adding and Moving Models
 
-### Print
+Drag a model from the list on the right onto a port on the left. Drag models between ports to move them.
 
-Prints the controller model layout of the Visualizer Screen.
+![Dragging a model onto a port (older version of the window)](images/manual/visulalizer.gif)
 
-### Save As CSV
+> [!NOTE]
+> If a model takes the wrong number of ports, change its string count in the Layout tab,
+> or use **Change String Count** below.
 
-Saves controller model layout to a CSV file for editing.
+## Removing Models
 
-### Remove all models from controller
+Drag a model from its port on the left back to the model list on the right.
 
-Removal all the models from all the controller ports.
+![Removing a model (older version of the window)](images/manual/visulalizerremove.gif)
 
-### Change String Count
+## Right-Click Menu
 
-Change the physical number of strings i.e controller ports a model consumes. When used, xLights will attempt to adjust the Nodes Per String and Stands per String to preserve the original total pixel count of the model. Only works with Tree/Matrix/Custom Models.
+Right-clicking in the controller area always offers:
 
-### Smart Remotes
+- **Print...**: opens a print preview where you choose paper size, orientation, box size and *Fit to Page*.
+- **Save As Spreadsheet...**: saves the controller's port layout as an `.xlsx` file.
+- **Remove All Models From Controller**.
+- **Add Serial Adapter Port...**: for FPP controllers, adds a USB serial adapter port (see [USB / Serial Controller](USB-Controller#serial-ports-on-fpp-controllers)).
 
-![](images/manual/image-20.png)
+### On a Port
 
-#### None/A/B/C/D/E/F
+| Item | What it does |
+|---|---|
+| **Set Protocol** | The port's pixel or serial protocol. On KulpLights controllers with two serial ports each port can have its own protocol |
+| **Set Smart Remote Type** | The smart receiver type for the port. On controllers that need one type per port block, it is set for the whole block ("All Ports In Block") |
+| **Set Smart Remote ID and Increment** | Give the port's models consecutive smart remote IDs |
+| **Remove Smart Remote** | Clear the port's smart remote settings |
+| **Remove All Models From Port** | |
+| **Move All Models To Port** | Move every model on this port to another port |
 
-Set the Smart Receiver ID for Falcon/Kulp/FPP/HinksPix Controllers. None is used for "Dumb" or normal receivers.
+### On a Model (pixel port)
 
-#### Type
+| Item | What it does |
+|---|---|
+| **Change String Count** | The number of strings (ports) the model uses. xLights adjusts nodes per string to keep the model's total pixel count. Tree, Matrix and Custom models only |
+| **Smart Remote ▸** | *None*, *A*, *B*, *C*... (numbers for HinksPix) sets the smart receiver; *None* is for ordinary receivers. Also **Type**, **Cascade Down Port** and **Cascaded Remotes** (below) |
+| **Set Brightness** / **Clear Brightness** | Brightness for this model on the controller |
+| **Set Gamma** | Gamma for this model |
+| **Set Start Nulls** / **Set End Nulls** | Null pixels before / after the model |
+| **Set Color Order** | RGB order for this model |
+| **Set Group Count** | Pixel grouping |
 
-Set the Type of Smart Receiver. V1 "White" Receivers are "falconv1", "Blue" or "Black" Receivers are "falconv2" or "fppv2".
+Items only appear when the controller supports them.
 
-![](images/manual/image-26.png)
+### On a Model (serial port)
 
-For controllers that require all ports in a port block to use the same smart receiver type, changing the type on one port automatically syncs that type across the rest of the port block, so the ports stay consistent.
+**Set Channel** sets the model's DMX/serial channel; **Set Channel and Chain** also chains the following models after it.
 
-#### Cascade Down Port
+## Smart Remotes
 
-When enable, this will change the string order to proceed down the daisy chained receivers on the current "chain" of remotes. This is needed for controllers that don't support 'Virtual Strings' like the HinksPix Pro.
+![Smart Remote menu](images/manual/image-20.png)
 
-#### Cascade Remotes
+- **Type:** V1 "white" receivers are *falconv1*; "blue" or "black" receivers are *falconv2* or *fppv2*.
+- **Cascade Down Port:** strings run down the daisy-chained receivers on the current chain first.
+  Needed for controllers without virtual strings, such as the HinksPix Pro.
+- **Cascaded Remotes:** lets a multi-string model use several daisy-chained smart receivers. With 4,
+  xLights assigns the strings across 4 receivers.
 
-This allow multi-string models to use multiple smart receivers daisy chained together. When Cascade Remotes is set to 4, xLights will assign strings to 4 smart receivers chained together.
+![4 cascaded remotes with Cascade Down Port off](images/manual/2022-08-02-12h04-24.png)
 
-![4 Cascade Remotes with Cascade Down Port Disabled](images/manual/2022-08-02-12h04-24.png)
+![4 cascaded remotes with Cascade Down Port on](images/manual/image-50.png)
 
-![4 Cascade Remotes with Cascade Down Port Enabled](images/manual/image-50.png)
+Ports on a smart receiver are coloured by receiver: green A, purple B, orange C, light blue D,
+then repeating (green E, ...).
 
-#### Smart Receiver Color
+![Smart receiver colours](images/manual/image-801.png)
 
-Smart Receivers will display as different colors if set. Green is 'A', Purple is 'B', Orange is 'C', and Light Blue is 'D'. The colors will repeat after 'D', Green is 'E', etc.
-
-![](images/manual/image-801.png)
-
-### Set Brightness
-
-Set the Model Brightness.
-
-![](images/manual/image-826.png)
-
-### Clear Brightness
-
-Clear the Model Brightness.
-
-![](images/manual/image-1174.png)
-
-## Controller Port Right Click Menu
-
-![](images/manual/image-574.png)
-
-### Set Protocol
-
-Set the Controller Port Protocol.
-
-![](images/manual/image-459.png)
-
-On KulpLights controllers that have two serial ports, each serial port can be set to its own protocol independently, so the two ports do not have to share the same serial protocol.
-
-### Remove all models from port
-
-Removal all the models from the selected controller port.
-
-### Move all models to port
-
-Move all models from the currently selected port to another port.
-
-<!-- manual-source: chapters/chapter-four-set-up/lighting-networks/controller-visualizer.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/setup/ControllerModelDialog.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/controller-visualizer.md -->

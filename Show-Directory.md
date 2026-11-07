@@ -1,39 +1,73 @@
 # Show Directory
 
-[Controllers Tab](Controllers-Tab) › **Show Directory**
+[Controllers](Controllers-Tab) › **Show Directory**
 
-## **Show** Directory
+The **show directory** (show folder) holds everything a show needs: the layout and controller files
+(`xlights_rgbeffects.xml`, `xlights_networks.xml`), sequences (`.xsq`), rendered sequence files
+(`.fseq`), and the pictures, videos and other media they use. xLights also looks here first whenever
+it asks for a file.
 
-![](images/manual/image-110.png)
+When xLights is run for the first time without a show folder, it offers to create one at
+`Documents/xLights` or lets you pick one.
 
-The xLights Show Directory is where all the required xLights sequences, pictures, and user configuration files used to run the sequences are kept. When a sequence (.xsq) is saved and a binary file (.fseq) rendered, both files are created in the show directory. This is the same location where xLights configuration files can be found and the default location where the program will first prompt for, or look for files pertaining to several functions of xLights.
+## Changing the Show Directory
 
-Specifying or changing the location of the Show directories can be done by clicking on the Change button found on the Controller tab screen.
+The current show folder is shown at the bottom of the **Layout** tab:
+
+![Show folder footer on the Layout tab](images/controllers/layout-show-folder-footer.png)
+
+- Click the **folder button** or the **Show:** label to open the **Directories** dialog.
+- **Shift+click** the label to open the folder in your file manager.
+- A **temporary** show folder is shown in **yellow, bold** text.
+- The **File** menu also has **Select Show Folder**, **Recent Show Folders**, **Favorite Show Folders**
+  and **Search for Show Folders**.
+
+![Directories dialog](images/controllers/directories-dialog.png)
+
+| Button | What it does |
+|---|---|
+| **Change Permanently** | Choose your main show folder. It is remembered when xLights restarts |
+| **Change Temporarily** | Switch to another folder until xLights is closed (or you click **Restore to Permanent**). Useful for importing a sequence or looking at someone else's show. Once a temporary folder is in use, **Change Temporarily Again** switches to a different one |
+| **Favorite Show Folders** | A list of folders you switch between often. **Add Current**, **Rename**, **Remove**, then **Switch Permanently** or **Switch Temporarily** to the selected one |
+
+Double-click the show directory path to open it in your file manager. The dialog closes by itself
+after a successful change.
+
+### Base Show Folder
+
+When **Enable Base Show Folder Settings** is turned on in Preferences, the dialog also has a
+**Base Show Directory**: a shared folder whose controllers, models and 3D objects are merged into
+this show. It has **Change**, **Open**, **Clear**, **Auto Update On Load** and **Update** buttons.
+Items from the base folder are marked with a link icon, and **Promote to Base Show Folder** /
+**Unlink from Base Show Folder** on the right-click menus move items between the two.
+
+## Organising Show Folders
 
 > [!TIP]
-> It is useful to have separate show directories for each major event i.e. one for Halloween, one for Christmas or one for the next year. Start a new year directory by copying sequences from the Show Directory of the previous year.
+> Keep a separate show folder for each event, for example one for Halloween, one for Christmas or one per year.
+> Start a new year by copying sequences from the previous year's show folder.
 
 > [!TIP]
-> Keep the folder name, containing the 'xlights\_rgbeffects.xml' file the same when creating a new show folder. Create the new folders in the lower level directory and xlights will automatic adjust file paths. As an example, use "2018/Christmas" then "2019/Christmas" (the last sub folder folder is the same) instead of "Christmas/2018" and "Christmas/2019".
+> Keep the name of the folder that holds `xlights_rgbeffects.xml` the same from year to year, and
+> make the new folders one level up, so xLights can adjust file paths automatically. For example use
+> "2018/Christmas" then "2019/Christmas" (same last folder name) rather than "Christmas/2018" and "Christmas/2019".
 
 > [!CAUTION]
-> Images used for pictures and faces use an absolute location reference. If you are not using the suggested structure, then the location won’t be found if you change your show directory.
+> Pictures and faces are stored with their full path. If you don't follow the structure above, they
+> won't be found after you change the show folder.
 
-In some cases if you copy your show directory to another location or drive xLights may still be able to successfully locate image files despite the absolute reference (in the case where the the last sub folder of the location has the same name).
-
-If you have a show folder c:\show and you move it to e:\xxx\yyy\show it will seamlessly work as long as all the files your sequence needs are in the show folder or one of its subdirectories. Anything located elsewhere will not be seamlessly moved but if they are still there they will be used.
+If you move a show folder, for example from `c:\show` to `e:\xxx\yyy\show`, it keeps working as long as
+every file the sequences need is inside the show folder or one of its subfolders. Files elsewhere are
+still used if they are still there.
 
 > [!WARNING]
-> This is useful if you are moving your setup to a USB drive or Dropbox. If however you move it to c:\show\_old and try to set that as the show directory, then the files won't be referenced.
+> Moving the folder to a USB drive or Dropbox this way works. Renaming the last folder (for example to
+> `c:\show_old`) and setting that as the show folder does not: the files won't be found.
 
-### Change Permanently
+## Files Outside the Show Folder
 
-The "Change Permanently" button will allow the user to specify the location of the their primary show directory on disk. This show directory location will be remembered when xLights is closed and reopened.
+- Sequences must be saved inside the show folder. Opening one stored elsewhere shows a warning first.
+- When you pick a picture, video or other media file outside the show and media folders, xLights offers
+  to copy it into the show, including **Copy to sequence's imported media folder** (`ImportedMedia/<sequence name>/`).
 
-### Change Temporarily
-
-The "Change Temporarily" button will allow the user to temporary switch show directories. The show directory path name will turn the color yellow to signify a temporary show directory is being used. When xLights is closed and reopened, this "temporary" show directory will be forgotten and xLights will resume use of the "Permanent" Show directory. The "Restore to Permanent" button will also switch back to the "Permanent" Show directory. The "temporary" show directory should be used when importing a sequence.
-
-![](images/manual/image-305.png)
-
-<!-- manual-source: chapters/chapter-four-set-up/directories.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/setup/ShowDirectoriesDialog.cpp, layout/LayoutPanel.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/directories.md -->

@@ -1,23 +1,26 @@
 # NULL Controller
 
-[Controllers Tab](Controllers-Tab) › [Controllers Settings](Controllers-Settings) › **NULL Controller**
+[Controllers](Controllers-Tab) › [Controller Settings](Controllers-Settings) › **NULL Controller**
 
-## NULL Controller
+A NULL controller reserves a block of channels with no hardware behind it. Use it when the sequence
+output will not be played by xLights itself but by a standalone controller or player, or to give
+models channels before you have decided on the hardware.
 
-NULL controller type is used to generate channel blocks with no physical hardware or controller. This type of controller is used in setups, where the sequence output will not be used by xLights as a show player, but output data to be used for playback on a standalone controller.
+Add one with **Layout > Controllers > Add > Add NULL** (or right-click > **Insert NULL**).
 
-![](images/manual/image-876.png)
+## Settings
 
-There could be large matrices to be implemented via P10 or P5 panels running off a BeagleBone Black controller. A null output can reserve a huge number of channels, but not actually output anything if the Output to Lights function is on. A model can still be sequenced as normal and viewed on all the windows just as any other output.
+A NULL controller has the [common settings](Controllers-Settings#common-settings), except
+*Suppress Duplicate Frames*, plus:
 
-### Channels
+| Setting | Meaning |
+|---|---|
+| **Auto Layout Models** | Always available for NULL controllers |
+| **Auto Size** | Shown when *Auto Layout Models* is on: size the channel block to fit its models |
+| **Models** | The models on this controller (read-only) |
+| **Channels** | Size of the channel block, 1 to 100,000,000 |
 
-Number of channels of the null controller. It defaults to 512 channels but can be changed to a larger number.
+> [!NOTE]
+> A NULL controller has no ports, so **Visualise** is not available for it.
 
-### Adding Controller
-
-![](images/manual/image-1183.png)
-
-Click on Add Null and specify the number of channels to be reserved.
-
-<!-- manual-source: chapters/chapter-four-set-up/lighting-networks/null-controller.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/controllerproperties/ControllerNullPropertyAdapter.cpp, src-core/outputs/ControllerNull.h); originally from manual chapters/chapter-four-set-up/lighting-networks/null-controller.md -->

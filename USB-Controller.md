@@ -1,60 +1,75 @@
-# USB Controller
+# USB / Serial Controller
 
-[Controllers Tab](Controllers-Tab) › [Controllers Settings](Controllers-Settings) › **USB Controller**
+[Controllers](Controllers-Tab) › [Controller Settings](Controllers-Settings) › **USB / Serial Controller**
 
-## USB Controller
+A serial controller is driven through a serial port: a physical port on the PC, or a "virtual" one
+from a USB adapter (for example an FTDI USB-to-RS485 dongle). It covers DMX, Pixelnet, LOR, D-Light,
+Renard, OpenDMX and generic serial devices.
 
-![](images/manual/image-1144.png)
+Add one with **Layout > Controllers > Add > Add DMX/LOR/DLight/Renard** (or right-click >
+**Insert DMX/LOR/DLight/Renard**). The [common settings](Controllers-Settings#common-settings) come
+first, then the serial settings below.
 
-USB Controller type is used to define a DMX, Pixelnet-Open, LOR dongle, LOR optimized, D-Light, Renard, or OpenDMX setup. The USB  type can be used to for physical serial ports on the PC or "virtual" serial ports using a USB FTDI adapter.
+## Serial Settings
 
-![](images/manual/image-656.png)
+| Setting | Meaning |
+|---|---|
+| **Port** | The serial port. The list shows the ports on this computer; pick **NotConnected** if the device isn't plugged in. Each port can be used by one controller only |
+| **Protocol** | See below. With a **Vendor** chosen, only that hardware's protocols are offered |
+| **Speed** | Baud rate. Read-only when the protocol has a fixed speed |
+| **Prefix**, **Postfix** | *(Generic Serial only)* Bytes sent before and after each frame |
+| **Channels** | Number of channels; for most DMX devices 512. Set automatically with *Auto Size*. Not used by LOR Optimised |
+| **Models** | The models on this controller (read-only) |
 
-Click the Add USB button to add a new USB controller. Select a row to highlight the controller and change the settings.
+## Protocols
 
-![](images/manual/image-357.png)
-
-## USB Controller Settings
-
-![](images/manual/image-1190.png)
-
-### Port
-
-Sets the serial port used for the the serial device. The dropdown will populate with all the connected devices. Select "Not Connected" if the device is not currently attached.
-
-### Speed
-
-Sets the speed of the serial device, normally listed as baud-rate or bit-rate.
-
-### Channels
-
-Number of channels of the serial device. For most DMX devices this needs to be 512.
-
-### Protocol
-
-| Protocol       | Description                                                                                                                                                                                                                                                                                              |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DMX            | Compatible with Entec Pro, Lynx DMX, DIYC RPM, DMXking.com, and DIYblinky.com dongles. Universes are exactly 512 bytes, except for DIYblinky, where they can be up to 3036 bytes.                                                                                                                        |
-| LOR            | LOR controllers attached to any LOR dongle. Max of 8 channels at 9600 baud. Max of 48 channels at 57600 baud. Max of 96 channels at 115200 baud.                                                                                                                                                         |
-| LOR Optimised  | LOR controllers attached to any LOR dongle. LOR Optimised is designed to use some of the more advanced commands to reduce the amount of bytes sent out the LOR network. Setup all the controllers that are on this LOR network so that xLights will know which Unit ID's to utilize for each controller. |
-| OpenDMX        | Compatible with Entec Open DMX, LOR dongle, D-Light dongle, and any other FTDI-based USB to RS-485 converter.                                                                                                                                                                                            |
-| Pixelnet -Open | Pixelnet controllers attached to a generic USB to RS485 dongle with FTDI chipset.                                                                                                                                                                                                                        |
-| Renard         | Renard controllers connected to a serial port or a USB dongle. 2 stop bits are set automatically. Max of 42 channels at 9600 baud. Max of 260 channels at 57600 baud                                                                                                                                     |
-| D-Light        | D-Light controllers attached to a D-Light dongle. Max of 8 channels at 9600 baud. Max of 48 channels at 57600 baud. Max of 96 channels at 115200 baud.                                                                                                                                                   |
-| Generic Serial | Generic Serial type sends raw channel data to the serial port. This is intended for Arduino type controllers. Eight data bits, no parity bit, and one stop bit (8N1) is the only support configuration.                                                                                                  |
+| Protocol | Description |
+|---|---|
+| **DMX** | Enttec Pro, Lynx DMX, DIYC RPM, DMXking and DIYblinky dongles. Universes are exactly 512 bytes, except DIYblinky which allows up to 3036 |
+| **OpenDMX** | Enttec Open DMX, LOR and D-Light dongles, and any other FTDI-based USB-to-RS485 converter |
+| **LOR** | LOR controllers on any LOR dongle. Up to 8 channels at 9600 baud, 48 at 57600, 96 at 115200 |
+| **LOR Optimised** | LOR controllers using LOR's more advanced commands to send fewer bytes. Set up every controller on the LOR network (see below) |
+| **Pixelnet**, **Pixelnet-Open** | Pixelnet controllers; *Pixelnet-Open* is for a generic FTDI USB-to-RS485 dongle |
+| **Renard** | Renard controllers on a serial port or USB dongle. 2 stop bits are set automatically. Up to 42 channels at 9600 baud, 260 at 57600 |
+| **D-Light** | D-Light controllers on a D-Light dongle. Up to 8 channels at 9600 baud, 48 at 57600, 96 at 115200 |
+| **Generic Serial** | Raw channel data, for Arduino-type controllers. 8 data bits, no parity, 1 stop bit (8N1) only |
 
 ## LOR Optimised
 
-LOR Optimized is much closer to true LOR protocol and utilizes some of the more advanced commands.
+LOR Optimised is much closer to the real LOR protocol. Besides the port and speed, it has a
+**Devices** setting (1-100): the number of LOR controllers on this network. Each device gets its own
+group of settings:
 
-![](images/manual/image-702.png)
+| Setting | Meaning |
+|---|---|
+| **Device Type** | AC Controller, RGB Controller, CCR, CCB, Pixie2, Pixie4, Pixie8 or Pixie16 |
+| **Channels** (Pixie: **Channels Per Port**) | Channels on this controller |
+| **Unit ID** | The controller's LOR unit ID, entered as a decimal number |
+| **Unit ID - Hex** | The same ID in hexadecimal (read-only). LOR's software shows unit IDs in hex, so make this match it: LOR unit `0x11` is Unit ID 17 |
+| **Address Mode** | Normal, Legacy or Split. Not shown for Pixie controllers |
+| **Description** | Your own label for this device |
+| **Delete this device** | Removes this device from the list |
 
-First, set an ID of the output, this is **not** the LOR unit ID of a controller box, it is a unique ID that xLights will use to direct the channel data to this output. The port is the COM port of the dongle in use, Baud Rate is adjustable. NOTE: Older black or white LOR dongles do not support speeds over 115200, Only the red LOR dongle will support higher speeds. Description is user defined value to identify the controller. The Devices setting sets the number of LOR Controller. Based on the Devices number, the settings grid will add setting for each LOR controller.
+> [!NOTE]
+> xLights cannot set a controller's unit ID. Set it with the LOR software or the DIP switches on the board.
+> Older black or white LOR dongles don't support speeds over 115200; only the red dongle does.
 
-![](images/manual/image-669.png)
+The controller's **Id** is a unique number xLights uses to address this output. It is **not** an LOR unit ID.
 
-The settings grid will list the LOR controller. Each controller will be listed by controller type, **Unit ID**, Channels, and Address Mode. Note: xLights cannot set the unit ID to the controller, this must be done via the LOR software or from the DIP switches on the controller board if applicable.
+## Serial Ports on FPP Controllers
 
-Select the LOR controller type, the available choices are: AC Controller, RGB controller, CCR, CCB, and the 3 Pixie Controllers (4 ,8, 16 output boards). Then select the number of channels for this controller board. Next is the unit ID. This can be very confusing as LOR uses a hexadecimal system for numbering their UNIT ID's. Units 1 to 16 are 0x01-0x0F and units 17-32 are 0x11-0x1F. Make sure the hex number in bold matches the LOR unit ID in their software. Set the addressing mode as normal, legacy, and split. A description for each controller can be provided.
+FPP hats and capes (and their USB serial adapters) are set up as [Ethernet](Ethernet-Controller)/FPP
+controllers, and their serial outputs are assigned in the [Controller Visualizer](Controller-Visualizer):
 
-<!-- manual-source: chapters/chapter-four-set-up/lighting-networks/usb-controller.md @ 72771a0 -->
+- **Ports:** the cape's own serial ports, plus USB serial adapters plugged into the controller (ttyUSB0-7, ttyACM0-3).
+  Add one with the Visualizer's **Add Serial Adapter Port...**.
+- **Protocols** depend on the hat/cape; a Pi hat, for example, offers DMX-Open, DMX-Pro, Generic Serial,
+  LOR, **LOR Enhanced**, Pixelnet-Lynx, Pixelnet-Open and Renard. With LOR Enhanced, models take a
+  Unit ID and Start Pixel instead of a channel, and long strings carry on into the next unit ID.
+- **Uploading** turns off a serial output that xLights set up earlier once its port has no models.
+
+Serial controllers defined with an FPP **Model/Category** instead show the FPP's **IP Address** and
+**FPP Proxy IP/Hostname**, and a **Port** of ttyS0-5, ttyUSB0-5, ttyACM0-5 or ttyAMA0 (or an I2C/SPI device
+with its own speed setting).
+
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/controllerproperties/ControllerSerialPropertyAdapter.cpp, OutputPropertyAdapters.cpp) and the 2026.19 changelog; originally from manual chapters/chapter-four-set-up/lighting-networks/usb-controller.md -->
