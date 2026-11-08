@@ -2,50 +2,36 @@
 
 [Installation](Installation) › **MacOS**
 
-### Downloading xLights
+## Requirements
 
-The latest release of xLights for MacOS can be found Mac App Store.
+- macOS 12.0 (Monterey) or later.
+- An Apple Silicon (M-series) or Intel Mac; both are supported.
 
-[https://apps.apple.com/us/app/xlights/id1137297689](https://apps.apple.com/us/app/xlights/id1137297689)
+## Downloading xLights
 
-The link will redirect your browser to the App Store Preview, and will automatically launch the app bringing you to the xLights download page.
+Install xLights from the Mac App Store: [https://apps.apple.com/us/app/xlights/id1137297689](https://apps.apple.com/us/app/xlights/id1137297689). The link opens the App Store preview page; click **View in Mac App Store** to open the App Store itself.
 
 ![](images/manual/image-334.png)
 
-> [!NOTE]
-> xLights is compatible with the ARM based M1 hardware and the Intel based hardware
+1. In the App Store, search for **xLights** (or use the link above).
+2. Click **Get**, then **Install**, and sign in with your Apple ID if asked. xLights is free.
+3. When it has installed, open xLights from Launchpad or the Applications folder.
+
+The App Store keeps xLights up to date along with your other apps, so there is no **Check for Updates** item on the macOS Help menu.
 
 > [!NOTE]
-> xLights will run on macOS 10.14 and above.
+> Each release on the [GitHub releases page](https://github.com/xLightsSequencer/xLights/releases) also has a macOS download (`xLights-macOS-<year>.<release>.zip`). The App Store is the recommended way to install, because it updates xLights automatically.
 
-## Apple App Store Method
+The first time xLights starts, it offers to create a show folder at `Documents/xLights`. See [Defining a Show Directory](Defining-a-Show-Directory#the-first-time-you-start-xlights).
 
-Search for "xlights" in the Apple App Store.
+## Graphics
 
-![](images/manual/image-758.png)
-
-Download xLights by Clicking the "Get" button.
-
-![](images/manual/image-844.png)
-
-After Entering your Apple ID and password, Click the "Install" Button.
-
-![](images/manual/image-1043.png)
-
-After installing, "xLights" will appear in the Dock
-
-![](images/manual/image-386.png)
+On macOS xLights uses Metal for **GPU Rendering** of effects, blur, transitions and layer blending; it is on by default. The **Preview graphics** choice on [Preferences › Other](Preferences-Other) is not shown on macOS.
 
 ## Installing QM Vamp Plugin
 
-For M1 based hardware, download the 'Vamp Plugin Pack Installer' from Dan Kulps website
+The Queen Mary Vamp plugins add extra audio analysis (beats, bars, onsets and more) when you create timing tracks. They are optional and not included with xLights.
 
-[https://dankulp.com/xlights/archive/qm-vamp-plugins-1.8.dmg](https://dankulp.com/xlights/archive/qm-vamp-plugins-1.8.dmg)
+When the plugins are missing, the **New Timing** dialog lists **Download Queen Mary Vamp plugins for audio analysis**; picking it opens the [Vamp Plugin Pack](https://www.vamp-plugins.org/pack.html) page. Download the Mac installer, double-click the downloaded `.dmg` file and run the installer inside it, then close and reopen xLights. The new timing track options then appear in the **New Timing** dialog.
 
-For Intel based hardwar,e download the 'Vamp Plugin Pack Installer' from [https://code.soundsoftware.ac.uk/projects/vamp-plugin-pack](https://code.soundsoftware.ac.uk/projects/vamp-plugin-pack)
-
-Double click the downloaded .dmg file and run the installer inside the dmg file. Restart xLight and the new timing track options to appear.
-
-![](images/manual/image-341.png)
-
-<!-- manual-source: chapters/chapter-three-installation/macintosh.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (README.txt, macOS/xLights.xcodeproj/project.pbxproj, macOS/Assets/xLights/Info.plist, src-ui-wx/shared/utils/wxUtilities.cpp, src-ui-wx/xLightsMain.cpp); originally from manual chapters/chapter-three-installation/macintosh.md -->

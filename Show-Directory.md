@@ -19,8 +19,10 @@ The current show folder is shown at the bottom of the **Layout** tab:
 - Click the **folder button** or the **Show:** label to open the **Directories** dialog.
 - **Shift+click** the label to open the folder in your file manager.
 - A **temporary** show folder is shown in **yellow, bold** text.
-- The **File** menu also has **Select Show Folder**, **Recent Show Folders**, **Favorite Show Folders**
-  and **Search for Show Folders**.
+- The **File** menu also has **Select Show Folder** (a plain folder picker, without favourites or a temporary
+  switch), **Recent Show Folders** and **Favorite Show Folders**; **Tools › Search for Show Folders** lists the show
+  folders xLights has used before (read from its log files), with **Change Temporary**, **Change Permanently** and
+  **Open in Explorer** buttons.
 
 ![Directories dialog](images/controllers/directories-dialog.png)
 

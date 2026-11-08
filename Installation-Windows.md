@@ -2,45 +2,59 @@
 
 [Installation](Installation) › **Windows**
 
+xLights for Windows is a 64-bit (x64) program. The installer and the programs it installs are Authenticode signed, so Windows SmartScreen and antivirus programs should recognise them as coming from a known publisher.
+
 ## Downloading xLights
 
-The latest release of xLights for Windows can be found at the following link: [https://xlights.org/releases/](https://xlights.org/releases/). This page has a link to the 64 bit main xLights installer. There is also a link to the Queen Mary Vamp Plugins and the Microsoft Visual C++ 2015 Redistributable which is required by the QM Vamp Plugins.
-
-![](images/manual/image-1158.png)
+Download the latest installer from [https://xlights.org/releases/](https://xlights.org/releases/), or from the [GitHub releases page](https://github.com/xLightsSequencer/xLights/releases). The Windows installer is the file named `xLights64_<year>_<release>.exe`, for example `xLights64_2026_19.exe`.
 
 ## Installing xLights <a href="#installing" id="installing"></a>
 
-1. Download the required released executable file and save to any location on your Windows PC.
-2. Double click on the downloaded executable.
-3. The xLights setup window will be displayed.
-4. Click on Next.
-5. Select the destination location. Leave as is to upgrade to a new release. Follow the prompts and click on install when ready.
-6. Click on Finish to complete the installation
+1. Double-click the downloaded `.exe` file.
+2. Choose the destination folder. The default is `C:\Program Files\xLights`; to upgrade, keep the folder you used before.
+3. Choose whether to create a desktop icon, then click **Install**.
+4. The installer also installs the Microsoft Visual C++ Redistributable that xLights needs.
+5. Click **Finish**. Leave **Launch application** ticked to start xLights straight away.
 
 ![](images/manual/image-934.png)
 
-The xLights software will be installed in the destination location. In addition to the software required to run the application, the installer also installs a few useful utilities, dictionaries and a songs subdirectory. The xLights application software is installed by default in the xLights directory within your Windows Program Files directory ( C:\Program Files\xLights\\).
+Besides xLights itself, the program folder holds the command-line helpers `xlDo.exe` and `fseq_convert.exe`, the pronunciation dictionaries used for lip sync, and the effect and controller definition files.
 
-The location can be modified during the software install process by the user.
-
-When xLights is installed, some browsers/virus scanners may flag the file and either prevent download or require you to provide extra assurances that you really want to download the file.
+The first time xLights starts, it offers to create a show folder at `Documents\xLights`. See [Defining a Show Directory](Defining-a-Show-Directory#the-first-time-you-start-xlights).
 
 ### Winget
 
-xLight is available in the winget package manager. Run the following command in terminal to install.
+xLights is also available from the winget package manager. In a terminal, run:
 
 ```
-winget install xLights
+winget install --id xLightsSequencer.xLights
 ```
 
-### Windows On ARM
+Later, `winget upgrade --id xLightsSequencer.xLights` installs a newer release.
 
-xLights works with the x64 Emulation in Windows on ARM. To work correctly a OpenGL on DirectX 12 driver needs to be installed. Link to Microsoft Store: [https://apps.microsoft.com/detail/9nqpsl29bfff?hl=en-us\&gl=US\&ocid=pdpshare](https://apps.microsoft.com/detail/9nqpsl29bfff?hl=en-us\&gl=US\&ocid=pdpshare)
+### Windows on ARM
 
-### Installing Queen Mary Vamp Plugins
+There is no native ARM build; xLights runs under the x64 emulation in Windows on ARM. To work correctly, an OpenGL on DirectX 12 driver needs to be installed: [OpenCL, OpenGL, and Vulkan Compatibility Pack](https://apps.microsoft.com/detail/9nqpsl29bfff?hl=en-us\&gl=US\&ocid=pdpshare) in the Microsoft Store.
 
-Download the Queen Mary VAMP plugins from [https://www.vamp-plugins.org/pack.html](https://www.vamp-plugins.org/pack.html)
+## Graphics
+
+Keep your graphics driver up to date; xLights uses the graphics card for its previews, many effects and video decoding.
+
+- **Preview graphics** ([Preferences › Other](Preferences-Other#preview-graphics)) is **Auto** by default: OpenGL, switching to Vulkan when OpenGL can't be hardware accelerated, such as on a machine with only the generic Microsoft display driver or over Remote Desktop.
+- **GPU Rendering** renders many effects with Vulkan when a usable GPU is found.
+- **Hardware Video Decoding** uses the DirectX 11 decoder by default; see [Hardware Video Decoding](Preferences-Other#hardware-video-decoding).
+
+> [!TIP]
+> To find the fastest GPU and video decode settings for your computer, run the **TestHeadlessRenderOptions** script from **Tools › Run Scripts**. See [Lua Scripting](Lua-Scripting#available-scripts).
+
+The graphics adapters, OpenGL renderer and Vulkan device are recorded in the xLights log and in crash reports, which helps when asking for help with display problems.
+
+## Installing Queen Mary Vamp Plugins
+
+The Queen Mary Vamp plugins add extra audio analysis (beats, bars, onsets and more) when you create timing tracks. They are optional and not included in the installer.
+
+When the plugins are missing, the **New Timing** dialog lists **Download Queen Mary Vamp plugins for audio analysis**; picking it downloads the Vamp Plugin Pack installer. Run it, then close and reopen xLights. You can also get the pack from [https://www.vamp-plugins.org/pack.html](https://www.vamp-plugins.org/pack.html).
 
 ![](images/manual/image-58.png)
 
-<!-- manual-source: chapters/chapter-three-installation/windows.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (README.txt, build_scripts/msw/xLights_4_64bit_VS.iss, .github/workflows/Ubuntu_Window_Release.yml, src-ui-wx/shared/utils/wxUtilities.cpp, src-ui-wx/sequencer/RowHeading.cpp); originally from manual chapters/chapter-three-installation/windows.md -->

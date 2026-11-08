@@ -2,19 +2,30 @@
 
 [Installation](Installation) › **Upgrade**
 
-### Backup
+Installing a new version of xLights doesn't touch your show: sequences, layout, controllers and media live in your show and media folders, not in the program folder, and your preferences are kept. Still, take a backup before every upgrade.
 
-If this is an upgrade to an existing xLights setup, make sure that you backup your existing files before installing a new version. The install process does not delete any of the files required for your sequences or setup, as these files are kept in the show and media directories.  To backup your existing files, follow the procedure described on the Menus Page or just press F10.
+## Before You Upgrade
 
-> [!CAUTION]
-> Before you install any new release of the software, it is very good practice to backup your key xLights files . This can be set to automatically by enabling the ‘Backup on Launch’ option via the Preferences Dialog.
->
-> Alternatively you can manually do so via the F10 or F11 functions.
+1. Save the sequence you are working on and close it. Changes that haven't been saved are not in a backup.
+2. Press **F10** (**File › Backup**) to back up the show folder. **F11** (**File › Alternate Backup**) writes a second copy to the **Alternative Backup Directory**.
+3. Back up your media (audio, video, images) separately; xLights backups don't include media files.
 
-![](images/manual/image-275.png)
+> [!TIP]
+> With **Backup On Launch** ticked in [Preferences › Backup](Preferences-Backup) (the default), xLights also backs up the show folder every time it opens it, so the first start of a new version always leaves a backup of the files as they were.
 
-If you have any sequence currently open, then changes to the effects, views, models etc may not have been saved until you exit xLights.
+See [Backup and Recovery](Backup-and-Recovery) for what a backup contains and how to restore one.
 
-Please also refer to the Backup section in this document which describes how xLights handles current unsaved work.
+## Installing the New Version
 
-<!-- manual-source: chapters/chapter-three-installation/backup.md @ 72771a0 -->
+| Platform | How to upgrade |
+|---|---|
+| **Windows** | **Help › Check for Updates** finds a newer release and can download and run the installer for you. Or download the installer yourself and run it, keeping the same destination folder, or run `winget upgrade --id xLightsSequencer.xLights`. See [Windows](Installation-Windows) |
+| **macOS** | The Mac App Store updates xLights like any other app. See [MacOS](Installation-MacOS) |
+| **Linux** | **Help › Check for Updates**, or download the new AppImage and make it executable; you can delete the old one once the new one runs. See [Linux](Installation-Linux) |
+
+xLights also checks for a newer release when it starts (Windows and Linux). See [Check for Updates](Menus-Help#check-for-updates).
+
+> [!NOTE]
+> Sequences saved in a newer version of xLights may not open correctly in an older one. If you need to go back to an earlier release, use the backup you took before upgrading.
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, .github/workflows/Ubuntu_Window_Release.yml) and the Backup-and-Recovery and Menus-Help pages; originally from manual chapters/chapter-three-installation/backup.md -->
