@@ -2,46 +2,36 @@
 
 [Quick Start Guide](Quick-Start-Guide) › **Model Group Definition**
 
-## Model Group Definition
+A **model group** is a collection of models. Dropping an effect on a group plays it across all the models in it, which saves a lot of time. Groups are optional and you can add them at any time, but it is good practice to put every model in at least one group.
 
-The next step is to define a Model Group. You can work without using model groups. You can also do this at any time later, but it is good practice and most useful later to have each model part of a group.
+A model can be in more than one group. In this example *Arch1* goes into two groups: *All Models Group* (every model in the show) and *Arches Group* (just the arches).
 
-Right Click in the Models Group panel. An ‘Add Group’ button will be displayed.
+## Create a Group
 
-![](images/manual/image-967.png)
+1. On the **Layout** tab, click the **Groups** page in the left panel.
+2. Right-click in the list and choose **Add Empty Group**.
+3. Type the name `All Models Group` and click **OK**. The new group appears in the list; click it (if it is not already selected) to show its settings below the list.
+4. In the **Add to Group** list (left), select *Arch1* and click the right arrow button to move it to **Models in Group** (right). Double-clicking a model, or dragging it across, does the same.
 
-Click on the Add Group button. Enter a Model Group Name when prompted. I have called it ‘All Models Group‘. Every time I add a model, I will add it to this Model Group. A model can be part of more than one model group.
+![Group Settings with the Add to Group and Models in Group lists](images/layout/group-models-lists.png)
 
-![](images/manual/image-983.png)
+## Add a Second Group
 
-Next add the models that are part of the Model Group to the group. From the list of models, select the model and click on the right arrow to add to the model group window. Double clicking the model name will also add it to the group.
+1. Right-click the Groups list again, choose **Add Empty Group** and name it `Arches Group`.
+2. Add *Arch1* to it in the same way.
+3. Click **Save** at the bottom of the Layout tab. This saves the groups along with every other change to the layout, models and controllers since the last save.
 
-![](images/manual/image-1139.png)
+You now have one model, *Arch1*, that belongs to both *All Models Group* and *Arches Group*.
 
-The model ‘Arch1’ is now part of the ‘All Models Group’ group. Click on Save when complete.
+> [!TIP]
+> A quicker way: select several models in the Models list (or in the preview), right-click and choose **Create Group from Selections**.
 
-![](images/manual/image-270.png)
+To rename, clone or delete a group later, right-click it in the Groups list and choose **Rename Group**, **Clone Group** or **Delete Group**.
 
-Repeat the above steps and add a second Model Group ‘Arches Group’. Click on OK and then click on Save.
+![The Groups page](images/layout/groups-list.png)
 
-![](images/manual/image-410.png)
+See [Model Groups](Model-Groups) for all the group settings, including how the group's render buffer is laid out.
 
-Select the Model group ‘Arches Group’ and adding the model ‘Arch1’ to that group too.
+Next: [Creating a New Sequence](Creating-a-New-Sequence)
 
-![](images/manual/image-381.png)
-
-Click on Save to save the Model group updates (and all changes to the layout, models or model groups since the last time this save button was clicked on).
-
-![](images/manual/image-736.png)
-
-Click on Save to save the Model group updates (and all changes to the layout, models or model groups since the last time this save button was clicked on).
-
-This completes a definition of a single model ‘Arch1’ that is an ‘Arches’ type of model, is part of a Model Groups ‘All Models’ and ‘Arches Group’, that is to be displayed on the Layout display. The model image has been resized and placed against the fence in the layout.
-
-Should you wish to Rename a Model group or delete it, highlight the Model group Name and right click. Use the resulting window to rename, delete, or clone the group.
-
-![](images/manual/image-234.png)
-
-You can also add additional groups. The next step is to create a new sequence.
-
-<!-- manual-source: chapters/chapter-two-quick-start-guide/model-group-definition.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/layout/LayoutPanel.cpp) and the Model-Groups and Layout-Tab pages; originally from manual chapters/chapter-two-quick-start-guide/model-group-definition.md -->

@@ -56,7 +56,7 @@ Lists the sequences you opened most recently; pick one to open it.
 
 **Save** saves the open sequence. If it has never been saved you are asked for a name first. **Save Sequence As** always asks for a new name.
 
-When **Render on Save** is ticked in [Preferences › Sequences](Preferences-Sequences) (the default), xLights renders all effects before saving and writes the `.fseq` file as well as the `.xsq`; the toolbar buttons are then labelled **Render All and Save** and **Render All and Save As**. Progress shows in the status bar at the bottom of the window. Click the progress bar to open a window listing the render progress of each model and group.
+When **Render on Save** is ticked in [Preferences › Sequences](Preferences-Sequences) (it is off by default), xLights renders all effects before saving and writes the `.fseq` file as well as the `.xsq`; the toolbar buttons are then labelled **Render All and Save** and **Render All and Save As**. Progress shows in the status bar at the bottom of the window. Click the progress bar to open a window listing the render progress of each model and group.
 
 When the save finishes, the status bar shows the name of the file and how long the save took.
 

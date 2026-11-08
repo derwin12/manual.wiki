@@ -2,38 +2,35 @@
 
 [Quick Start Guide](Quick-Start-Guide) › **Defining a Show Directory**
 
-## Defining a Show Directory
+The **show directory** (show folder) is where xLights keeps everything for your show: the layout and models, the controllers, your sequences, and the pictures, videos and other files they use. Keep it in your own documents folder, for example `Documents/xLights`.
 
-When the installation has completed, depending on your option selected, xLights will automatically launch or you can double click on the xLights icon/program to start it.
+## The First Time You Start xLights
 
-If this is the first time that you have installed xLights on the computer, then you need to set the show directory. The show directory is the location where all your xLights files are stored and where your sequences will be created.
+When xLights starts and no show folder has been set, it asks:
 
-The Show Folder should be in you personal documents folder i.e "My Documents" or "Documents".
+> *No show folder is set. Would you like xLights to create and use a default show folder at: ...Documents/xLights*
 
-You should be presented with the following screen:
+1. Click **Yes** to create and use `Documents/xLights`. This is the easiest choice.
+2. Or click **No** to pick a folder yourself. The **Select Show Directory** window opens; browse to your documents folder, create a new folder (for example *MyShow*), select it and confirm.
 
-![Select Show Directory Dialog](images/manual/image-27.png)
+The main xLights window then opens, using that folder.
 
-This screen will allow you to navigate to "Documents" and create the show folder.
+## Changing the Show Folder Later
 
-Right Click in the "Documents" folder and select New->Folder
+- **File › Select Show Folder** opens the same folder picker.
+- **File › Recent Show Folders** switches back to a folder you used before.
+- The current folder is shown at the bottom of the **Layout** tab. Click the **Show:** label (or the folder button next to it) to open the **Directories** dialog, which can also change the folder only temporarily and keep a list of **Favorite Show Folders**.
 
-![](images/manual/2020-08-12-15h17-00.png)
+![Show folder at the bottom of the Layout tab](images/controllers/layout-show-folder-footer.png)
 
-Rename the folder to a unique name.
+> [!TIP]
+> Use a separate show folder for each show, for example one for Halloween and one for Christmas. Folders you add as favourites in the Directories dialog appear under **File › Favorite Show Folders**.
 
-![](images/manual/image-365.png)
+> [!WARNING]
+> Keep the pictures, videos and audio your sequences use inside the show folder (or its subfolders). Then the whole show can be copied or moved to another drive or computer and still work.
 
-In the following example I created a show folder is called "xLights"
+See [Show Directory](Show-Directory) for the Directories dialog and tips on organising show folders.
 
-Highlight the "xLights" folder and click "Select Folder".
+Next: [Controllers](Quick-Start-Guide-Controllers)
 
-![](images/manual/2020-08-12-15h06-31.png)
-
-After setting up your show folder the main xLights window should appear.
-
-"C:\Users\\\<username>\Documents\xLights"
-
-![](images/manual/image-332.png)
-
-<!-- manual-source: chapters/chapter-two-quick-start-guide/defining-the-show-directory.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/app-shell/TabSetup.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/setup/ShowDirectoriesDialog.cpp) and the Show-Directory and Menus-File pages; originally from manual chapters/chapter-two-quick-start-guide/defining-the-show-directory.md -->

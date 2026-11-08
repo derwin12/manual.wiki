@@ -1,89 +1,43 @@
 # Quick Start Guide
 
-This guide walks you through installing xLights and creating your first sequence.
+This guide takes you from a fresh install to your first sequence playing on your lights. Each page is a short, step-by-step walkthrough; follow them in order. Links on each page lead to the full reference pages when you want more detail.
 
-## 1. Download and Install
+The example builds a very small show: one controller, one arch model, two model groups and a short musical sequence with a Bars effect.
 
-1. Go to [xlights.org/releases](https://xlights.org/releases/)
-2. Download the installer for your operating system (Windows, macOS, or Linux)
-3. Run the installer and follow the prompts
+## The Steps
 
-## 2. Set Your Show Folder
+1. [Installation](Quick-Start-Guide-Installation): download and install xLights.
+2. [Defining a Show Directory](Defining-a-Show-Directory): choose the folder that holds your show.
+3. [Controllers](Quick-Start-Guide-Controllers): tell xLights about your controller (you can skip this until you have hardware).
+4. [Layout and Background Image definition](Layout-and-Background-Image-definition): add a photo of your house to the layout.
+5. [Model Definition](Model-Definition): add your first prop (an arch) and connect it to the controller.
+6. [Model Group Definition](Model-Group-Definition): group your models so effects can cover several at once.
+7. [Creating a New Sequence](Creating-a-New-Sequence): start a musical sequence with the New Sequence wizard.
+   - [Adding Models to a View](Adding-Models-to-a-View): only needed for models added after the sequence was created.
+8. [Adding Effects](Adding-Effects): drop an effect on the model and play it.
+9. [Saving the Sequence](Saving-the-Sequence)
+10. [Backup and Exit](Backup-and-Exit)
+11. [Testing](Quick-Start-Guide-Testing): light up your real props from xLights.
 
-The show folder is where xLights stores your sequences, layouts, and controller configuration.
+> [!NOTE]
+> Since **xLights 2026.14** controllers are set up on the **Controllers** page of the **Layout** tab. Older videos and forum posts show a separate *Controllers* (or *Setup*) tab.
 
-1. Launch xLights
-2. Go to **File > Select Show Folder**
-3. Create or choose a folder (e.g. `Documents/MyXmasShow`)
-4. Click OK — xLights will create its configuration files there
+## Where Things Are
 
-> Keep your show folder somewhere you back up regularly.
+| What | Where |
+|---|---|
+| Show folder | **File › Select Show Folder**, or the **Show:** label at the bottom of the Layout tab |
+| Controllers, models and groups | **Layout** tab: **Models**, **Groups** and **Controllers** pages in the left panel |
+| Sequences and effects | **Sequencer** tab |
+| Testing your lights | **Tools › Test** |
+| Backups | **File › Backup** (**F10**) and **File › Restore Backup** |
 
-## 3. Define Your Controllers
+## Going Further
 
-1. Click the **Controllers** tab
-2. Click **Add** to add a controller (E1.31, DMX, etc.)
-3. Enter the controller IP address and channel count
-4. Click **Save**
+- [Layout Tab](Layout-Tab) and [Controllers](Controllers-Tab)
+- [Sequencer Tab](Sequencer-Tab)
+- [Menus](Menus)
+- [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [FPP Connect](Tools-FPP-Connect): upload your sequences to Falcon Player to run the show without a computer
 
-See [[Controllers-Tab]] for full details.
-
-## 4. Build Your Layout
-
-1. Click the **Layout** tab
-2. Click **Add Model** to add your first prop (matrix, arch, star, etc.)
-3. Position it in the preview window
-4. Assign it to your controller channels
-
-See [[Layout-Tab]] for full details.
-
-## 5. Create a Sequence
-
-1. Go to **File > New Sequence** (Ctrl+N)
-2. Select your audio file
-3. Set the frame rate (default 20ms / 50fps is standard)
-4. Click OK
-
-## 6. Add Effects
-
-1. In the **Sequencer** tab, click and drag on a model row to select a time range
-2. Double-click an effect in the effects toolbar
-3. Adjust colours and settings on the right panel
-4. Press **Space** to preview
-
-See [[Sequencer-Tab]] for full details.
-
-## 7. Render and Preview
-
-- Press **F5** (Render All) then **Space** to play your sequence with the full house preview
-
-## 8. Upload to Controller
-
-1. Go to **Tools > FPP Connect** (or your controller upload tool)
-2. Select your sequence and click Upload
-
-See [[FPP-Connect]] for a full walkthrough of the dialog and upload options.
-
----
-
-## In This Section
-
-- [Installation](Quick-Start-Guide-Installation)
-- [Defining a Show Directory](Defining-a-Show-Directory)
-- [Controllers](Quick-Start-Guide-Controllers)
-- [Layout and Background Image definition](Layout-and-Background-Image-definition)
-- [Model Definition](Model-Definition)
-- [Model Group Definition](Model-Group-Definition)
-- [Creating a New Sequence](Creating-a-New-Sequence)
-- [Adding Effects](Adding-Effects)
-- [Saving the Sequence](Saving-the-Sequence)
-- [Backup and Exit](Backup-and-Exit)
-- [Testing](Quick-Start-Guide-Testing)
-
-## See Also
-- [[Controllers-Tab]]
-- [[Layout-Tab]]
-- [[Sequencer-Tab]]
-- [[Keyboard-Shortcuts]]
-
-<!-- manual-source: chapters/chapter-two-quick-start-guide/README.md @ 72771a0 (wiki text kept, sub-page list added) -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/layout/LayoutPanel.cpp) and the rewritten Controllers-Tab, Layout-Tab, Sequencer-Tab and Menus-File pages; originally from manual chapters/chapter-two-quick-start-guide/README.md -->

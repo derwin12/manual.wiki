@@ -2,41 +2,37 @@
 
 [Quick Start Guide](Quick-Start-Guide) › **Controllers**
 
-## Controllers
-
 > [!NOTE]
-> **You can skip this section if you have not have hardware yet, and do not plan to output data to your lights.**
+> **You can skip this page if you don't have any hardware yet.** Controllers are only needed to send data to real lights, and you can add or change them at any time.
 
-The controllers section defines how the channels are mapped to physical hardware and controllers. It is only used when outputting data to the controllers and can easily be changed at any time.
+A controller is the box (or show player such as FPP) that receives channel data from xLights and drives your lights. Each model you add later is connected to a port on a controller, and xLights works out the channel numbers from that.
 
-You do not have to define any controllers when you start , but you will need it defined before you can test any effects on physical lights from within xLights.
+The settings don't have to be exactly right yet; you can correct them when your hardware arrives.
 
-If you do want to define the controllers details at this stage, select the Controllers tab and add a controllers. The actual controllers settings does not have to be correct as you can change the details later.
+## Add an Ethernet Controller
 
-To define a E131/DDP/Artnet type controller, Click on the Add Ethernet button:
+Most pixel controllers use E1.31, ArtNet or DDP over your network.
 
-![](images/manual/image-376.png)
+1. Open the **Layout** tab and click **Controllers** in the left panel (the pages are **Models**, **Groups**, **Controllers**).
+2. Click **Add** and choose **Add E1.31/ArtNET/DDP**.
 
-Set the Name of the Controller, this can be any value, but make it something specific that is easy to remember for later use.
+   ![The Add button menu](images/controllers/controller-add-menu.png)
 
-![](images/manual/image-95.png)
+3. A new controller (named *Ethernet_...*) is added to the list. Select it, then in **Controller Properties** below the list:
+   1. **Name**: type something easy to remember, for example *Main Controller*, and press **Enter**.
+   2. **Vendor**, **Model/Category** and **Variant**: pick your hardware from the lists. Not every controller has a variant. If yours isn't listed, leave them blank.
+   3. **IP Address**: the controller's address. If you don't know it yet, use a placeholder such as `192.168.1.50`.
+   4. **Protocol**: choose what your controller uses (DDP if it supports it, otherwise E1.31). With a vendor chosen, only the protocols that hardware supports are offered.
+4. Leave **Auto Layout Models** and **Auto Size** ticked (they are on for a new controller). xLights then sizes the controller's channels (or universes) to fit the models you connect to it, so you don't have to work out universe counts yourself.
+5. Click **Save** at the bottom of the Layout tab. It is red while there are unsaved changes.
 
-Set the Controller Vendor, Model, and Variant. Not all controllers have a variant type, this will be blank for some controllers.
+![Properties of an Ethernet controller](images/controllers/controller-properties-ethernet.png)
 
-![](images/manual/image-690.png)
+> [!TIP]
+> If the controller is already on your network, **Discover** can find FPP, ArtNet, Twinkly, PixLite, DDP and WLED controllers and add them for you.
 
-After setting the Controller Type, Enable the Auto Layout Model option.
+For USB/serial (DMX, Renard, LOR) controllers choose **Add DMX/LOR/DLight/Renard** instead. See [Controllers](Controllers-Tab), [Controller Settings](Controllers-Settings) and [Ethernet Controller](Ethernet-Controller) for every setting.
 
-![](images/manual/image-716.png)
+Next: [Layout and Background Image definition](Layout-and-Background-Image-definition)
 
-Set the controller "IP address", If unknown just use a generic value like "192.168.1.50". Set the "Start Universe" to 1, "Universe Count" to 20, "Channel per Universe" to 510, and press Enter.
-
-![](images/manual/image-1164.png)
-
-This will create a basic controller with 20 universes. Each universe will have 510 channels. The start and end channel are automatically calculated and displayed in the mapping column.
-
-Click on Save Button to save the controller setting that were added.
-
-![](images/manual/image-244.png)
-
-<!-- manual-source: chapters/chapter-two-quick-start-guide/network-definition.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/layout/ControllerListPanel.cpp, src-core/outputs/Controller.h, src-core/outputs/ControllerEthernet.cpp, src-ui-wx/app-shell/TabSetup.cpp) and the Controllers-Tab, Controllers-Settings and Ethernet-Controller pages; originally from manual chapters/chapter-two-quick-start-guide/network-definition.md -->

@@ -2,16 +2,26 @@
 
 [Quick Start Guide](Quick-Start-Guide) › **Saving the Sequence**
 
-## Saving the Sequence
+1. Click the **Save** button on the toolbar, choose **File › Save**, or press **Ctrl+S** (**Cmd+S** on macOS).
 
-Click on the Save or Save As icon to save the sequence.
+   ![Main toolbar: Save and Save As are the two disk buttons, Render All is outlined](images/sequencer/render-all-toolbar.png)
 
-![](images/manual/image-911.png)
+2. The first time a new sequence is saved, the **Choose filename to Save Sequence:** window opens. For a musical sequence the name of the audio file is filled in for you.
+3. Keep the name or type a new one, and click **Save**. The sequence must be saved inside your show folder (or a subfolder of it); the window opens there.
 
-Since this is the first time that the sequence is being saved, the Save As dialogue box opens for a file name to be provided. If saving an audio sequence the filename field will be prepopulated with the Audio file name as the sequence name.
+The sequence is saved as an `.xsq` file, together with an `.fseq` file of the rendered lighting data that players such as FPP use. When the save finishes, the status bar at the bottom of the window shows the file name.
 
-![](images/manual/base64e71a6428cb434d36.png)
+- **File › Save Sequence As** saves a copy under a new name.
+- **Ctrl+S** saves whichever tab you are on: on the Layout tab it saves the layout.
 
-Provide a name and then click Save.
+> [!TIP]
+> xLights also keeps an autosave copy of your unsaved changes every few minutes (3 by default). It is a safety net, not a replacement for saving. See [Backup and Recovery](Backup-and-Recovery#autosave).
 
-<!-- manual-source: chapters/chapter-two-quick-start-guide/saving-the-sequence.md @ 72771a0 -->
+> [!TIP]
+> **Tools › Check Sequence** looks for problems in your controllers, layout and sequence (channel overlaps, missing files and more) and opens a report in your web browser. See [Tools › Check Sequence](Menus-Tools#check-sequence).
+
+See [File › Save and Save Sequence As](Menus-File#save-and-save-sequence-as) for the Render on Save and Backup On Save options.
+
+Next: [Backup and Exit](Backup-and-Exit)
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/KeyBindings.cpp) and the Menus-File, Sequencer-Tab and Backup-and-Recovery pages; originally from manual chapters/chapter-two-quick-start-guide/saving-the-sequence.md -->

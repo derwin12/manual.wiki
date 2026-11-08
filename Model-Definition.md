@@ -2,65 +2,51 @@
 
 [Quick Start Guide](Quick-Start-Guide) › **Model Definition**
 
-## Model Definition
+A **model** describes one prop in your display: what shape it is, how many pixels (nodes) it has, and which controller port it is plugged into. Models and model groups are defined once, on the Layout tab, and can then be used in all your sequences.
 
-In this section, we will define a Model, a Model Group, and add the model to the Model Group. Model and Model Group definitions are persistent, are to be defined once and can then be used in all your sequences.
+In this example we add an arch called *Arch1*. It is about 2.5 metres long and has 25 RGB pixels.
 
-As an example, I am creating an Arch model and will call it ‘Arch 1’. The arch is about 2.5 metres long and as such is made up of 25 RGB pixels.
+## Draw the Model
 
-Click on the Layout tab, then click on the Arches icon. The selected icon will have a blue square around it.
+1. Click the **Layout** tab, and make sure the **Models** page is selected in the left panel.
+2. Click the **Arches** button in the row of model buttons above the preview. Hover over a button to see its name.
 
-![](images/manual/image-542.png)
+   ![Model buttons above the Layout preview](images/layout/add-model-toolbar.png)
 
-Then click anywhere on the Canvas and drag slightly. An image of an arch will be displayed and an Arch model called ‘Arches’ (the default name that is assigned to the model may be slightly different) will be created with a default set of model settings.
+3. Click on the preview and drag. An arch is drawn as you drag. Release the mouse: a model called *Arches* is added to the Models list with default settings, and its settings appear in the **Model Properties** pane below.
 
-![](images/manual/addarc.gif)
+## Set It Up
 
-Change the Model name to ‘Arch-1’. Click the Tab or Enter Key to set the new name.
+In **Model Properties**, click in the value column to change a setting, then press **Tab** or **Enter** to confirm it.
 
-![](images/manual/image-623.png)
+1. **Name**: type `Arch1`.
+2. **Nodes Per Arch**: type `25`.
+3. **Controller**: choose the controller you added (for example *Main Controller*). If you skipped the Controllers step, leave it as *No Controller* for now.
+4. Under **Controller Connection**:
+   1. **Port**: the controller output the arch is plugged into, for example `1`.
+   2. **Protocol**: the pixel type, for example `ws2811`.
+5. xLights works out the start and end channels from the controller and port. They are shown in the **Start Chan** and **End Chan** columns of the Models list.
 
-Change the Nodes Per Arch value to 25.
-
-![](images/manual/image-1101.png)
-
-Set the controller to "Main Controller" or whatever name you set in the controller tab.
-
-![](images/manual/image-860.png)
-
-Set the Controller Connection Port to 1. This is the port of the controller the model will be physically connected too.
-
-![](images/manual/image-1182.png)
-
-The Start and End channel will be automatically calculated by xLights based on the model settings and the controller settings selected.
-
-![](images/manual/image-906.png)
-
-If you are adding a second model to the same controller port, set the model chain order to determine the model order on the controller output.
-
-![](images/manual/image-701.png)
-
-![](images/manual/image-672.png)
+![Model Properties of an Arches model](images/layout/model-properties-arches.png)
 
 > [!TIP]
-> You can change the model name or any settings by typing over/editing the settings field. For some settings, click in the settings field, to the right of the setting name.
+> If you plug a second model into the same port, set its **Model Chain** to the model it follows on that port (the first one stays at *Beginning*).
 
 > [!NOTE]
-> After changing an settings, use the Tab or Enter key to confirm the change.
+> Only controllers with **Auto Layout Models** turned on appear in the **Controller** list. New controllers have it on.
 
-Use the blue dots around the model to resize and rotate it if required. To move the model click and drag it to the desired location. The green dot should at the left side of the screen. When it is aligned horizontally, a red line is displayed between the green and blue dots.
+## Place It on the Layout
 
-![](images/manual/resize.gif)
+- Drag the middle of the arch to move it, for example to where your arch stands in the background photo.
+- Drag the handles to size and rotate it. The **green** handle marks the start of the model (where the data goes in) and the **blue** handle the end. When the two ends are level a red line is drawn between them.
+- **Starting Location** (**Green Square** or **Blue Square**) chooses which end the wiring starts from.
 
-The starting location of the model can be changed to the 'Blue' or 'Green' square.
+## Save
 
-![](images/manual/image-41.png)
+Click **Save** at the bottom of the Layout tab. This saves the model and its position on the layout. The button is red while there are unsaved changes.
 
-Click on the Save button (just below the Models button) to save the work that you have done so far. This includes the Model definition and its position on the Layout.
+See [Models](Layout-Tab-Models), [Model Settings](Model-Settings) and [Arches Model](Arches-Model) for more, and [Layout Tab › Model Types](Layout-Tab#model-types) for the other kinds of model.
 
-![](images/manual/image-167.png)
+Next: [Model Group Definition](Model-Group-Definition)
 
-> [!NOTE]
-> The 'Save' button will appear red when unsaved changes are present.
-
-<!-- manual-source: chapters/chapter-two-quick-start-guide/model-definition.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/modelproperties/adapters/ArchesPropertyAdapter.cpp, src-core/models/ModelManager.cpp, src-ui-wx/app-shell/TabSetup.cpp) and the Layout-Tab, Layout-Tab-Models, Model-Settings and Arches-Model pages; originally from manual chapters/chapter-two-quick-start-guide/model-definition.md -->

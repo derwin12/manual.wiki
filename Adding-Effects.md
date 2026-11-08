@@ -2,48 +2,43 @@
 
 [Quick Start Guide](Quick-Start-Guide) › **Adding Effects**
 
-## Adding Effects
+An effect is placed on a model's row in the sequencer and plays for as long as it is stretched across the timeline. You can drop an effect on a model, or on a model group to play it across every model in the group.
 
-You can then drop and effect against either the Model Group or the Model. Model groups are identified by a small group icon after the name.
+![The Sequencer tab with a sequence open](images/sequencer/sequencer-tab-overview.png)
 
-![](images/manual/image-374.png)
+## Models and Groups in the Sequencer
 
-If you double Click on the Model Group name, it will expand and show you the models that have been defined as part of the Model group - in this case the ‘Arch 1’ model. Double Click again to collapse the Model Group.
+Model groups have a group symbol after their name. Double-click a group's name to show the models in it (here *Arch1* under *Arches Group*); double-click again to hide them.
 
-![](images/manual/image-84.png)
+## Add an Effect to a Model
 
-## Adding Effects To a Model
+1. **Pick a timing track.** Click the circle to the left of the timing track's name (for example *Tempo (120 BPM)*). Its marks are drawn down through the grid, and effects snap to them.
+2. **Drop an effect.** Drag the **Bars** icon from the **Effects** toolbar and drop it on the *Arch1* row. It fills the space between the two timing marks where you drop it.
 
-First Select a Timing marks you like to use. To do this, select the circle next to timing track. In the example below, The ‘Beats’ timing marks are selected.
+   <!-- SCREENSHOT: images/quick-start/drop-bars-effect.png — Sequencer tab with a beat timing track active and a Bars effect just dropped on the Arch1 row between two marks, Effects toolbar visible above the grid (ShowFolderAI show, any song) -->
 
-![](images/manual/image-948.png)
+3. **Stretch it.** Drag either end of the effect to make it longer or shorter.
+4. **Change its settings.** The selected effect's settings are in the **Effect Settings** window. For example, drag the Bars **Palette Rep** slider from 1 to 2 for more, thinner bars.
 
-Select an effect (in this case the Bars effect) and drag it onto the grid in line with the ‘Arch 1’ model.
+   ![Effect Settings for the Bars effect](images/effect-bars.png)
 
-![](images/manual/drageffect.gif)
+5. **Change its colours.** Pick different colours in the **Color** window. See [Changing Color Settings](Changing-Color-Settings).
+6. **Play it.** Press **Space** to play and pause, or use the play, pause and stop buttons on the toolbar. The effect shows in the **Model Preview** and **House Preview** windows as the song plays.
 
-This is effectively placing the effect on the model.
+> [!TIP]
+> If a window such as Effect Settings, Color or House Preview is closed, open it again from **View › Windows**. See [Windows](Sequencer-Tab-Windows).
 
-You could also place it against the Model Group - (one line higher), in which case it applies to all models under the Group.
+## Add an Effect to a Group
 
-![](images/manual/image-531.png)
+Drop another Bars effect on the *Arches Group* row instead of the model row and play the sequence again. On a group the effect is drawn across all the group's models together, so with several arches one set of bars spans them all instead of each arch getting its own. See [Model Groups](Model-Groups#default-layout-mode).
 
-You can grab the edge (in purple) and drag it to the right to stretch. Note that the effect shows in the Model window and in the House Preview window.
+## Other Ways to Add Effects
 
-![](images/manual/image-784.png)
+- Select cells on a row and press the effect's key (for example **b** for Bars).
+- Double-click an empty part of the grid to open the radial effect wheel.
 
-You can change effect settings via the Effects Window. For example, change the Bars 'Palette Rep' setting from 1 to 2 by dragging the slider bar. This window can be dragged out to an another location and expanded. The windows will resize.
+See [Adding An Effect](Adding-An-Effect) and [Changing An Effect](Changing-An-Effect) for more, and [Built-in Effects](Built-in-Effects) for what each effect does.
 
-![](images/manual/image-454.png)
+Next: [Saving the Sequence](Saving-the-Sequence)
 
-You can change the color of the effect, by selecting a different set of colors from the Color window.
-
-![](images/manual/image-673.png)
-
-Use the highlighted keys to start, stop pause, rewind and play again. As the sequence plays, you can see the effects on the House Preview screen.
-
-![](images/manual/image-206.png)
-
-Select the Bars effect and drop it on the sequencer grid onto the ‘Arches’ Model Group. Play the sequence and observe the effect in the Model Preview window and House Preview windows.
-
-<!-- manual-source: chapters/chapter-two-quick-start-guide/adding-effects.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/app-shell/KeyBindings.cpp) and the Sequencer-Tab, Sequencer-Tab-Models, Adding-An-Effect, Timing-Tracks and Effect-Bars pages; originally from manual chapters/chapter-two-quick-start-guide/adding-effects.md -->

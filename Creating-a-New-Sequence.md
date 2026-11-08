@@ -2,58 +2,45 @@
 
 [Quick Start Guide](Quick-Start-Guide) › **Creating a New Sequence**
 
-## Creating a New Sequence
+A sequence is one song's light show. Here we create a musical sequence (timed to an audio file) and add a timing track of beats to drop effects on.
 
-Click on the New Sequence icon
+## Run the New Sequence Wizard
 
-![](images/manual/image-600.png)
+1. Click the **New Sequence** button on the toolbar, choose **File › New Sequence**, or press **Ctrl+N** (**Cmd+N** on macOS).
+2. Click the **musical sequence** button.
 
-and from the following screen, select Musical Sequence.
+   ![New Sequence wizard, first page](images/menus/new-sequence-wizard.png)
 
-![](images/manual/image-978.png)
+3. Choose your audio file (an `.mp3` is the safest choice) and click **Open**. The sequence length is taken from the song.
+4. Choose the frame timing: **50 ms** (20 frames per second) is the most common choice, and the one to pick if you're not sure.
+5. Under **Select a View:** leave **All Models**, so every model in your layout is added to the sequence.
+6. Click **Quick Start**.
 
-Select the media file for the audio.
+The new, empty sequence opens on the **Sequencer** tab, with your models and groups as rows and an empty timing track called **New Timing** at the top.
 
-![](images/manual/base64ea12587e51658d98.png)
+> [!TIP]
+> **More Options >>** instead of Quick Start lets you import data from another sequencer, fill in the song's metadata and create timing tracks before the sequence opens. See [New Sequence](New-Sequence).
 
-Select the frames per second (FPS) - 50ms is the most commonly used one.
+## Add a Beat Timing Track
 
-On the next screen, you can click on Quick Start and create timing marks later or you can create timing marks now by clicking on the Timings tabs.
+Timing marks divide the song into beats, bars or any other intervals, and effects you drop snap between them.
 
-![](images/manual/base6476d0189b3f41fe0f.png)
+1. Right-click the **New Timing** name at the top of the rows and choose **Add Timing Track**.
+2. In the **New Timing** dialog choose **Audio Tempo** and click **OK**. xLights detects the song's tempo and shows the BPM; click **Yes** to create the track. A timing track called something like *Tempo (120 BPM)* is added, with one mark per beat.
 
-If you forget to do it at this stage and move on to the next screen, you can always create timing marks later by accessing the Timing menu via the Settings menu.
+   ![The New Timing dialog](images/sequencer/new-timing-dialog.png)
 
-Click on New to create a new Timing Marks Grid.
+3. If you installed the Queen Mary Vamp plugins, the list also has their entries, such as bar and beat tracking, which you can use instead.
 
-![](images/manual/base64fe971ae8139e3769.png)
+You can add more timing tracks at any time. See [Timing Tracks](Timing-Tracks).
 
-If the QM Vamp plugins have not been installed, then you will be presented with the following options only. In which case select 50 ms and continue. You can add new or additional Timing Mark intervals at any time later.
-
-![](images/manual/base64ebd7c3c2dcdcc6ae.png)
-
-If the QM Vamp plugins have been (correctly) installed, then you will be presented with a number of different options.
-
-You can also add new or additional Timing Mark grids at any time later.
-
-Select the Beats Timing Interval.
-
-![](images/manual/base644a532fad164e5f7f.png)
-
-(You can select any one - but this is one of the common timing marks used). Then Click Ok.
-
-Leave the default values on this screen and click Ok.
-
-![](images/manual/base6440a90640315249d5.png)
-
-You can click on ‘New’ again to add an additional timing mark if you wish or click on Done to move on to the next step.
-
-![](images/manual/base641fa797255ee8e60f.png)
-
-(This example clicks on Done).
+> [!TIP]
+> Save the sequence now (**Ctrl+S**) so it has a name. See [Saving the Sequence](Saving-the-Sequence).
 
 ## In This Section
 
-- [Adding Models to a View](Adding-Models-to-a-View)
+- [Adding Models to a View](Adding-Models-to-a-View): only needed for models added to the layout after the sequence was created.
 
-<!-- manual-source: chapters/chapter-two-quick-start-guide/creating-a-new-sequence/README.md @ 72771a0 -->
+Next: [Adding Effects](Adding-Effects)
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/SeqSettingsDialog.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp) and the New-Sequence and Timing-Tracks pages; originally from manual chapters/chapter-two-quick-start-guide/creating-a-new-sequence/README.md -->

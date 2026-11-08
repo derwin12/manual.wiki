@@ -73,7 +73,7 @@ See [Rendering](Sequencer-Tab-Rendering).
 - **Ctrl+S** saves the current tab (on the Sequencer tab, the sequence). **File › Save** does the same.
 - **File › Save Sequence As** saves under a new name.
 
-xLights also auto-saves a recovery copy of an open sequence at the **Auto Save Interval** set in **Preferences › Sequences** (5 minutes by default). This is a safety net, not a replacement for saving.
+xLights also auto-saves a recovery copy of an open sequence at the **Auto Save Interval** set in **Preferences › Sequences** (3 minutes by default). This is a safety net, not a replacement for saving.
 
 ---
 
