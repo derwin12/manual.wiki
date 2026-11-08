@@ -4,190 +4,166 @@
 
 ## Changing an Effect
 
-### Changing Effect Setting
+### Changing Effect Settings
 
-To change an Effects setting, Select the effect in the sequencer timeline and open the Effects setting window using the shortcut in the top toolbar.
+Select the effect in the grid. Its settings appear in the **Effect Settings** window (open it with the Effect Settings button on the Windows toolbar, **View › Windows › Effect Settings**, or **Ctrl+F1**).
 
-![](images/manual/image-140.png)
+![Effect Settings showing a Spirals effect](images/sequencer/effect-settings-panel.png)
 
-![](images/manual/image-793.png)
+Each effect type has its own settings. Changes apply to the selected effect straight away. If several effects are selected, the window shows the settings of the one you clicked; the **Update** button (or **F5**) copies **all** the current settings to every selected effect of that type. To change just one setting across several effects, use [Bulk Edit](#bulk-edit).
 
-Each effect type has specific settings that can be used to manipulate the effect. These setting are specific to the currently selected effects. If multiple effect are selected the Effects setting panel will display the setting of the first effect. The "Update" button will change the settings of **all** the selected effects to current values used in the Effect Setting Dialog. To updated individual setting across multiple effects use the Bulk Edit option described below.
+The randomize button beside the effect icon randomizes the colour and effect settings that are not locked. Click the small padlock next to a setting to lock it, so randomizing and **Create Random Effects** leave it alone.
 
-See the Effects Section for more information on the individual effect settings.
-
-See [Built-in Effects](Built-in-Effects).
+See [Built-in Effects](Built-in-Effects) for the settings of each effect.
 
 ### Changing Color Settings
 
-From the Color window, you can change the Colors that apply to the effect, as well as the Sparkles, Brightness and Contrast values. How effects use the colors is defined by the effect.
+The **Color** window holds the effect's palette, sparkles, brightness, contrast and colour adjustments. See [Changing Color Settings](Changing-Color-Settings).
 
-![](images/manual/image-351.png)
+### Moving and Stretching Effects
 
-See [Changing Color Settings](Changing-Color-Settings).
+**With the mouse** - drag an effect left or right to move it in time, or onto another row to move it to another model or layer. A ghost outline shows where it will land.
 
-### Moving and Stretching effects
+- An effect that runs into a neighbour stops against it, so effects butt together neatly.
+- When dragging several effects, only the ghosts that would collide turn red.
+- Hold **Shift** to keep the timing fixed and only change rows; hold **Alt** to copy instead of move; hold **Ctrl** to reverse the **Snap to Timing Marks** setting.
+- The dragged effects stay selected after you drop them.
+- Drag an edge to change the start or end. A single click on an effect only selects it; it never resizes it.
 
-A single effect can be moved about on the sequencer horizontally , by selecting it with the mouse and dragging it left or right. A timing grid must be active. You can also select the effect and use the Left or Right arrow keys to move it left or right. When the effect encounters or is blocked by another effect, if you keep going, it will jump over the effect/effects and continue past.
+**With the keyboard** - select one or more effects and use the arrow keys.
 
-Similarly an effect can also be moved vertically from one model to another. Use the Up or Down arrow keys to move it up or down. When the effect encounters or is blocked by another effect, if you keep going, it will jump over the effect/effects and continue past.
+| Keys | What happens |
+|---|---|
+| **Left** / **Right** | Moves the selection one frame. It stops against a neighbouring effect |
+| **Ctrl+Left** / **Ctrl+Right** | Moves the selection to the next timing mark of the active timing track, or butts it up against the next effect |
+| **Ctrl+Shift+Left** / **Ctrl+Shift+Right** | Stretches the selection in the same way |
+| **Up** / **Down** | Moves the effect to the row above or below, skipping rows where it would overlap another effect |
 
-An effect or group of effects can be moved, by highlighting the effect, or range and moving it along the same model row/rows on the grid forwards or backwards. Hold the Shift key to move multiple effects.
-
-Multiple effects can also be moved by using the Ctrl key. Click on the first effect , then hold down the Ctrl key and click on other effects. Then use the arrow keys (Up , Down , Left , Right) to move the selected effects together in the required direction. Like a single effect, a multiple-effect selection will skip over blocking effects when moved with the arrow keys, and the grid scrolls as needed to keep the moved effects in view.
-
-> [!TIP]
-> Effects can be stretched by using the Alt key and dragging one edge of the effect highlighted (most commonly the bottom right corner) to provide a Chase effect. You may need to use Toggle Nodes to view the nodes so as to be able to stretch an effect.
-
-> [!TIP]
-> A simple way to do a chase effect is to select a block of cells and hit 'd' for a fade down or 'u' for a fade up. If you then need to adjust it, drag the end line.
-
-> [!NOTE]
-> On OSX use Cmd key instead of Ctrl key.
-
-### Dragging Effects with the Mouse
-
-As well as the arrow keys, effects can be repositioned by dragging them with the mouse. While you drag, a "ghost" outline follows the cursor to show where the effect (or effects) will land when you release the mouse button. Drop on the same row to move the effect in time, or on another model or layer row to move it vertically.
-
-When you run a dragged effect up against a neighbouring effect, it is clamped flush against that neighbour instead of bouncing back to its original position, making it easy to butt effects together. The dragged selection stays selected after the drop, and holding the Ctrl (Cmd on OSX) key while dragging adds the result to the current selection.
-
-When dragging several effects at once, only the ghost outlines that would collide with an existing effect turn red, so you can see exactly which effects are blocked while the rest are free to drop.
+On macOS use Cmd instead of Ctrl.
 
 > [!TIP]
-> A single click on an effect just selects it - clicking will not accidentally resize the effect. Grab one of its edges to change its duration.
+> A quick way to make a chase is to select a block of cells and press **d** for a ramp down or **u** for a ramp up (an On effect that fades). Drag the end to adjust it.
 
 ### Fade In and Fade Out
 
-You can set an effect's fade in and fade out directly on the grid. Hold the Shift key and drag the left edge of an effect inwards to create a fade in, or drag the right edge inwards to create a fade out. The fade ramps are drawn as diagonal lines on the effect.
+Hold **Shift** and drag the left edge of an effect inwards to create a fade in, or the right edge inwards to create a fade out. The fades are drawn as ramps on the effect. They set the in and out transition **Time (s)** values shown in the [Layer Blending](Layer-Blending#transitions) window.
 
-### Aligning effects
+### Aligning Effects
 
-In order to align several effects to the same start or end times , drag a box around all the effects you want to align and then hold down shift and click the effect you want to be the reference. Then right click and select Alignment. You can then select one of the four options to align to the effect you selected as your reference. In the example below, the Start times of three effects have been aligned to the Start of the Bar effect just below them.
+Select several effects, then hold **Shift** and click the effect to use as the reference. Right-click and open **Alignment**:
+
+| Item | What it does |
+|---|---|
+| **Align Start Times** / **Align End Times** / **Align Both Times** | Gives the selected effects the reference's start, end, or both |
+| **Align Centerpoints** | Lines up the centres |
+| **Align Match Duration** | Gives them the reference's duration |
+| **Shift Align Start Times** / **Shift Align End Times** | Moves each effect (keeping its length) so its start or end matches |
+| **Align To Closest Timing Mark** | Snaps the selected effects to the nearest marks of the active timing track |
+| **Close Gap** | Stretches effects on a row so each one meets the next with no gap |
+
+You can also pick a timing mark as the reference.
 
 ![](images/manual/base64e74cce99ecc03fae.png)![](images/manual/base6432f828dde02ca5ab.png)![](images/manual/base647f4ebbc1b3541d5c.png)
 
-You can even select a timing effect as the reference and it will align to that timing effect.
+### Copy, Paste and Delete
 
-### Copy, Paste, Delete Effects
+Select an effect (or a range of cells) and use **Ctrl+C** / **Ctrl+V**, **Ctrl+X** to cut, or **Delete**. These are also on the right-click menu and the **Edit** menu. You can paste the same copy in as many places as you like.
 
-In order to copy and paste an effect, select the individual effect, right click and then select Copy. Move the cursor to where you want the effect to be copied to, right click and select Paste. You can also press Ctrl+C and Ctrl+V to copy and paste the effect.
+There are two paste modes, chosen on the Paste toolbar:
 
-In order to copy and paste a range of effects, use the cursor to highlight and select a range of cells. Then copy, followed by paste.
+- **Paste By Time** (the usual mode) - effects keep their original durations. No timing track is needed.
+- **Paste By Cell** - uses the active timing track. Effects are fitted to the target cells in the same proportion as the source: a full source cell fills the target cell, a half-filled source cell fills half the target.
 
-You can paste what is in the buffer (after a Copy) to multiple locations, by moving the cursor to each new location and pasting the copied data (right click and Paste or Ctrl+V) there.
+![](images/manual/base64869573ca9ad587f1.png) ![](images/manual/base6422de96d6060fb905.png)
 
-![](images/manual/image-134.png)
-
-There are two modes for Copying and Pasting effects: Paste by Time or Paste by Cell.
-
-You can select, or change the mode by clicking on one of the two icons.
-
-Paste by Time is the most common option. You do not need to have a timing track active . You copy the required section and paste at the required location. The copy works on copying effects and not copying grid locations. Therefore it will copy the first effect from with the range highlighted, and accordingly will paste that effect (and others after it that were selected) at the grid location when Paste is selected.
-
-Paste by Cell works using timing tracks. A timing track must be active when you copy, so that the cells to be copied can be determined from the active timing track. You can use this option to copy timings/timing data (such as the phonemes used for singing faces).
-
-You can use this option to paste effects to cells of a different size to the cells you copied from. If the source cell was a full cell, then the target cells will be filled. If the source cell was ½ filled, then the target cell will also be ½ filled ie it will be pasted to the same proportion as the source cell.![](images/manual/base64869573ca9ad587f1.png) ![](images/manual/base6422de96d6060fb905.png)
-
-Examples
-
-1. You copy a single effect, select a target cell and hit Paste with Paste by Time mode.  The result is the effect is pasted with the original duration. So if the original duration was  2 seconds , then two seconds duration will be pasted in the target irrespective of the length of the cells..
-2. You copy a single effect, select a target cell and hit Paste with Paste by Cell mode.  The result is the effect is pasted to fit within the target selected cell based on a %.
-
-If it was 100% of the source cell, then the full target cell will be covered.
-
-If it was 50% of the source cell, then 50% of the target will be selected.
+When the copy spans several layers, **Paste As** in **Preferences › Effects Grid** decides how it lands: *Relative* pastes at the selected position, *Layers* keeps the copied layer structure and inserts the layers it needs. The **ALTERNATE_PASTE** key binding pastes using the other mode.
 
 > [!TIP]
-> A copied selection of effects can also be pasted back at the exact times they were copied from. This is handy for copying a block of effects from one model to another while keeping it perfectly time-aligned with the original.
+> **Model › Copy Effects** and **Model › Paste Effects** on the row heading copy a whole model's effects and paste them back at the same times on another model, even in another sequence. See [Right-Click Options](#right-click-options).
 
-You can delete an effect, by selecting the effect in the grid and pressing delete on your keyboard or pressing Ctrl+X.
+### Undo
 
-> [!TIP]
-> In order to delete multiple effects, use the left mouse key to highlight a range of cells and then press delete. You can also right click on an effect and choose delete.
-
-## Right Click Options
-
-### Model - Copy
-
-You can copy the effects of an entire model/group and paste it to another model/group.
-
-Highlight the model name, right click and select Model, Copy Effects to copy the entire row of the effects.
-
-![](images/manual/image-566.png)
-
-![](images/manual/image-425.png)
-
-### Model - Paste
-
-Then select the model name header you want to paste the effects (in the same sequence or another sequence), right click against the model name and select Model -> Paste Effects. The data copied remains in the clipboard buffer. The Paste operation does not have to be immediately after the Copy operation.
-
-![](images/manual/image-263.png)
-
-### Row - Copy
-
-You can copy the effects of an entire row/layer and paste it to another row/layer.
-
-Highlight the row/layer header, right click and select Row, Copy Effects to copy the entire row of the effects.
-
-![](images/manual/image-296.png)
-
-### Row - Paste
-
-You then paste the effects from the entire row/layer by right clicking on the row header and selecting Row, Paste Effects
-
-![](images/manual/image-536.png)
-
-### Undo Effect
-
-Many, but not all effect actions can be ‘Undone’ by right clicking on the Grid and selecting the Undo action i.e. Undo effect move or Undo delete.. etc
-
-You can also use the shortcut key of Ctrl+Z. The Undo actions can be daisy changed i.e. they can be repeated one after another.
+**Ctrl+Z** undoes the last change, and can be repeated. **Ctrl+Y** redoes. The right-click menu shows what will be undone or redone.
 
 ### Selecting Multiple Effects
 
-In order to select a group of effects, use the left mouse key to select the range of effects. The color of the cells change, but also, the links in the selected cells will turn to magenta.
+Drag across the grid to select a range of effects. **Ctrl**+click adds or removes single effects. Selected effects are highlighted.
 
 ![](images/manual/base64fac2f5c2fd584b23.png)
 
-You can only select a group of cells, when the cursor looks like a pointing hand.
-
-![](images/manual/base64ad3150adf33809de.png)
-
-![](images/manual/base6441800d4872eb0369.png)
-
-If two arrows are shown, then you can’t select the cells. You may need to zoom in to be able to see and select the required effects.
+The **Select Effects** window (**View › Windows › Select Effect**) finds effects by type, render style, model, time and colour.
 
 ### Bulk Edit
 
-After selecting multiple effects, the user can change an individual setting across all the selecting effects. Right Click on the effects setting to change and select Bulk Edit.
+With several effects selected, right-click a setting in the Effect Settings, Color, Layer Blending or Layer Settings window and choose **Bulk Edit**. Enter the new value and click OK; every selected effect gets it.
 
-![](images/manual/image-204.png)
-
-A separate window will appear, allowing the user to change the setting.
-
-![](images/manual/image-497.png)
-
-After Clicking OK, all the selected effects will be changed to the new setting value.
+<!-- SCREENSHOT: images/sequencer/bulk-edit.png — three Bars effects selected in the grid and the Bulk Edit dialog open for a Bars slider, after right-clicking the slider and choosing Bulk Edit -->
 
 > [!NOTE]
-> If effects of different types are selected Bulk Edit will only change the setting of the Effect Type displayed in the Effects Settings Window.
+> If effects of different types are selected, Bulk Edit only changes effects of the type shown in Effect Settings.
+
+## Right-Click Menu
+
+Right-click in the grid on a model row:
+
+| Item | What it does |
+|---|---|
+| **Cut** / **Copy** / **Paste** / **Delete** | As above |
+| **Split** | Splits the effect in two at the point you right-clicked (several selected effects are split in the middle) |
+| **Create Timing** | Adds timing marks matching the selected effects to the active timing track |
+| **Duplicate** | Repeats the effect: set **Count**, **Gap** and **Retain Duration** |
+| **Fill Region from Timing Marks** | Fills the song structure region the effect is in with copies, one per mark of the active timing track. See [Song Structure Regions](Song-Structure-Regions) |
+| Undo / Redo | Undoes or redoes the last action |
+| **Alignment** | See [Aligning Effects](#aligning-effects) |
+| **Effect Presets** | Opens the [Effect Presets](Effect-Presets) window |
+| **Create Random Effects** | See below |
+| **Reset Effect** | Puts the effect's settings back to their defaults |
+| **Description** | Adds a text description to the selected effects |
+| **Lock** / **Unlock** | Locked effects cannot be moved, resized or changed |
+| **Disable Render** / **Enable Render** | Leaves the effect out of the render, or puts it back |
+| **Find Possible Source Effects** | When right-clicking a node row, finds the effects that could have set that node |
+| **Create Symbol from Effect...**, **Link to Symbol**, **Unlink from Symbol** | See [Effect Symbols](#effect-symbols) |
+| **Timing** | Opens **Effect Timing** to type the **Start Time (MS)**, **Duration (MS)** and **End Time (MS)** |
+
+![The effects grid right-click menu](images/sequencer/grid-right-click-menu.png)
 
 ### Create Random Effects
 
-Select and highlight an area on the effects grid. Right click and select the "Create Random effects" option. Effects will be randomly selected (along with different colors and options) and created in the area highlighted, each between consecutive timing marks. If no timing marks are active, then a default time length will be used for each effect. Use the shortcut key ‘R’ to achieve the same result by highlighting one or more cells and pressing 'R' on the keyboard. The Effects used by Create Random Effects can be set in the File->Preferences Menu under the "Random Effects" Tab.
+Select an area of the grid, right-click and choose **Create Random Effects**, or press **Shift+R**. Random effects (with random colours and settings) are created in the area, one between each pair of timing marks; with no active timing track a default length is used. Which effects can be chosen is set on **Preferences › Random Effects**.
 
 ![](images/manual/random.gif)
 
-### Close Gaps
+### Effect Symbols
 
-Select two or more effects on the same row, right click and choose the option to close the gaps between them. Each effect is stretched (or moved) so that it meets the next one with no empty space in between.
+An Effect Symbol is a reusable effect: define it once and link any number of effects to it. Changing one linked effect changes them all.
 
-### Split Effects
+- **Create Symbol from Effect...** makes a symbol from the selected effect.
+- **Link to Symbol** links the selected effects to an existing symbol.
+- **Unlink from Symbol** makes the effects independent again.
+- **Edit › Effect Symbol Library...** lists the symbols (name, effect type and number of linked effects) so you can rename or delete them.
+- **Edit › Convert All Symbols to Effects** unlinks everything, for sharing a sequence with older xLights versions.
 
-You can split one or more selected effects from the right-click menu. Each selected effect is divided into two effects that together span the original duration.
+## Right-Click Options
+
+Right-click a row heading for the **Model** and **Row** submenus. **Model** acts on the whole model (all its layers); **Row** acts on the one layer you clicked.
+
+| Item | What it does |
+|---|---|
+| **Model › Copy Effects** / **Copy Effects incl SubModels** | Copies all the model's effects (and its submodels' effects) |
+| **Model › Paste Effects** | Pastes them onto another model, in this or another sequence, adding the layers needed. The copy stays on the clipboard |
+| **Model › Copy Layers/SubModels to Models** | Pastes the model's layers and submodel effects onto several models at once |
+| **Model › Select Effects** / **Select Effects incl SubModels** | Selects all the model's effects |
+| **Model › Cut Effects** / **Delete Effects** / **Delete SubModel Effects** / **Delete Strand Effects** / **Delete Node Effects** | Cuts or deletes those effects |
+| **Model › Convert Effects to 'Per Model'** | On a group, changes the effects to the matching *Per Model* render style |
+| **Row › Copy Effects** / **Paste Effects** / **Cut Effects** / **Delete Effects** / **Select Effects** | The same for one layer |
+| **Row › Create Timing From Effects** | Makes timing marks from the layer's effects |
+
+![Row heading menu with the Model submenu open](images/sequencer/row-heading-model-menu.png)
+
+See [Models](Sequencer-Tab-Models) for the rest of the row heading menu.
 
 ## In This Section
 
 - [Changing Color Settings](Changing-Color-Settings)
 
-<!-- manual-source: chapters/chapter-four-sequencer/changing-an-effect/README.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/TopEffectsPanel.cpp, src-ui-wx/sequencer/DuplicateDialog.cpp, src-ui-wx/sequencer/EffectTimingDialog.cpp, src-ui-wx/EffectSymbolDialog.cpp, src-ui-wx/shared/controls/BulkEditControls.cpp, src-ui-wx/app-shell/KeyBindings.cpp, src-ui-wx/preferences/EffectsGridSettingsPanel.cpp); originally from manual chapters/chapter-four-sequencer/changing-an-effect/README.md -->

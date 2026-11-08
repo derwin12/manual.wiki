@@ -4,32 +4,55 @@
 
 ## Pixel Editor (Matrix Drawing Tool)
 
-You can use the Matrix drawing tools to amend a picture or draw your own pictures or animations.  Click on the Picture effect within the sequence grid that contains your effect and then open the Effect Assist window if it is not already open. You will be presented with a window similar to the following i.e. the picture of your effect is copied to a grid.
+The Pixel Editor lets you touch up a picture, or draw your own, one pixel at a time at the exact size of your model. It is part of the [Pictures](Effect-Pictures) effect.
 
-![](images/manual/base64e58ee3536f18247c.gif)
+Select a Pictures effect in the grid and open the **Effect Assist** window if it is not showing (**View › Windows › Effect Assist**, default key **Ctrl+F8**). The effect's picture is shown as a grid, one cell per pixel of the model.
 
-The Matrix Drawing Tool has 8 windows, each with a color and a radio button under the color to show you which color is selected. You can change the color assigned to each window, change the saturation, hue, brightness, change the RGB setting etc.
+<!-- SCREENSHOT: images/sequencer/pixel-editor.png — the Effect Assist window for a Pictures effect on a small matrix (e.g. 32x16): the pixel grid on the left with a simple drawing, and on the right the color picker (H/S/B and R/G/B fields), the palette drop-down with save/delete buttons, the pencil/eraser/eyedropper/select tools, the New/Load/Save/Save As/Resize Image buttons, and the Current Image / Image Size / Model Size text -->
 
-Select the pencil tool and after selecting a color, use the left mouse button to draw and fill in the selected color or use the right mouse button to erase what has been drawn.  The eraser can be used to remove colors on the grid.
+The right-hand side shows **Current Image:**, **Image Size:** and **Model Size:**.
 
-### New Image
+> [!NOTE]
+> You can only draw on a single picture that fits the model. If the image is bigger than the model, or is an animated picture with several frames, use **Resize Image** first (or pick a smaller picture).
 
-Click on New Image to create a new image.  The first time you use this function, you will be prompted for a directory to store the image files in. As an example, create an ‘image’ subdirectory within your show directory.
+### Colors
 
-You will be presented with an empty grid and you can then draw/paint your effect within the grid.  Click on Save image and name the image. The model window will display the model just drawn. (The model won’t be updated until the file is saved).
+Pick the drawing color with the color picker: click in the color area, or type values into the **H:**, **S:**, **B:** (hue, saturation, brightness) or **R:**, **G:**, **B:** (red, green, blue) boxes. The radio button beside each box chooses which value the color area controls.
 
-### Load Image
+The palette drop-down below loads saved palettes (choose **(Load)** to list them). The buttons beside it save the current colors as a palette, or delete a saved palette.
 
-Load Image is used to load a previously saved image or any other supported image.  If the picture loaded is not as per the model scale, you won’t be able to edit it.
+### Tools
 
-### Save As
+| Tool | What it does |
+|---|---|
+| Pencil | Left-click or drag to paint pixels in the current color |
+| Eraser | Click or drag to clear pixels |
+| Eyedropper | Click a pixel to pick up its color |
+| Select | Drag to select a rectangle of pixels, for copy and paste |
 
-Save As can be used to save an effect to a new name.
+With the pencil, the right mouse button erases, so you can draw and erase without changing tools.
 
-### Copy / Paste
+### Copy and Paste
 
-Highlight the area that you wish to copy, press Ctrl C to copy to the clipboard buffer, move to the area that you wish and press Ctrl V to paste it.
+1. Choose the select tool and drag a rectangle over the pixels you want.
+2. Press **Ctrl+C** (**Cmd+C** on macOS) to copy them.
+3. Drag the selection rectangle to where you want the copy.
+4. Press **Ctrl+V** (**Cmd+V**) to paste.
 
-![](images/manual/base64d2341b77608bffe7.png)
+Press **Esc**, or right-click the selection, to clear it. On Windows, **Ctrl+Insert** and **Shift+Insert** also copy and paste.
 
-<!-- manual-source: chapters/chapter-four-sequencer/pixel-editor.md @ 72771a0 -->
+### Image Buttons
+
+| Button | What it does |
+|---|---|
+| **New Image** | Starts a blank picture the size of the model |
+| **Load Image** | Picks another picture for the effect from the sequence's media |
+| **Save Image** | Saves your changes. A new picture is saved as Save As |
+| **Save As Image** | Saves the picture under a new name |
+| **Resize Image** | Resizes the picture: set **Width**, **Height** and a **Scaling Type** of **Normal**, **Bilinear**, **Bicubic**, **Box Average** or **Crop/Border** |
+
+Pictures you draw are stored in the sequence as embedded images. When you save a new picture you are asked for a name; use `group/name` to organise images into groups. You can see and manage embedded images on the **Media** tab of [Sequence Settings](Sequence-Settings). Saving over a picture asks for confirmation if it would overwrite a file.
+
+The house and model previews update when the picture is saved.
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/effectpanels/assist/PicturesAssistPanel.cpp, xlGridCanvasPictures.cpp, AssistPanel.cpp, src-ui-wx/media/ResizeImageDialog.cpp, src-ui-wx/color/xlColorPickerFields.cpp, app-shell/KeyBindings.cpp); originally from manual chapters/chapter-four-sequencer/pixel-editor.md -->

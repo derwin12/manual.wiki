@@ -6,36 +6,52 @@
 
 ![](images/manual/image-1122.png)
 
-Layering effects gives you the ability to create unlimited stunning effects that could not be created without layers.
+Layering effects lets you create looks that a single effect cannot. Each model can have many layers of effects, and each layer is blended with the layers below it, giving thousands of combinations within a single timing cell.
 
-First, let's go over the limits. Each model may have a up to 200 layers of effects. Each layer can be blended with the layer below it for a combination of thousands possibilities within a single timing cell.
+Layers on a model are like layers on a cake: each one adds something to the final result. Layers are often additive, but they can also be subtractive - masks can reveal only part of a layer. See [Layer Blending](Layer-Blending) for the blending options.
 
-Layers on a model are like layers on a cake. Each layer adds a bit to the effect produced at the end. Much like layering your popcorn with butter or salt. It's easy to think of each layer of being additive like a food recipe, but you can also use layers to be subtractive as well using layer masks to reveal only a portion of a layer. See the table below for the different layer blending options.
+Think of a red Color Wash with a layer of Snowflakes on top. Normally you would get a red model with white snowflakes. Change the blending and you can instead have a black model where the snowflakes show red. Some effects, like Morph, can cover only part of a model, so with layers you can have several Morphs on a Mega Tree that interleave like fingers.
 
-Think of a color wash in red, with a layer of snowflakes. Normally you would picture a red model with the white snowflakes. You could change the layer masking so that the model was black and showed red on the snowflakes. Some effects like Morph can be applied to only a portion of a model, so using layers you can get multiple morphs on a Mega Tree that look like interleaving fingers for example.
+Two Spirals turning in opposite directions on a Mega Tree is another simple, striking combination.
 
-Combining two spirals in opposing directions on a mega tree also can create stunning effects.
+### Adding and Removing Layers
 
-To add layers to a model right click the model in the sequencer tab and choose Add Layer above or below (the current layer).
+Right-click the model's row heading:
 
-![](images/manual/image-596.png)
+| Item | What it does |
+|---|---|
+| **Insert Layer Above** | Adds an empty layer above the one you clicked (**Ctrl+Shift+I**) |
+| **Insert Layer Below** | Adds an empty layer below it (**Ctrl+Shift+A**) |
+| **Insert Multiple Layers Below** | Asks how many layers to add (1-100) |
+| **Delete Layer** | Deletes the layer you clicked and its effects |
+| **Delete Multiple Layers** | Choose several layers to delete |
+| **Delete Unused Layers** | Removes layers with no effects |
+| **Edit Layer Name** | Gives the layer a name, shown in the row heading |
+| **Collapse All Layers** | Folds every model's layers back to one row, and collapses expanded timing tracks too |
 
-Layers can also be added at the Strand level.
+![Layer items on the row heading menu of a model with six layers](images/sequencer/layer-menu.png)
 
-The Poly Line model defines each segment as a Strand and the layer functionality can then be applied separately to each strand.
+A model with more than one layer shows a small triangle in its row heading; click it (or press **Ctrl+Shift+X**) to expand or collapse its layers.
 
-To add layers at the strand level, click on the Model name in the sequencer to display the Strand names. Then right click on the strand name and choose Add Layer above or below the selected strand.
+When you paste multi-layer effects (or apply a multi-layer preset) xLights inserts the layers needed automatically.
+
+### Strand, Node and SubModel Layers
+
+Layers can also be added to strands, nodes and submodels. A Poly Line model, for example, treats each segment as a strand, so each segment can have its own layers.
+
+Right-click the model's row heading and choose **Toggle Strands** (or Shift+double-click the heading) to show its strands, then right-click a strand's name and choose **Insert Layer Above** or **Insert Layer Below**.
 
 ![](images/manual/image-468.png)
 
-The strands blend onto the model level effects.
+Strand, node and submodel effects are drawn on top of the model-level effects.
 
-> [!NOTE]
-> The "Collapse Layers" option collapses the expanded effect layers back down to a single row. It also collapses any expanded Timing Tracks at the same time, tidying up the row header in one step.
+### Render Order
+
+Layers render from the bottom up, so the top layer is drawn last. See [Render All](Render-All#rendering-order).
 
 ## In This Section
 
 - [Layer Blending](Layer-Blending)
 - [Layer Settings](Layer-Settings)
 
-<!-- manual-source: chapters/chapter-four-sequencer/layers/README.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/app-shell/KeyBindings.cpp, src-ui-wx/sequencer/EffectsGrid.cpp); originally from manual chapters/chapter-four-sequencer/layers/README.md -->

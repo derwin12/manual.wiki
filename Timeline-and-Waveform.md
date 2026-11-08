@@ -4,91 +4,85 @@
 
 ## Timeline and Waveform
 
-The top section of the display window is the Timeline section and indicates the scale that the waveform and sequencer is displaying.
+The top of the sequencer shows the **timeline** (the time scale used by the waveform and the grid) and, below it, the **waveform** of the sequence's audio.
 
-![](images/manual/pasted-image-0.png)
+![Timeline with a play range and the waveform with the matching range highlighted](images/sequencer/timeline-and-waveform.png)
 
-You can select an area on the timeline – depicted by the arrows - and you can then play that section once independent of the section highlighted to be played on the waveform. At the end of playing that section, the highlighted arrows disappear, leaving the waveform highlight to be played. Clicking anywhere in the timeline or highlighting an area in the timeline initiates auto play, without losing the waveform selection.
+You can select an area on the timeline - shown by the arrows - and play that section once, independently of any range selected on the waveform. When it finishes the arrows disappear and the waveform range is kept. Clicking anywhere on the timeline, or dragging out a range on it, starts playing without losing the waveform selection.
 
-![](images/manual/pasted-image-0-1.png)
+### Zoom In and Zoom Out
 
-The waveform displays a sonographic representation of the audio portion of the media that has been associated with the sequence.
+- Double-click the waveform to zoom in; keep double-clicking until the zoom suits you. Hold **Shift** (or **Ctrl**) while double-clicking to zoom out.
+- Use the **Zoom In** / **Zoom Out** buttons on the View toolbar or the **View** menu, or the **+** and **-** keys.
+- Hold **Ctrl** (Cmd on macOS) and turn the mouse wheel over the waveform or grid.
+- Right-click the timeline and choose **Reset Zoom**, or **Zoom to Selection** when a range is selected on the timeline.
 
-![](images/manual/pasted-image-0-2.png)
-
-### Zoom in and Zoom out
-
-You can control the focus of the waveform.
-
-![](images/manual/image-506.png)
-
-* Zoom in on the waveform by double clicking on the waveform. Keep double clicking until you've got a zoom setting you can use. Or click on the ‘+’ button.
-* To zoom out, hold the shift key and double click on the waveform or click on the ‘-‘- button.
-* Click the edge of an effect, hold down control and use the mouse scroll wheel to go in or out.
-* The timeline can be zoomed out far enough to show effects that lie beyond the end of the sequence duration, so any effects left past the end of a shortened sequence stay visible and reachable.
-* Right-click the timeline to reset the zoom level.
-
-![](images/manual/pasted-image-0-3.png)
-
-When a sequence is opened, the timeline is automatically fitted so that the full sequence fits the width of the sequencer viewport.
+When a sequence is opened the timeline is fitted so that the whole sequence fills the width of the sequencer. You can zoom out further to see effects that lie beyond the end of the sequence (for example after shortening it), so they stay reachable.
 
 ### Scroll Left/Right
 
-Click on the waveform. Then hold down the Shift key and use the scroll key of the mouse to move the waveform and grid left or right.
+Hold **Shift** and turn the mouse wheel over the waveform or the grid to scroll left or right. **Ctrl+Shift+0** to **9** jumps to 0%, 10% ... 90% of the way through the song.
 
-When playing the sequence, a vertical line indicates the start position and another vertical line extending right through the grid indicates where the audio being played current is
+### Playing
 
-The time counter displays the time from the beginning of the sequence that the current position is up to. The FPS value displays the Frames Per Second that the sequence is outputting the data at.
+While playing, a vertical line through the waveform and grid marks the current position. The status bar shows the time from the start of the sequence and the frames per second being output.
 
-![](images/manual/base646b9db2e9b314c36b.png)
+Select a range on the waveform to play only that section. Move the mouse to either edge of the highlighted range and a hand appears so you can drag the edge.
 
-You can highlight a range on the waveform to play only that section. If you move your cursor on the waveform towards either edge of the highlighted area, a ‘hand’ appears and you can use that to move the edge.
+| Control | What it does |
+|---|---|
+| **Play** / **Space** | Plays from the start position, or the selected range. **Space** toggles play and pause |
+| **Pause** | Pauses; pressing it again continues from where it stopped |
+| **Stop** | Stops and returns the start position to the beginning |
+| **First Frame** / **Last Frame** | Jump to the start or the end of the sequence (**Home** / **End**) |
+| **Replay Section** | Plays the highlighted range over and over |
 
-* If the Pause button is selected, and then pressed again, the sequence will restart from the current position that it stopped at.
-* If after a Pause, if the Play button is pressed, then the sequence will restart from the marked ‘start position’.
-* Clicking on the Stop button will reset the start position to the beginning of the sequence.
-* After Stop has been pressed the Rewind button will start from the beginning of the sequence and the fast forward button will play from the last component of the sequence.
-* Highlighting a portion of the waveform will cause only that section to be played. Pressing the spacebar will replay that section.
-* The ‘Replay’ button will replay the highlighted section of the waveform. It will start from the beginning of the highlighted area and when it reaches the end of the area , will loop back to play from the beginning of that area.
+Clicking an effect in the grid does not change the waveform's play range. Double-click in the grid to clear the waveform range and move the start position to where you double-clicked.
 
-![](images/manual/image-525.png)
-
-Clicking on an effect in the grid will not alter the waveform area that has been highlighted to be played. The effect becomes the focus point, if you zoom in and out, but the play range does not change. If you do want the start position to move to where your effect is, or to be based on the edit position in the grid, then double click in the grid and that will then remove any highlighted position/area in the waveform and set the start position in line with where you have double clicked.
-
-To scroll Left/ Right, click in the grid. Then hold down the Shift key and use the scroll key of the mouse to move the grid left or right.
+Playback speed (**Play Full Speed**, 1.5x, 2x, 3x, 4x, 3/4, 1/2, 1/4) and volume are on the [Audio menu](Menus-Audio).
 
 ### Time Display Format
 
-The timeline can show time either as minutes:seconds:milliseconds or as seconds + milliseconds, so you can work in whichever format suits the sequence.
+The timeline normally shows minutes:seconds.milliseconds. Tick **Show Alternate Timing Format** in **Preferences › Effects Grid** to show seconds and milliseconds instead.
 
 ### Audio Scrubbing
 
-Hold the Ctrl key down and placing the mouse on the waveform, click and hold the mouse left button down and and drag it across the waveform.
-
-![](images/manual/base64b90d979d5aa69211.png)
-
-The audio will be played as you scrub the line. Therefore you can play a small section again and again, backwards and forwards so as to identify a particular note inflection, timing mark or a word of a lyric.
+Hold **Ctrl** and drag across the waveform with the left mouse button. The audio plays as you move, so you can go backwards and forwards over a short section to pick out a note, a beat or a word.
 
 ### Waveform Display Options
 
-Right-clicking on the waveform offers a range of alternative ways to view the audio, which can make timing work easier on different kinds of material:
+Right-click the waveform for these options:
 
-* **Filters** that change how the peaks are drawn - for example an RMS energy band overlaid on the peaks, a perceptual (LUFS) loudness view, and vocals / non-vocals centre-extract views. On macOS, machine-learning stem separation can split the mix into Drums, Bass, Other and Vocals so you can both see and hear just one part of the track.
-* **View as spectrogram** replaces the peak display with a log-frequency magnitude view of the audio.
-* **Show Onsets** overlays markers at detected percussive onsets, and **Show Pitch Contour** overlays a colour-coded pitch-versus-time line that is useful for vocal and melody timing.
+| Item | What it does |
+|---|---|
+| **Render Selected Region** | Renders the selected range (only shown when a range is selected) |
+| **Raw waveform** | The normal view of the audio |
+| **Bass**, **Treble**, **Alto waveform** | Filtered to that frequency band |
+| **Custom filtered waveform** | Filtered to a frequency range you choose |
+| **Non Vocals waveform** / **Vocals waveform (center extract)** | Removes, or emphasises, centre-panned content such as a lead vocal |
+| **Perceptual (LUFS)** | A loudness envelope that follows what the ear hears, useful on heavily compressed tracks |
+| **Stem - Drums / Bass / Other / Vocals (ML)** | Machine-learning stem separation: see and hear just one part of the mix. Windows and Linux also offer **Stem - Guitar** and **Stem - Piano** |
+| **Classify Audio...** | macOS only: detects sound classes (drums, vocals, guitar ...) and scales the waveform to where the chosen class is present |
+| **Double height waveform** | Makes the waveform taller |
+| **Show onsets** | Overlays markers at detected percussive onsets |
+| **Show pitch contour** | Overlays a colour-coded pitch line, useful for vocal and melody timing |
+| **View as spectrogram** | Replaces the peaks with a frequency view of the audio |
+| **Audio Track** | When the sequence has alternate audio tracks, picks which one is shown and played |
 
-The waveform and the audio you hear both follow the option you pick, so (for example) choosing a vocals stem lets you listen to just the vocal line while you set timing marks. The first time a machine-learning stem filter is used you are prompted to download the model into an `ai-models` folder in the show or media folder; later uses are instant. Some options are only available on certain platforms.
+The waveform and the audio you hear both follow the filter you pick, so choosing the vocal stem lets you listen to just the vocal while you set timing marks. The first time a stem filter is used you are asked to download the model into an `ai-models` folder; later uses are instant. Available options depend on the platform.
+
+![The waveform right-click menu](images/sequencer/waveform-menu.png)
 
 ### Timeline Tags
 
 ![Red Boxes Highlight Timeline Tags](images/manual/image-779.png)
 
-Timeline Tags allow the user to create "bookmarks" or "shortcuts" on timeline numbered 0-9. You can then type CTRL + 0-9 to scroll the timeline to the numbered tag's location. To add a timeline tag right-click on the timeline at the desired timing location and select a number 0-9. Numbers with check-marks already have tags placed on the timeline. You can reuse a tag with a check-mark but the previous location will be overwritten.
+Timeline tags are bookmarks on the timeline, numbered 0 to 9. Press **Ctrl+0** to **Ctrl+9** to scroll to a tag. To add one, right-click the timeline at the place you want and choose a number. Numbers with a check mark are already placed; choosing one again moves it.
 
-![](images/manual/image-173.png)
+To delete a tag, right-click the timeline and choose **Delete** and the tag's number, or **All**.
 
-To delete a timeline tag Right Click on the timeline and Select Delete and then the number of the tag you want to remove.
+![The timeline right-click menu](images/sequencer/timeline-menu.png)
 
-![](images/manual/image-452.png)
+The timeline right-click menu also holds the Song Structure commands. See [Song Structure Regions](Song-Structure-Regions).
 
-<!-- manual-source: chapters/chapter-four-sequencer/timeline-and-waveform.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/TimeLine.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/MainSequencer.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/KeyBindings.cpp, src-ui-wx/preferences/EffectsGridSettingsPanel.cpp); originally from manual chapters/chapter-four-sequencer/timeline-and-waveform.md -->

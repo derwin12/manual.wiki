@@ -2,29 +2,87 @@
 
 [Sequencer Tab](Sequencer-Tab) › **Rendering**
 
+Rendering turns the effects in a sequence into the colour of every light for every frame. The result is what you see in the previews and what is saved to the `.fseq` file that is played to your controllers.
+
 ### Render Buffer
 
-The Render Buffer is used to generated Effects data onto. For each Model/Group/Submodel, xLights creates a Rectangular Grid to render effects on to. The size of the buffer depends on the model type and settings. 16 strand by 40 pixels Mega Tree will have a 16x40 render buffer.
+Effects are drawn onto a render buffer. For each model, group or submodel xLights creates a rectangular grid to draw on. Its size depends on the model type and settings: a 16 strand by 40 pixel Mega Tree has a 16x40 render buffer.
 
 ![](images/manual/image-6.png)
 
-The Effect is overlaid onto the render buffer to calculate the color data of the individual pixels or lights.
+The effect is drawn onto the buffer, and the buffer is then mapped onto the model's individual pixels or lights.
 
 ![](images/manual/render1.gif)
-*Matix Render Buffer*
+*Matrix render buffer*
 
 ![](images/manual/render.gif)
-*Custom Model Render Buffer*
+*Custom model render buffer*
+
+How the buffer is laid out for an effect is chosen with **Render Style** in [Layer Settings](Layer-Settings#render-style).
 
 ### Group Render Buffer
 
-Default Minimal Grid will Draws a 2D grip over the models in the group and attempt to put each pixel in its own box, Up to the Max Grid Size, Normally 400x400.
+When an effect is placed on a model group, the group's **Default Layout Mode** decides how the models are arranged on one buffer. *Minimal Grid* draws a 2D grid over the models in the group and tries to give each pixel its own cell, up to the group's **Max Grid Size** (400 by default). *Per Model Default* renders a Default-style effect on each model separately instead. See [Model Groups](Model-Groups#default-layout-mode).
 
 ![](https://lh7-rt.googleusercontent.com/slidesz/AGV_vUczyTTS52yvM3s0r22roSTXII8KMXFtsIisgK6_JOQvKRAhHiX905wvuGvDP8yBO5Lum-UbjLGl9rzaET-bOR1fW4sGRMmO_x0cFR49xjeBamL-GypUP5QjdRH3qVWEzC578qELX3UeRoeT9cf04FIf8Hrtsg=s2048?key=1gBjmeJmolgwdkZH-qLraA)
 
-### Model Rendering Low Level Model
+### Model Rendering
 
-<div data-full-width="true">![](images/manual/xlights-renderingpptx.png)
-*Credit: Keith Westley*</div>
+<div data-full-width="true">
 
-<!-- manual-source: chapters/chapter-four-sequencer/rendering.md @ 72771a0 -->
+![](images/manual/xlights-renderingpptx.png)
+*Credit: Keith Westley*
+
+</div>
+
+### When Rendering Happens
+
+- **While you edit.** Changing an effect re-renders just the affected models and time range in the background, so the grid and previews update. Edits jump ahead of a running Render All.
+- **Render All.** The toolbar button re-renders the whole sequence. See [Render All](Render-All).
+- **Render Selected Region.** Select a range on the waveform, right-click and choose **Render Selected Region**.
+- **Batch Render.** **Tools › Batch Render** renders many sequences in one go (see below).
+
+Rendering can be cancelled with the **CANCEL_RENDER** key binding (Escape by default), and background rendering can be switched off and on with **TOGGLE_RENDER** (unbound by default). See [Keyboard Shortcuts](Keyboard-Shortcuts).
+
+### Skipping Work
+
+- Right-click an effect and choose **Disable Render** to leave it out of the render (**Enable Render** puts it back).
+- Right-click a row heading and choose **Model › Disable Render** to leave a whole model or group out. **Enable Render On All Models** turns them all back on. Sequences with large models or groups set to render disabled render faster.
+- The render cache (**Preferences › Sequences › Render Cache**: *Enabled*, *Locked Effects Only* (default) or *Disabled*) reuses earlier results for effects that have not changed. **Tools › Purge Render Cache** empties it.
+
+### Speed and the GPU
+
+The render engine spreads work across all CPU cores, renders several frames of a row at once where the effects allow it, and prepares renders off the user interface thread, so starting a render on a big sequence does not freeze the window.
+
+Many effects, blurs, Roto-Zoom, transitions and layer blending can also run on the GPU: Metal on macOS, Vulkan on Windows and Linux. Turn this on with **Preferences › Other › GPU Rendering**. GPU output can differ from the CPU by tiny rounding amounts.
+
+> [!NOTE]
+> Some effects have been reworked to render faster and look better, and new effects now default to the new method: Fire, Pinwheel and Twinkle have a **New Render Method** / **Old Render Method** choice. Existing sequences are switched to the old method when opened, so they look the same. The Liquid effect is now frame-rate independent, and Sparkles are placed the same way however a frame is re-rendered (the pattern differs slightly from older versions at the same density).
+
+> [!TIP]
+> Video-heavy sequences render best when their media is in a format every platform decodes well. Use **Check Media...** in the Media Manager to find audio and video files that will not render in upcoming xLights versions, and re-wrap AVI videos as MOV or MP4. On Windows hardware video decoding is on by default.
+
+### Batch Render
+
+**Tools › Batch Render** opens a list of the sequences in the show folder.
+
+| Control | What it does |
+|---|---|
+| **Filter** | *Recursive Search* (include subfolders) or *Only Show Directory* |
+| **Folder** | Limit the list to one subfolder |
+| **Force High Definition** | On by default. Renders at full definition even when xLights is set to the low-definition render |
+| Right-click the list | **Select All**, **Select None**, **Select Highlighted**, **Deselect Highlighted**, **Select From FPP Playlist** |
+
+![Batch Render with the list right-click menu open](images/sequencer/batch-render-dialog.png)
+
+Click **Ok** to start. A **Batch Render** window lists each sequence with its status (*Waiting*, *Rendering...*, *Rendered*, *Failed*) and time, the overall progress and an estimate of the time left. **Stop** abandons the sequence being rendered (its `.fseq` is not saved), **Copy Results** copies the list to the clipboard, and **Close** closes the window when done. The total time is also written to the log.
+
+<!-- SCREENSHOT: images/sequencer/batch-render-progress.png — the Batch Render progress window part way through a batch of four sequences: one Rendered with a time, one Rendering..., two Waiting, with the progress line showing time left -->
+
+**Bell on render completion or error** in **Preferences › Effects Grid** rings when a render or batch render finishes or fails.
+
+### Rendering Without the Window
+
+xLights can render from the command line with no window: `--headless -s <show folder> <sequence.xsq>` renders the sequences to `.fseq` and exits. On Windows, the **TestHeadlessRenderOptions** Lua script (**Tools › Run Scripts**) renders the sequences several times with different GPU and hardware-decode settings and recommends the fastest.
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/rendering.md -->

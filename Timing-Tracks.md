@@ -4,137 +4,192 @@
 
 ## Timing Tracks
 
-xLights can support multiple timing tracks on the sequencer, each with different frequencies of timing marks. By default, a timing track ‘New Timing’ is created for each sequence if you have not created one when creating a new sequence. Timing Tracks can be added via the File, Sequence Settings, Timing menu.
+A timing track is a row of timing marks at the top of the sequencer grid. The marks divide the song into beats, bars, phrases, words or any other intervals you like, and give you a grid to drop effects onto. A sequence can have as many timing tracks as you need, each with its own spacing of marks.
 
-![](images/manual/image-896.png)
-
-![](images/manual/base64295102e85a0ab30.png)
-
-Clicking on the down arrow will provide a drop down list of timing intervals to select from to create a timing track. Other than the first three, the remaining are from the VAMP plugins. If you have not installed the plugins then they will not appear in the list.
-
-![](images/manual/base64ea1a0ac901fc17f8.png)
-
-You can also import a Timing track that has been created externally. Click on the Import button instead of the New button. A window Chose Timing files(s) window will open, enabling you to browse for and select the timing file to be imported. Navigate to the .txt file containing the timing track and click OK to import it. The new timing track can be a lyric track with phrases and words broke down into phenoms.
-
-![](images/manual/base6428a098d66b2ad664.png)
+Timing tracks belong to the sequence they are created in. A new musical sequence gets a timing track called **New Timing** if no other timing track was created while setting it up.
 
 > [!NOTE]
-> If you are trying to import a LOR timing grid and it is not retrieved i.e. the window is empty, use any xml supported editor and check the LMS xml file for a section called \<timingGrids>. The section should contain a subsection called \<timingGrid> which must contain an attribute called "type=freeform".
+> Timing marks are only a guide. Once an effect has been dropped it has no link to the marks that were used to place it, so you can switch to a different timing track and get a completely different grid without moving any effects.
 
-When you create a timing track it gets added to all views that you have defined. Timing tracks are local to a sequence.
+![Timing tracks at the top of the grid, including a lyric track with phrase, word and phoneme rows](images/sequencer/timing-tracks-rows.png)
 
-> [!NOTE]
-> The timing marks create a grid but once the effects are dropped they have no relation to the original timing marks that were used to drop them. You can switch to any other timing track and have a completely different grid.
+### Active Timing Tracks
 
-If you have multiple timing tracks defined,
+Each timing track has a checkbox (the circle to the left of its name). Ticking it makes the track *active*: its marks are drawn down through the effects grid and effects you drop, paste or size snap to them.
 
-* Each timing track has a different color of timing marks.
-* You can select the timing track radio button (to the left of the timing track name) to enable that track. You can also select more than one timing track to be displayed at the same time, however only one timing track will be active for effects to calculate the start and end position.
-* You can rename a timing track , by right clicking on the timing track name and then providing a new name in the window that gets displayed.
+- In the **Master View** more than one timing track can be active at the same time, so you can see several sets of marks together.
+- Each timing track draws its marks in a different color, so it is easy to tell them apart when several are shown.
+- Key bindings can select the first nine timing tracks, or none (see [Shortcuts](Sequencer-Tab-Shortcuts)).
 
-![](images/manual/pasted-image-0-11.png)
+### Timing Track Menu
 
-> [!NOTE]
-> In the Master view more than one timing track can be active at the same time.
+Right-click the name of a timing track in the row headings to open its menu.
 
-You can set up timing marks on any timing track manually, by placing your cursor on the waveform (above the grid) and while playing the sequence, press the ‘t’ key where you wish the timing mark to appear. This is equivalent to what is called a 'tapper' function.
+| Item | What it does |
+|---|---|
+| **Add Timing Track** | Opens the **New Timing** dialog (see [Adding a Timing Track](#adding-a-timing-track)) |
+| **Rename Timing Track** | Renames the track. The name must not match another timing track or a model |
+| **Delete Timing Track** | Deletes the track after confirmation |
+| **Import Timing Track** | Imports timing tracks from a file (see [Importing Timing Tracks](#importing-timing-tracks)) |
+| **Export Timing Track** | Saves timing tracks to a file (see [Exporting Timing Tracks](#exporting-timing-tracks)) |
+| **Make Timing Track Variable** | Converts a fixed interval track into an editable one. Only enabled on fixed tracks |
+| **Hide All Timing Tracks** | Hides every timing track. Only offered in the Master View |
+| **Show All Timing Tracks** | Shows hidden timing tracks again. Offered in any view, whenever a track is hidden |
+| **Add Timing Tracks to All Views** | Adds the sequence's timing tracks to every view you have defined |
+| **Select Timing Marks** | Selects all the marks on the track |
+| **Generate Subdivided Timing Tracks** | Creates new tracks from this one with each mark split or combined (see [Subdividing Marks](#subdividing-and-dividing-marks)) |
+| **Import Notes** | Creates a note track from a MIDI, Music XML, Audacity or polyphonic transcription file (see [Import Notes](#import-notes)) |
+| **AI Speech 2 Lyrics** | Builds a lyric track from the audio using an AI speech-to-text service. Only shown when such a service is configured and the sequence has audio |
+| **Import Lyrics** | Type or paste lyrics into the track (see [Singing Faces](Singing-Faces#importing-phrases)) |
+| **Create Song Regions from Timing Track** | Turns the marks into [Song Structure Regions](Song-Structure-Regions#creating-regions-from-a-timing-track) |
+| **Search for Lyrics Online...** | Finds synced lyrics on LRCLIB and imports them (see [Online Lyric Search](#online-lyric-search)) |
+| **Breakdown Phrases** / **Breakdown Words** | Splits phrases into words, or words into phonemes ([Singing Faces](Singing-Faces#breakdown-phrases)) |
+| **Remove Words** / **Remove Phonemes** / **Remove Words and Phonemes** | Removes the lower rows of a lyric track |
+| **Copy Row** / **Paste Row** | Copies the track's marks and pastes them onto another timing track |
+| **Edit Display Elements** | Opens the Display Elements window ([Views](Sequencer-Tab-Views)) |
 
-You can also have xLights create fixed timing interval timing tracks by selecting the Metronome timing option and then choosing the timing interval. Metronome timing tracks can be given a name when they are created.
+The lyric items (Breakdown and Remove) only appear on ordinary timing tracks, not on FPP Commands or FPP Effects tracks.
 
-### Audio-Generated Timing Tracks
+### Adding a Timing Track
 
-The Add Timing Track dialog can also analyse the sequence audio to generate timing marks automatically:
+Right-click in the timing track area and choose **Add Timing Track**, or use **New** on the **Timings** tab of [Sequence Settings](Sequence-Settings#timings). The **New Timing** dialog asks you to **Select New Timing Interval**:
 
-* **Audio Tempo** detects the beat and drops a fixed timing track with a mark on every beat.
-* **Audio Onsets** places marks at detected percussive onsets.
-* **Audio Chords** detects the chords being played and drops a variable timing track whose back-to-back marks are labelled with the detected chord names.
+![The New Timing dialog with its list open](images/sequencer/new-timing-dialog.png)
 
-On macOS, a **Speech Recognizer** option can create a timing track from the spoken words in the audio. It works best with clean voice tracks and announcement-style material.
+| Choice | What it creates |
+|---|---|
+| **Empty** | An empty variable track. You are asked for a name |
+| **25ms** / **50ms** / **100ms** | A fixed track with a mark every 25, 50 or 100 ms. 25ms is only offered at 40 fps or faster, 50ms at 20 fps or faster |
+| **Metronome** | A fixed track with marks at an interval you enter (in milliseconds, rounded to the sequence frame time). You can name it; the suggested name is e.g. *500ms Metronome* |
+| **Metronome w/ Tags** | A metronome track whose marks are labelled. Set **Metronome Timing(ms)**, a **Repeating Tag Count**, optional **Text Labels (eg up,down,left)**, and optionally **Random Timing** (with a **Min Timing (ms)**) and **Random Tags** |
+| **FPP Commands** / **FPP Effects** | A track whose marks carry FPP commands or effect starts for the Falcon Player |
+| **Audio Onsets** | Detects percussive onsets in the audio and creates a variable track called *Onsets* with back-to-back marks between them |
+| **Audio Tempo** | Detects the tempo, shows the BPM and confidence for you to confirm, then creates a track called e.g. *Tempo (120 BPM)* with one mark per beat |
+| **Audio Chords** | Detects the key and chord progression, shows the opening chords for you to confirm, then creates a track called e.g. *Chords in G* whose marks are labelled with the chord names |
+| **AI Lyrics from Audio** | Builds lyrics from the audio using the configured AI speech-to-text service |
+| *Vamp plugin entries* | Timing generated by the Vamp audio-analysis plugins installed on your computer (beats, bars, onsets, segments...) |
+| **Download Queen Mary Vamp plugins for audio analysis** | Shown instead of the plugin entries when no Vamp plugins are installed. Opens the download |
 
-<!-- TODO: screenshot -->
+The audio entries are only listed when the sequence has audio. Audio Onsets, Tempo and Chords run entirely in xLights; no plugins are needed. If you have selected an alternate audio track in the sequencer, the Vamp plugins analyse that track.
 
-### Fixed Timing Tracks
+**AI Lyrics from Audio** (and **AI Speech 2 Lyrics** on the track menu) need a service that supports speech to text, set up in [Preferences › Services](Preferences-Services). On macOS this can be Apple Intelligence; it works best on clean voice tracks and announcement-style audio.
 
-When xLights created a Metronome timing it is generated as a Fixed Timing Tracks. Fixed Timing Tracks are not editable and the timing marks cannot be changed. Fixed timing tracks are colored orange in the sequence tab by default.
+> [!TIP]
+> On the waveform, right-click and choose **Show onsets** to see the detected onsets as faint amber lines before you create an onset track, and use the **Perceptual (LUFS)** waveform filter on heavily compressed songs (see [Timeline and Waveform](Timeline-and-Waveform)).
 
-![](images/manual/image-647.png)
+New timing tracks are added to the current view (and to the Master View). Use **Add Timing Tracks to All Views** to put them in every view. Imported timing tracks are added to all views.
 
-To edit a Fixed timing track the user must right click and select Make Timing Track Variable.
+### Fixed and Variable Timing Tracks
 
-![](images/manual/image-366.png)
+Tracks made from **25ms**, **50ms**, **100ms** and **Metronome** are *fixed*: the marks are generated at a set interval and cannot be moved, split or labelled. To edit one, right-click it and choose **Make Timing Track Variable**. If you try to add a label to a fixed track, xLights offers to convert it for you.
 
-### Adding/Removing Timing Track
+All other tracks are *variable*: every mark can be moved, resized, split, labelled or deleted.
 
-While on the sequencer tab, you can add new timing tracks or delete an existing timing track at any time.
+### Creating and Editing Marks
 
-Right Click , with your cursor in the area of the timing track names and select Add Timing Track or Delete Timing Track.
+Timing marks behave much like effects: each has a start and an end, and there can be gaps between them.
 
-![](images/manual/image-520.png)
+- **Tap out marks while playing**: with a timing track active, play the sequence and press **t** wherever you want a mark. This works like a tapper.
+- **Add a mark over a range**: select a range on the timeline and press **t** to create a mark covering it.
+- **Split a mark**: press **s** to split the mark under the play position in two.
+- **Move marks**: drag a mark's edge to change its time.
+- **Label a mark**: double-click it while holding **Shift** to open **Edit Label** (or plain double-click, depending on the **Double Click Mode** in [Preferences › Effects Grid](Effects-Grid#double-click-mode)). By default a plain double-click plays the interval between the marks.
+- **Delete several marks**: drag a selection box over them and press **Delete**.
 
-### Subdividing and Editing Marks
+> [!TIP]
+> Timing marks are created just like effects, so a mark can run from 1 to 2 seconds and the next from 3 to 4 seconds with nothing in between. To fill the gap, select the range and press **t**, then drag the edges to meet the neighbouring marks.
 
-Right-clicking a timing track gives you tools for reworking its marks. You can subdivide the existing marks to generate a finer timing track, and divide the selected timings by a predefined interval (also available as keyboard shortcuts). On lyric timing tracks a Find/Replace option lets you fix or change the imported text across the track.
+Right-clicking a timing mark gives these extra items:
+
+| Item | What it does |
+|---|---|
+| **Breakdown Phrase** / **Breakdown Selected Phrases** | On the phrase row of a lyric track: splits the phrase(s) into words |
+| **Breakdown Word** / **Breakdown Selected Words** | On the word row: splits the word(s) into phonemes |
+| **Divide Timings** | Splits the selected marks into a number of equal parts (2 to 100). Not available on fixed tracks |
+| **Auto Label Timings** | On the first row: numbers the selected marks from a **Start Label** to an **End Label**. Tick **Overwrite Existing Labels** to replace labels already there |
+| **Add "-shimmer"** / **Remove "-shimmer"** | On the phoneme row: marks phonemes so the Faces effect shimmers them |
+| **Duplicate Selection to Timing Track...** | Copies the selected marks onto another timing track. Shown when the sequence has more than one timing track |
+| **Lock** / **Unlock**, **Cut** / **Copy** / **Paste** / **Delete** | As for effects |
+| **Find...**, **Find Next**, **Find Previous**, **Replace All...** | Searches the labels on the row, and replaces text across them |
+
+### Subdividing and Dividing Marks
+
+There are three ways to break marks into smaller ones:
+
+- **Divide Timings** on a mark's right-click menu splits the selected marks by any number from 2 to 100.
+- The **TIMING_DIVIDE_2**, **_3**, **_4**, **_6**, **_8**, **_12** and **_16** key bindings split the selected marks on the active track. They have no key assigned by default; give them keys in **File › Key bindings** (see [Shortcuts](Sequencer-Tab-Shortcuts)).
+- **Generate Subdivided Timing Tracks** on the track's menu leaves the original alone and creates a new track for each option you tick: **1/2**, **1/3**, **1/4**, **1/6** and **1/8** split every mark, while **2x**, **4x** and **8x** combine every 2, 4 or 8 marks into one. The new tracks are named after the original, e.g. *Beats - 1/2*.
 
 ### Online Lyric Search
 
-Right-clicking a timing track offers a "Search for Lyrics Online" option that looks up synced lyrics by song title and artist (pre-filled from the sequence header) and imports the chosen result as a phrase-per-line lyric timing track. Lyrics can also be generated using AI services configured in Preferences.
+Right-click a timing track and choose **Search for Lyrics Online...** to look up lyrics on LRCLIB. The **Search** box is filled in from the song title and artist in the sequence's [meta data](Sequence-Settings#metadata). Results show **Track**, **Artist**, **Album**, **Duration** and whether they are **Synced**, with a **Preview** of the lyrics.
 
-### Importing Timing Track
+<!-- SCREENSHOT: images/sequencer/search-lyrics-online.png — the "Search for Lyrics Online" dialog after searching for a well-known song, results list showing Track/Artist/Album/Duration/Synced columns and one synced result selected with its lyrics in the Preview box -->
 
-You can also import timing marks created externally (the most common being those created via Audacity or another xLights sequence).
+When you click **OK**, everything on the track is replaced. Synced lyrics become one phrase per line at the times in the lyric file; plain lyrics are spread evenly across the song. You can then break the phrases down into words and phonemes for [Singing Faces](Singing-Faces).
 
-![](images/manual/image-264.png)
+### Importing Timing Tracks
 
-This capability includes importing a Singing Face (xLights Papagayo) timing track.
+Right-click a timing track and choose **Import Timing Track**, or use **Import** on the **Timings** tab of [Sequence Settings](Sequence-Settings#timings). In the **Choose Timing file(s)** window you can pick one or more files of the same type:
 
-> [!TIP]
-> If you wish to select and delete multiple timing marks all at once, uncheck the circle beside the timing track and then drag select with the yellow dashed rectangle and hit the delete key.
+| File type | Notes |
+|---|---|
+| **Timing files (\*.xtiming)** | xLights timing export, including lyric tracks with phrases, words and phonemes |
+| **Papagayo files (\*.pgo)** | Papagayo lip-sync files, one track per voice (see [Singing Faces](Singing-Faces#importing-papagayo-files)) |
+| **Subrip Subtitle File (\*.srt)** | Subtitles become labelled marks |
+| **Text files (\*.txt)** | Audacity label files |
+| **Vixen 3 (\*.tim)** | You choose which of the file's timing tracks to import |
+| **LOR (\*.lms)** / **LOR (\*.las)** | Timing grids from LOR sequences |
+| **LSP (\*.msq)** | Light Show Pro timing |
+| **xLights (\*.xsq)** / **Old xLights (\*.xml)** | Timing tracks from another xLights sequence; you choose which ones |
+| **Eleven Labs (\*.json)** | ElevenLabs speech timing |
 
-In order to import a timing track, right click the Timing names area, then select Import Timing Track, navigate to the .txt ,PGO, LMS, LOR, LSP, .xml, or .xtiming file containing the timing track and click OK to import it.
+The new track becomes the active timing track.
 
-![](images/manual/base64538a6a09649a3a2.png)
+<!-- SCREENSHOT: images/sequencer/import-timing-select.png — the "Import Timing Tracks" multi-choice dialog ("Select timing tracks to import") shown after picking another .xsq file in the Choose Timing file(s) window, with two of its timing tracks ticked -->
 
-The timing tracks from the specified file are imported as xLights timing tracks - the following is an example of one that has been imported from LSP.
+> [!NOTE]
+> If a LOR timing grid does not come in, open the LOR file in an XML editor and check that the `<timingGrids>` section has a `<timingGrid>` entry with the attribute `type="freeform"`.
 
-![](images/manual/base64e82c031c196897d1.png)
+Timing tracks can also come in with effects. When you use [Import Effects](Menus-Import#import-effects), the mapping dialog lists the source sequence's timing tracks so you can tick the ones you want. LOR S5/S6 files also list a lip-sync timing track for each singing face (one per voice), built from its mouth shapes; see [Singing Faces](Singing-Faces#importing-singing-faces-from-lor-s5-or-s6).
 
-Importing of a PGO timing track is covered elsewhere in the document.
+### Exporting Timing Tracks
 
-### Exporting Timing Track
+Right-click a timing track and choose **Export Timing Track**.
 
-Similarly to export a timing track, right click on the timing track name in the Timing names area, and save as as .xtiming file.
+- Save as **Timing files (\*.xtiming)** to use the timing in another xLights sequence. A dialog lets you tick several timing tracks to save in one file.
+- **Papagayo files (\*.pgo)** is offered when the track has phrases, words and phonemes, so lyric tracks can be used in other sequencers such as LOR.
 
-![](images/manual/base64ced07dc4216db4f9.png)
-
-This capability includes exporting a singing face (xLights Papagayo) timing track.
-
-You can export the file as a PGO file , if you wish to provide the file for use in another type of sequencer (LOR ). If you wish to use this in for another xLights sequencer , then export as an XTIMING file.
-
-![](images/manual/base642497528acc874de2.png)
-
-Multiple timing tracks can be exported to a single XTIMING file by selected them from the following dialog.
-
-![](images/manual/image-146.png)
-
-> [!TIP]
-> Timings are created just like effects which means they have a duration. Every timing effect has a starting edge and an ending edge. So you can have a timing effect that goes from 1 to 2 seconds and then another from 3 to 4 seconds with nothing in between 2 and 3 seconds. If you want one in there just select a range and hit "t" then drag the edges over to connect to the existing timing effects.
+<!-- SCREENSHOT: images/sequencer/export-timing-select.png — the select-timings dialog shown after choosing Export Timing Track and an .xtiming file name, with the right-clicked track ticked and a second track ticked as well -->
 
 ## Import Notes
 
-The purpose of this function is to create a timing track by importing the notes from an external source such as a MIDI file, from an externally generated source such as Audacity or from a music XML file.
+**Import Notes** creates a timing track of musical notes, for example to drive the [Piano](Effect-Piano) effect.
 
-Right Click on the Timing Track name and select Import Notes.
+Right-click a timing track and choose **Import Notes**, then set:
 
-![](images/manual/image-147.png)
+| Setting | Meaning |
+|---|---|
+| **Timing Name** | Name of the track to create (default *Notes*) |
+| **Notes Source** | **Audacity Timing File**, **Music XML File**, **MIDI File** or **Polyphonic Transcription** |
+| **File** | The file to read. A polyphonic transcription file has three numbers per line: start time and end time in seconds, and the MIDI note number |
+| **Track** | For MIDI and Music XML, which track to import, or **All** |
+| **Start Time Adjust (s)** | Shifts the notes earlier or later |
+| **Speed Adjust %** | Stretches or squeezes the notes in time |
 
-Specify a name for the Timing Track to be created , the Notes Source, and then navigate to and select the file from which the notes are to be Import.
+<!-- SCREENSHOT: images/sequencer/import-notes-dialog.png — the Import Notes dialog with Notes Source set to MIDI File, a .mid file chosen and the Track drop-down showing All plus the file's tracks -->
 
-![](images/manual/base6476790ad4ccc42820.png)
+Click **Ok** to create the track. You can edit its marks like any other timing track, then pick it as the notes source in the Piano effect.
 
-Click OK and the Timing track will be created from the notes.
+## Effects Driven by Timing Tracks
 
-Once the timing track that has been created , it can be edited or adjusted if required.
+Several effects and tools read timing tracks directly:
 
-Subsequently , when when using the Piano effect , specify the Timing Track that has been created as the Notes source.
+- **Faces** uses a lyric track's phonemes to move the mouth ([Faces effect](Effect-Faces)).
+- **Shockwave** and **Ripple** can start a new cycle at each mark, using their **Timing Track**, **Filter** and **Regex** settings ([Shockwave](Effect-Shockwave), [Ripple](Effect-Ripple)).
+- **Single Strand** chases can run a set number of cycles per timing mark ([Single Strand](Effect-SingleStrand)).
+- Value curves of type **Timing Track Toggle**, **Timing Track Fade Fixed** and **Timing Track Fade Proportional** react to marks ([Value Curves](Value-Curves)).
+- **Tools › Generate Moving Head Effects** adds sparse white moving head effects (sweeps on section changes, chorus ping-pong, an outro, and dark move-into-position time) from a **Bars timing track** and an optional **Sections timing track**, such as those made by the Vamp bar and segmenter plugins ([Moving Head effect](Effect-MovingHead)).
+- **Fill Region from Timing Marks** copies an effect onto each mark of the active track inside a [Song Structure Region](Song-Structure-Regions#filling-a-region-from-timing-marks).
 
-<!-- manual-source: chapters/chapter-four-sequencer/timing-tracks.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/RowHeading.cpp, NewTimingDialog.cpp, MetronomeLabelDialog.cpp, NoteImportDialog.cpp, LRCLIBSearchDialog.cpp, AutoLabelDialog.cpp, EffectsGrid.cpp, MainSequencer.cpp, tabSequencer.cpp, MovingHeadSongDialog.cpp, app-shell/KeyBindings.cpp, import_export/SeqFileUtilities.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/timing-tracks.md -->

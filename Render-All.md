@@ -4,26 +4,30 @@
 
 ## Render All
 
-![](images/manual/image-599.png)
+**Render All** re-renders every effect in the sequence - effects created in xLights, effects brought in with **Import › Import Effects**, and data layers. Click the **Render All** button on the main toolbar. It has no default key, but you can bind the **RENDER_ALL** key binding under **File › Key bindings**.
 
-The ‘Render All’ function is used to force a render of all effects - that have either been created within xLights, imported via the Import Effects function or has been imported as a Data layer.
+![The Render All button on the main toolbar](images/sequencer/render-all-toolbar.png)
 
-### Rendering order
+While Render All runs, a progress bar in the status bar shows how far it has got. Renders triggered by edits jump ahead of a running Render All, so the grid and preview still update promptly. Press **Escape** (the **CANCEL_RENDER** key binding) to cancel a render.
 
-The Data Layer order renders from the bottom to top. Therefore what is on the top layer will be done last – much like painting – the last brush strokes are on the top.
+xLights renders in the background as you work, so you rarely need Render All. Use it after importing effects, changing models or groups on the Layout tab, or whenever the previews look out of date. Rendering a range of the song only: select it on the waveform, right-click and choose **Render Selected Region**. For several sequences use **Tools › Batch Render**. See [Rendering](Sequencer-Tab-Rendering).
+
+### Rendering Order
+
+Data layers render from the bottom up: the top layer is done last, like painting, where the last brush strokes end up on top.
 
 ![](images/manual/xlights-render-order.jpg)
 
-Model layers also render from the bottom to top. Therefore the bottom layer will be rendered first, then the layer above it and do on until the top layer is rendered last.
+Effect layers on a model also render from the bottom up: the bottom layer first, then the layer above it, until the top layer is rendered last.
 
-However, the Models themselves render top to bottom based on how they are laid out in the Master View of the sequence. So the top model is rendered first, then the next lower model until the last model is reached.
+The models themselves render top to bottom in the order of the **Master View**: the top model first, then the next one down, and so on.
 
-This is important to keep in mind when you have multiple models or model groups mapped to the same channels such as whole house model group and regular models.
-
-> [!TIP]
-> You can change the order of data layer by moving them up or down. You can similarly change the order of layers within a model. And you can also change the order of models in the master view.
+This matters when several models or groups share the same channels, such as a whole-house group and the individual models in it. Unless **Allow Blending Between Models** is ticked in [Sequence Settings](Sequence-Settings), the last model to render wins on those channels.
 
 > [!TIP]
-> Always put your large groups at the top. To view your rendering order you need to be in the Master View and it renders top to bottom. Use the display elements window to change the ordering. Set the render order in the Master View and then use all my other views for sequencing. All other views don't affect rendering order they are for display purposes only.
+> You can change the order of data layers, of the layers within a model, and of the models in the Master View.
 
-<!-- manual-source: chapters/chapter-four-sequencer/render-all.md @ 72771a0 -->
+> [!TIP]
+> Put your large groups at the top of the Master View. Only the Master View sets the render order; your other views are for display only, so set the order in the Master View (with Display Elements) and use your other views for sequencing. See [Views](Sequencer-Tab-Views).
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/KeyBindings.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/SeqSettingsDialog.cpp); originally from manual chapters/chapter-four-sequencer/render-all.md -->

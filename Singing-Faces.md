@@ -4,228 +4,166 @@
 
 ## Singing Faces
 
-This section describes how Singing Face functionality i.e. the conversion of phrases from song lyrics or sentences spoken out aloud can be converted to work on Coro faces or Images on a matrix or Mega tree natively in xLights i.e. without using the Papagayo application.
+xLights can make a face sing: it turns the words of a song (or anything spoken) into mouth shapes and plays them on a coro singing face, on a pixel face, or on images shown on a matrix or tree. Everything is done inside xLights; you do not need Papagayo.
 
-### Face Definition
+The steps are:
 
-In the model layout tab, select the singing face model, then click on the ellipsis (three dots) button on the Faces property.
+1. Define the face on the model (which nodes or images make each mouth shape).
+2. Create a lyric timing track: phrases, broken down into words, broken down into phonemes.
+3. Add a [Faces effect](Effect-Faces) to the model, driven by that timing track.
 
-![](images/manual/image-1124.png)
+### Mouth Shapes (Phonemes)
 
-![Face Definition Window](images/manual/image-512.png)
+xLights uses the ten Preston Blair mouth shapes: **AI**, **E**, **etc**, **FV**, **L**, **MBP**, **O**, **rest**, **U** and **WQ**. Each word in a lyric track is broken down into these phonemes, and the face shows the matching mouth for each.
 
-The 'Name' dropdown specified the currently selected Face Definition. If the dropdown is empty, then no Face Definition exist for the current model.
+## Face Definition
 
-![](images/manual/image-428.png)
+Face definitions belong to the model. On the [Layout tab](Layout-Tab), select the model and click the **Faces** property (it shows the number of faces, e.g. *Faces (1)*) in the model's properties, or double-click the model in the layout preview. The **Model Definitions** dialog opens on its **Faces** tab.
 
-Click 'Add' to create a new Face Definition.
+<!-- SCREENSHOT: images/sequencer/face-definition-dialog.png — the Model Definitions dialog on the Faces tab for a pixel singing-face model, Name drop-down showing a face, type set to Node Ranges, the grid of Face Outline / Mouth - AI ... / Eyes rows with node ranges filled in, and the model preview on the right -->
 
-![](images/manual/image-1054.png)
+| Control | What it does |
+|---|---|
+| **Name:** | The face definition being edited. Empty if the model has none |
+| **Add** | Creates a new face definition |
+| **...** | **Copy**, **Rename** or **Delete** the current face; **Import From Model** or **Import From File**; **Export Faces To Other Model(s)**; **Shift Nodes** and **Reverse Nodes** |
+| Type | **Single Nodes**, **Node Ranges** or **Matrix** (see below) |
 
-'Delete' will delete the current selected Face Definition.
+| Type | Use for |
+|---|---|
+| **Single Nodes** | Coro faces lit by dumb lights or a few channels, such as 7 or 8 channel LOR faces |
+| **Node Ranges** | Coro faces with smart RGB pixels, such as Boscoyo singing faces |
+| **Matrix** | Pictures of a face on a pixel matrix, P5/P10 panel or tree |
 
-![](images/manual/image-384.png)
+### Single Nodes
 
-Click the ellipsis (three dots) to copy, rename or import a face definition.
+For each row (**Face Outline**, **Mouth - AI** to **Mouth - WQ**, **Eyes - Open**, **Eyes - Closed**) choose the nodes (channels) to turn on. Hold **Ctrl** to pick more than one.
 
-![](images/manual/image-901.png)
+Tick **Force Custom Colors** to give each row its own color; double-click the **Color** cell to choose it.
 
-The drop down box below the 'Name' selector is used to select the type of face definition. There are three types of face definition.
+### Node Ranges
 
-![](images/manual/image-646.png)
+For each row, type the node numbers to turn on, for example `1-12,24-30`. Double-click the **Nodes** cell or the row name to open a node picker where you can drag over the nodes on the model instead.
 
-| Type        | Use Case                                                              |
-| ----------- | --------------------------------------------------------------------- |
-| Single Node | Coro Faces with LED Lights/Dumb RGB Nodes. i.e. 7/8 Channel LOR Faces |
-| Node Ranges | Coro Faces with Smart RGB Pixels Faces i.e. Boscoyo Singing Faces     |
-| Matrix      | Smart RGB Pixels/P5/P10 Matrices                                      |
+As well as the single-node rows, Node Ranges faces have **Face Outline 2**, **Eyes - Open 2** / **3**, **Eyes - Closed 2** / **3** and a second set of mouths (**Mouth - AI 2** and so on).
 
-## Single Node
+| Option | What it does |
+|---|---|
+| **Force Custom Colors** | Lets each row have its own color (double-click the **Color** cell) |
+| **Output to Lights** | Lights the selected nodes on your display while you edit |
+| **Use States as Outline:** | Uses a state definition from the model as the outline |
+| **Outline:** / **Eyes:** / **Mouth:** | Filters the rows shown in the grid |
 
-For each phoneme, select the channels that will be turned on. Multiple selections can be selected, by holding down the CTRL key.
+Right-click the grid to **Import SubModel** node ranges into a row, or for **Bulk Color Change...**.
 
-![](images/manual/image-1013.png)
+### Matrix
 
-![](images/manual/image-693.png)
+For each mouth row, double-click the **Eyes Open** cell and pick the picture for that mouth shape. You can pick different pictures for **Eyes Closed**; otherwise the eyes-open picture is copied across.
 
-If force custom colors is selected, then a specific color to be turned on by default. This can be specified for each phenom/row by double clicking in the color column to bring up the color palette.
-
-![Color Palette](images/manual/image-440.png)
-
-## Node Ranges
-
-If ‘Node Ranges’ is selected, then the following window will be displayed.
-
-![](images/manual/image-184.png)
-
-Type in the list of node numbers (pixel numbers) for what should be turned for each movement. Example: ("1-12,24-30"). Double click the Nodes Column or Phenom Name to bring up the Node Select Dialog.
-
-![](images/manual/image-859.png)
-
-Click and drag to select the desired nodes for the selected phenom definition.
-
-![](images/manual/image-169.png)
-
-Click Ok when done selecting the nodes for the current phenom name/row.
-
-There is a right clicked menu that allows the user to import node numbers from a predefined submodel.
-
-![](images/manual/image-805.png)
-
-If force custom colors is selected, then a specific color to be turned on by default. This can be specified for each phenom/row by double clicking in the color column to bring up the color palette.
-
-![](images/manual/image-1114.png)
-
-## Matrix
-
-If a matrix is selected, then the following window will be displayed.
-
-![](images/manual/image-1008.png)
-
-Then for each mouth position, double click in the eyes open column (you may need to double click more than once) and navigate to and select the face image corresponding to that mouth position. You can specify different images for the Eyes Closed position or by default, the same image is copied across.
-
-![](images/manual/image-391.png)
-
-The 'Download Images' button will display a list of user submitted singing faces images. Select the 'Insert Face' to download the pictures files to 'DownloadedFaces' folder in the show folder. This will also populate the face definitions in the main dialog.
-
-![](images/manual/image-7-1.png)
+| Option | What it does |
+|---|---|
+| **Image Placement:** | **Centered** (shown in the middle; larger images are scaled down to fit), **Scaled** (stretched to the matrix in both directions), **Scale Keep Aspect Ratio**, or **Scale Keep Aspect Ratio Crop** |
+| **Download Images** | Opens a catalogue of user-submitted face images. Click **Insert Face** to download a set into a **DownloadedFaces** folder in your show folder and fill in the face definition |
 
 > [!WARNING]
-> Pay attention the image resolution compared to the matrix resolution. High resolution image will not scale well to low resolution matrices.
-
-Then select the image placement i.e. Centered or Scaled. 'Center' with display the image in the center of the matrix. If the image resolution is greater than the matrix resolution, xLights will down scale the image to the matrix resolution. 'Scaled' will upscale the X and Y resolution of the image separately to the matrix resolution.
-
-![](images/manual/image-952.png)
+> Watch the image resolution against the matrix resolution. High resolution pictures do not scale down well onto small matrices.
 
 > [!CAUTION]
-> Images used for pictures and faces use the location reference you specify when you added the image. xLights attempts to resolve the location of the image if it cannot be located where specified.
->
-> If the images are in your show directory or in a sub folder inside your show directory, then the image will be found. In other cases , the new location may not be detected.
+> Pictures are found using the location you picked. If you move them, xLights tries to find them again, which works reliably when they are in your show folder or a folder inside it.
 
-## Timing Tracks
+### Faces Stored in the Sequence
 
-Next add a new Timing track. Right Click on the Row Heading and Select Add Timing Track
+Matrix faces can also be defined in the sequence instead of on a model. The **Faces** tab of [Sequence Settings](Sequence-Settings) has the same matrix grid (**Face:**, **Add**, **Delete**, **Rename**, **Import from Model**, **Download Images**, **Image Placement:**). These faces are saved in the `.xsq` with their images embedded, and any matrix, group or submodel in that sequence can use them, so the face does not have to be copied onto every model. When you [import effects](Menus-Import#import-effects), the option **Import matrix face definitions into the sequence (embedded)** (on by default) stores the source models' matrix faces this way.
 
-![](images/manual/image-450.png)
+![The Faces tab of Sequence Settings](images/sequencer/sequence-faces-tab.png)
 
-Select a Timing Track of type ‘Empty’ and click on OK to add it.
+## Lyric Timing Tracks
 
-![](images/manual/image-43.png)
-
-Right click on the name of the timing track and Select Rename Timing Track. Change it to something meaningful, such as ‘Lyrics’ or 'Main Vocals'.
-
-If you have more than one Voice, then repeat this process for the second Voice.
+Right-click in the timing track area and choose **Add Timing Track**, then pick **Empty** and give it a meaningful name, such as *Lyrics* or *Lead Vocal*. Add one track for each voice (see [Timing Tracks](Timing-Tracks#adding-a-timing-track)).
 
 ## Importing Phrases
 
-#### Phrases/Lyrics for Voice 1
+Select the lyric track (and, for clarity, untick the others). There are several ways to fill it with phrases:
 
-Select the Timing Track (‘Lyrics’) and for clarity deselect any others. There are two ways to add the phrases/lyrics to the Timing Track.
+- **Import Lyrics**: right-click the track and choose **Import Lyrics**. Type or paste the lyrics into the **Type or Paste Lyrics** window, one phrase per line. Each line becomes a phrase, spread evenly between **Start Time (sec)** and **End Time (sec)** (or across the whole song if these are left at 0). Everything already on the track is replaced.
+- **Search for Lyrics Online...**: finds lyrics on LRCLIB. Synced lyrics come in already timed to the song (see [Online Lyric Search](Timing-Tracks#online-lyric-search)).
+- **AI Speech 2 Lyrics**: builds the lyrics from the audio, when a speech-to-text AI service is configured (see [Timing Tracks](Timing-Tracks#adding-a-timing-track)).
+- **Tools › Download Sequences/Lyrics** has links to ready-made lyric tracks from the Singing Faces Project (membership required; see [Tools](Menus-Tools#download-sequenceslyrics)).
+- **Import Timing Track** with an `.xtiming` file that someone else exported brings in phrases, words and phonemes in one go.
 
-1. Importing the entire set of Lyrics.  Obtain the lyrics from the internet or elsewhere, copy them, then Right click and select ‘Import Lyrics’.
-2. Type or paste the lyrics into the Window and press OK. The words of the lyrics will be evenly distributed across the song.
+<!-- SCREENSHOT: images/sequencer/import-lyrics-dialog.png — the "Type or Paste Lyrics" dialog with four lines of lyrics pasted, Start Time (sec) and End Time (sec) filled in, and the "Caution: All timings/labels on this track will be replaced." message visible -->
 
-> [!NOTE]
-> It is also possible to import an entire timing track (that another person has exported) containing the Lyrics, Words and phonemes via the Import Timing Tracks option. The file must be an .xtimings file.
+#### Timing Phrases by Hand
 
-#### Using timing marks
-
-Play through the song at regular or reduced speed and use the ‘t’ key to add timing marks at the beginning of each phrase. Then on the timing track, between two timing marks, double click or shift double click (this is set by your preference dialog settings) and an ‘Edit label’ box will pop up. Type in, or copy and paste the words that pertain to the selected phrase (or phrases) that belong between the two timing marks. Press Ok to accept.
-
-![](images/manual/base64f215902928845d64.png)
-
-Repeat for as many phrases as you require or you can do one phrase at a time.
+Play the song (at normal or reduced speed) and press **t** at the start of each phrase to add marks. Then hold **Shift** and double-click between two marks to open **Edit Label**, and type or paste the words for that phrase. (Whether you need Shift depends on the **Double Click Mode** in [Preferences › Effects Grid](Effects-Grid#double-click-mode).)
 
 ### Breakdown Phrases
 
-You can break down all the phrases into words by right clicking on the timing track to the left of the Papagayo icon and selecting the Breakdown Phrases option. This will breakdown all the phrases into words or you can do this in sections i.e. Highlight a phrase or group of phrases, right click and accept the Breakdown Phrase option.
+Right-click the lyric track name and choose **Breakdown Phrases** to split every phrase into words. A word row is added below the phrases. Any existing words and phonemes are deleted, so you are asked to confirm.
 
-A list of words will be generated for the phrase in a timing track, just below the phrase.
+To work on part of the song, right-click a phrase and choose **Breakdown Phrase**, or select several phrases and choose **Breakdown Selected Phrases**.
 
-![](images/manual/base6469ff8e67218abebf.png)
+![A lyric track: phrase, word and phoneme rows](images/sequencer/lyric-track-words.png)
 
 ### Breakdown Words
 
-You can break down all the words into phonemes by right clicking on the Timing Track to the left of the Papagayo icon and selecting the Breakdown Words option. This will breakdown all the words into phonemes or you can do this in sections ie: highlight a group of words, right click and accept the Breakdown Word or Breakdown Selected Words option. If the Breakdown Selected Words option does not appear, ensure that your cursor is not pointing on a word, otherwise you may only see the Breakdown Word option.
+Right-click the track name and choose **Breakdown Words** to split every word into phonemes, in a third row. Any existing phonemes are deleted, so you are asked to confirm.
+
+To redo part of the track, right-click a word and choose **Breakdown Word**, or select several words and choose **Breakdown Selected Words**. If **Breakdown Selected Words** is not on the menu, make sure the pointer is not over a single word when you right-click.
 
 > [!NOTE]
-> Due to the loading of dictionaries, there could be a delay of several seconds the first time this is used in each session, while the first word is broken down.
+> The phoneme dictionaries are loaded the first time you break down words in a session, which can take a few seconds.
 
-![](images/manual/base64937039316f906772.png)
+Zoom in to see the words and phonemes clearly and drag them to line up with the singing. Words and phonemes are moved separately.
 
-A list of phonemes will be generated for the word or words phrase in a timing track, just below the word timing track.
+![A lyric track zoomed in so the words and phonemes are readable](images/sequencer/lyric-track-phonemes.png)
 
-Zoom in to see the words or phonemes more clearly. Drag the words to align them as required.
+To start again, use **Remove Words**, **Remove Phonemes** or **Remove Words and Phonemes** on the track menu.
 
-![](images/manual/base6415dd232cf327cbcb.png)
+On the phoneme row, right-click and choose **Add "-shimmer"** to make the selected mouths shimmer, or **Remove "-shimmer"** to stop them.
 
-You also need to separately drag the phonemes to align them as required.
+### Adding the Faces Effect
 
-If you wish to regenerate a word or words, highlight the words, right click and select Breakdown Word or Breakdown Selected Words option.
-
-Select and drag the Face effect to the sequence grid against the model (your Singing face model).
+Drop a **Faces** effect onto your singing face model. In its settings, under **Mouth Movements**, pick **Timing Track** and choose your lyric track. **Face Definition** defaults to the model's face. Set the eyes under **Eyes**: **Auto** blinks every few seconds while the mouth is at rest. See the [Faces effect](Effect-Faces) for every setting.
 
 > [!TIP]
-> Ensure that the color selected on the color window is correct based on your model definition (White is the most common setting).
+> Check the color on the [Color panel](Changing-Color-Settings) suits the face definition. White is the most common choice for coro faces.
+
+### A Second Voice
+
+Repeat for each extra voice: another model, another lyric track, and a Faces effect on that model using that track.
 
 > [!TIP]
-> If the Timing track name (‘Lyrics1’) does not appear in the list of Timing Tracks, click on another effect and then return to the Face effect to force the list to be refreshed.
+> To have the second face sing along with the first in a chorus, drop a Faces effect on the second face over the chorus and pick the first voice's lyric track.
 
-Using the Effects Setting window, under Mouth Movements, select the applicable Timing Track (‘Lyrics’). The face definition value will default to the one defined for the model.
+### Words Missing from the Dictionary
 
-![](images/manual/base64f4b0bc0cb6cf14f.png)
+If a word is not in xLights' dictionaries, no phonemes appear under it when you break it down. Add the word with **Tools › User Lyric Dictionary** (see [Tools](Menus-Tools#user-lyric-dictionary)), then right-click the word and choose **Breakdown Word**. For details, and for editing the dictionary file by hand, see [Adding Word to User Dictionary](Adding-Word-to-User-Dictionary).
 
-You can also select ‘Show Outline’ which will activate the outline when the face effect is present and ‘Turn On/Off Eyes’, if you wish. Setting the eyes to Auto will cause the eyes to blink every few seconds when the rest phenome is on.
+## Importing Papagayo Files
 
-The timings should automatically appear against each mouth movement.
+You can bring in Papagayo (`.pgo`) lip-sync files as timing tracks and keep editing them in xLights.
 
-![](images/manual/base64826aa2c0a746480f.png)
+Right-click a timing track name, choose **Import Timing Track**, and pick the `.pgo` file. You are asked for the number of frames to offset the data by. Long songs used to be split into several Papagayo files; for the first file enter 0, and for each later file enter the number of frames in the earlier ones.
 
-Repeat the process for the next phrase or group of phrases.
+A timing track with phrases, words and phonemes is created for each voice in the file, and can be edited like one made in xLights.
 
-### Phrases / Lyrics for Voice 2
-
-Similarly, repeat for the next Voice by selecting another model (‘Singing Face 2’), and the next Timing Track (‘Lyrics 2’). When you drop the Face effect on the sequence grid, select the second timing track (‘Lyrics 2’) as the Timing Track on the Effects option and proceed as described for Voice.
-
-> [!TIP]
-> If you wish to assign a group of phrases/words/ phonemes from one Voice/timing Track to another, then against the model of the second voice (‘Singing face 2’), for the selected group of phrases (‘Chorus’), when you drop the Face effect, select the first timing track (‘Lyrics’) and the effects from that timing track will be duplicated.
-
-### Checking for Unknown words in the dictionary
-
-This step will help eliminate any words that xLights may not have in its library.
-
-![](images/manual/pasted-image-0-20.png)
-
-As you breakdown words in xLights, occasionally you may see that there is no phonetic breakdown of the word placed in the timing track. As shown below.
-
-As you can see there is no pink phonemes below the work ‘honkey’. This means that the word is not in the xLights work dictionary. To manually add word breakdowns, Use the User Library Dialog located in the Tools Menu.
-
-See [Tools](Menus-Tools).
-
-### Importing Papagayo files
-
-This section describes how you can import a Papagayo (.PGO) file into xLights as a timing track, so as to integrate it with xLights functionality and accordingly be able to edit and adjust it.
-
-On the sequencer tab , after creating a new musical sequence or opening an existing musical sequence, right click on the Timing name and select Import Timing Track. Browse to the location of the Papagayo pgo file and select the file.
-
-![](images/manual/base64f0f62f55a008058a.png)![](images/manual/base646abc6c68a8d32b62.png)
-
-Specify the number of frames to offset the data by. Due to a performance limitation in the Papagayo software, a sequence often had to be broken up into segments. In which case the second segment had to be offset by the number of frames of the first segment.
-
-![](images/manual/base645a6cec02a5d7dc53.png)
-
-For the first segment being imported the offset is zero. Click on OK.
-
-The Phrases, words and phonemes are imported and a timing track with the three components is created for each Voice contained in the PGO file. The phrases, words and phonemes can then be edited, moved and adjusted similar to one that had been created within xLights.
-
-![](images/manual/base64dfe97e6e8030dbde.png)
-
-The following image shows a snippet of what the file contains. The 4th line contains the total number of frames and the 5th line has the number of Voices in the file, followed by the details for each voice.
+The picture below shows the start of a `.pgo` file. The 4th line holds the total number of frames and the 5th the number of voices, followed by the details of each voice.
 
 ![](images/manual/base64a0221d1404e750b6.png)
+
+You can also export a lyric track to `.pgo` with **Export Timing Track** (see [Timing Tracks](Timing-Tracks#exporting-timing-tracks)).
+
+## Importing Singing Faces from LOR S5 or S6
+
+When you import a Light-O-Rama S5/S6 sequence with [Import Effects](Menus-Import#import-effects), each singing face gets a lip-sync timing track built from its mouth shapes (one per voice). Tick these in the mapping dialog's timing track list, and map the face onto a model to get a Faces effect driven by that track. LOR sketch effects (singing face drawings and other sketches) are imported as SVG pictures.
+
+## Generating Lyrics from Old Channel Data
+
+**Tools › Generate Lyrics From Data** reads an older 7 or 8 channel singing face from rendered data (typically a data layer) and creates a phoneme timing track from it. See [Tools](Menus-Tools#generate-lyrics-from-data).
 
 ## In This Section
 
 - [Adding Word to User Dictionary](Adding-Word-to-User-Dictionary)
 
-<!-- manual-source: chapters/chapter-four-sequencer/singing-faces/README.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/model/ModelFacesPanel.cpp, ModelDefinitionsDialog.cpp, src-ui-wx/sequencer/SequenceFacesPanel.cpp, RowHeading.cpp, EffectsGrid.cpp, LyricsDialog.cpp, LRCLIBSearchDialog.cpp, GenerateLyricsDialog.cpp, src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, src-ui-wx/import_export/ImportEffects.cpp, src-core/render/SequenceFile.cpp, resources/effectmetadata/Faces.json, README.txt); originally from manual chapters/chapter-four-sequencer/singing-faces/README.md -->

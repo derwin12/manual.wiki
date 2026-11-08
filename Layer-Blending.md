@@ -4,124 +4,141 @@
 
 ## Layer Blending
 
-![](images/manual/image-977.png)
+The **Layer Blending** window sets how the selected effect's layer is mixed with the layers below it, and the effect's in and out transitions. Open it with the Layer Blending button on the Windows toolbar, **View › Windows › Layer Blending**, or **Ctrl+F4**.
 
-The Layer Blending window can be opened by clicking on the Layer Blending icon from the toolbar or via the View , Windows menus.
+![The Layer Blending window](images/sequencer/layer-blending-panel.png)
 
-![](images/manual/image-397.png)
+| Setting | Meaning |
+|---|---|
+| **Reset panel when changing effects** | When ticked (the default, and recommended), the panel goes back to its defaults each time you select or create an effect |
+| **Suppress Effect Until Frame** | Hides the effect until this frame of the effect. Use it to "warm up" an effect and hide its first frames (default 0) |
+| **Freeze Effect At Frame** | Stops the effect at this frame and holds it to the end of the effect (default 999999, never) |
+| **Morph** | Cross-fades from this effect to the effect on the layer below over the length of the effect (see [Morph](#morph)) |
+| Mix slider | 0-100. How much of the other layer is mixed in (see [Mix Slider](#mix-slider)) |
+| Blend mode | How this layer combines with the layer below. The **?** button shows a summary of every mode |
+| **Canvas** / **Layers ...** | See [Canvas](#canvas) |
+| **In Transition** / **Out Transition** tabs | See [Transitions](#transitions) |
 
-#### Reset panel when changing effects
-
-![](images/manual/image-615.png)
-
-This will reset the Layer Setting back to default every time you select or create a new effect. Checked is the recommended setting for most users.
-
-## Layer Blending
-
-![Layer Blending Dropdown](images/manual/image-156.png)
-
-The Layer blending settings allows the user to dictate how effects on multiple layers will be merged together for a model/group/submodel.
-
-When setting the layer blending modes, the current layer is considered layer 1 and the layer below is considered layer 2.
-
-Click the Question Mark(?) Button for more Information.
-
-![](images/manual/image-806.png)
+When setting a blend mode, the current layer is **Effect 1** and the layer below it is **Effect 2**.
 
 > [!TIP]
-> Put two effects on a model and step through each of the layering modes to see what they will look like. Experience is much better than reading about it.
+> Put two effects on a model and step through the blend modes to see what they do. Seeing it is much easier than reading about it.
+
+### Blend Modes
+
+| Mode | Result |
+|---|---|
+| **Normal** | The same as *1 reveals 2* |
+| **Effect 1** | Shows only Effect 1. Move the mix slider right to blend in some of Effect 2 |
+| **Effect 2** | Shows only Effect 2. Move the mix slider right to blend in some of Effect 1 |
+| **1 is Mask** | (Shadow) Effect 1 casts a shadow onto Effect 2 wherever an Effect 1 pixel is not black |
+| **2 is Mask** | (Shadow) Effect 2 casts a shadow onto Effect 1 wherever an Effect 2 pixel is not black |
+| **1 is Unmask** | Like *1 is True Unmask*, but colours are revealed with no fade; black becomes white |
+| **2 is Unmask** | Like *2 is True Unmask*, but colours are revealed with no fade; black becomes white |
+| **1 is True Unmask** | (Mask) Effect 2 only shows through where Effect 1 has a non-black pixel |
+| **2 is True Unmask** | (Mask) Effect 1 only shows through where Effect 2 has a non-black pixel |
+| **1 reveals 2** | (Superimpose) Effect 1 reveals Effect 2 |
+| **2 reveals 1** | (Superimpose) Effect 2 reveals Effect 1 |
+| **Shadow 1 on 2** | Takes brightness and saturation from Effect 1 and hue from Effect 2 |
+| **Shadow 2 on 1** | Takes brightness and saturation from Effect 2 and hue from Effect 1 |
+| **Layered** | Effect 1 only shows in the black areas of Effect 2 |
+| **Average** | Adds the two effects and averages the sum |
+| **Bottom-Top** | Split screen: Effect 1 on the bottom half of the model, Effect 2 on the top |
+| **Left-Right** | Split screen: Effect 1 on the left half, Effect 2 on the right |
+| **Highlight** | Shows Effect 1's colour where it has colour and Effect 2's colour elsewhere |
+| **Highlight Vibrant** | Intensifies Effect 2's colour where Effect 1 has content, without affecting black or dark areas |
+| **Additive** | Adds Effect 1's value to Effect 2's |
+| **Subtractive** | Subtracts Effect 1's value from Effect 2's |
+| **Brightness** | Multiplies each colour channel of the two layers and divides by 255 |
+| **Max** | Takes the higher value of each channel from the two effects |
+| **Min** | Takes the lower value of each channel from the two effects |
+
+These images show some of the modes:
 
 | ![](images/manual/pasted-image-0-7.png) | ![](images/manual/pasted-image-0-8.png) |
-| ------------------------------------------------------ | ------------------------------------------------------ |
-
+| --- | --- |
 | ![](images/manual/pasted-image-0-9.png) | ![](images/manual/pasted-image-0-10.png) |
-| ------------------------------------------------------ | ------------------------------------------------------- |
-
 | ![](images/manual/pasted-image-0-38.png) | ![](images/manual/pasted-image-0-39.png) |
-| ------------------------------------------------------- | ------------------------------------------------------- |
-
 | ![](images/manual/pasted-image-0-13.png) | ![](images/manual/pasted-image-0-14.png) |
-| ------------------------------------------------------- | ------------------------------------------------------- |
-
 | ![](images/manual/pasted-image-0-17.png) | ![](images/manual/pasted-image-0-18.png) |
-| ------------------------------------------------------- | ------------------------------------------------------- |
-
 | ![](images/manual/pasted-image-0-16.png) | ![](images/manual/pasted-image-0-15.png) |
-| ------------------------------------------------------- | ------------------------------------------------------- |
 
 ### Morph
 
-This is not to be confused with the Morph Effect. This is a layering option that can be applied to any two effects.
+This is not the Morph effect: it is a blending option that works with any two effects.
 
 ![](images/manual/image-553.png)
 
-The morph option of layer blending will magically make effect 1 ‘morph’ into effect 2 during the length of the timing cell that the effects are in. You will not see effect 2 at the beginning of the timing cell, and you will not see effect 1 at the end of the timing cell. Somewhere near the middle you will see the effect 1 ‘morph’ into effect 2.
+With **Morph** ticked, Effect 1 gradually turns into Effect 2 over the length of the effect. At the start you see only Effect 1 and at the end only Effect 2; somewhere around the middle one morphs into the other.
 
-### Suppress Effect Until Frame
+### Mix Slider
 
-This will hide the effect for the specified amount of frame and display it when the number of frames is reached. This can be used to "warm up" an effect and hide the undesired beginning frames.
+The slider sets how much of each effect is in the combined result. Use it to add just a hint (or more) of one effect to another. Its padlock stops **Create Random Effects** from changing it.
 
-### Freeze Effect At Frame
-
-This will pause or stop an effect at the specified frame and hold that frame and display it until the end of the effect.
+![](images/manual/image-1150.png)
 
 ## Transitions
 
-There are 19 layer blending transition choices. Using the transitions will help you bridge between effects providing a way to smooth out abrupt changes between different effects. A stylistic use would be between sections of a song such as the chorus to verse or verse to verse. Keep in mind that the blending is done within the boundary of the timing mark and does not transition between timing marks.
+Transitions smooth the change into and out of an effect - for example between song sections. Choose a transition on the **In Transition** tab (how the effect appears) and the **Out Transition** tab (how it disappears). A transition happens inside the effect's own time; it does not cross into the next effect.
 
-![](images/manual/image-950.png)
+| Setting | Meaning |
+|---|---|
+| Transition type | One of the 22 transitions below (default *Fade*) |
+| **Time (s)** | How long the transition lasts, in seconds (type a value or pick 0.00-2.00). 0 means no transition |
+| **Adjustment** | 0-100 (default 50), with a value curve button. What it does depends on the transition |
+| **Reverse** | Reverses the direction, for transitions that have one |
+| **Blur** | 0-25. Softens the edge of the transition |
 
-These transitions are common in the video editing world, and should be visually familiar to anyone who’s used video editing software or anyone who’s watched anything on TV in the past 20 years.
+**Adjustment**, **Reverse** and **Blur** are only enabled when the time is above 0 and the chosen transition uses them.
+
+![Layer Blending scrolled to the Out Transition tab](images/sequencer/layer-blending-transition-tab.png)
 
 > [!TIP]
-> When setting a layer transition, the setting will apply to all future effects placed, so be sure to reset the transition times back to 0 if you do not wish the transition to apply to all future effects.
+> Transition settings carry over to the next effects you add while **Reset panel when changing effects** is unticked. Set the times back to 0 if you don't want every new effect to have them.
 
-| Transition     | Description                                                                                                                                                                                                                                                                                                               |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fade           | The Effect with gradually disappear or appear.                                                                                                                                                                                                                                                                            |
-| Wipe           | A line travelling from one side of the frame to another will cause the effect to disappear. The adjustment slider sets the starting wipe direction. 0 is from the top, 25 from the left, 50 from the bottom, 75 from the right.                                                                                           |
-| Clock          | This uses a circular motion as the hand of a clock from the center of the model to wipe the effect in or out. The adjustment slider sets the starting position and the reverse checkbox allows for a counter clockwise wipe.                                                                                              |
-| From Middle    | This is a curtain type wipe either from the middle or towards the middle depending if the effect is placed on the in transition or the out transition. The reverse makes the effect operate in a “to the middle” mode instead of “from the middle”. The adjustment slider will change the angle of the curtain direction. |
-| Square Explode | This transition will draw the effect starting from the middle of the model and expand outwards with square edges until the model is filled. The reverse button starts drawing the effect from the outer edges and filling in towards the middle.                                                                          |
-| Circle Explode | Same as square explode, except the shape is circular instead of square.                                                                                                                                                                                                                                                   |
-| Blinds         | This transition is analogous to twisting the wand to open vertical blinds. The adjustment slider determines how many blinds are used. The reverse checkbox determines the direction that the effect will fill in from.                                                                                                    |
-| Blend          | This transition effect when used as an “in” transition rapidly fills the model with square chunks until the model is full. Likewise when used as the “out” transition, square chunks of the effect disappear until no pixels are left. The adjustment slider determines the size of the chunks.                           |
-| Slide Checks   | This transition is a checkerboard type transition where the effect starts out with a checkerboard type of mask on the model and then the black portions are filled in either left to right depending on the reverse button selection. The size of the pattern is set via the Adjustment slider.                           |
-| Slide Bars     | This transition is broken up into 1-24 horizontal slices of the model determined by the Adjustment slider value. The effect selected will be filled in from opposite sides of the model interlacing each section until the model is filled.                                                                               |
-| Fold           | This transition bends the effect onto itself like a piece of paper.                                                                                                                                                                                                                                                       |
-| Dissolve       | This transition will cause the effect to appear/disappear by adding/removing random pixels.                                                                                                                                                                                                                               |
-| Circular Swirl | This transition will cause the effect to appear/disappear by emulating an object's rotation.                                                                                                                                                                                                                              |
-| Bow Tie        | This is a wipe transition using a Bow Tie Shape. The adjustment slider sets the starting location, 50 is the middle. The reverse checkbox will flip the direction.                                                                                                                                                        |
-| Zoom           | The effect will start out large and shrink into place.                                                                                                                                                                                                                                                                    |
-| Doorway        | The Effect will start/end as a small box and increase/decrease size to fill the frame.                                                                                                                                                                                                                                    |
-| Blobs          | This transition will cause the effect to appear/disappear by creating random rounded shapes on the frame.                                                                                                                                                                                                                 |
-| Pinwheel       | This transition will cause the effect to appear/disappear using blades like a fan. The adjustment slider sets the number of blades on the pinwheel.                                                                                                                                                                       |
-| Star           | This is a wipe transition using a Star Shape. The adjustment slider sets the number of side of the star. 40 for four sided star, 50 for for five sided star, etc.                                                                                                                                                         |
+These transitions are common in video editing, and will look familiar to anyone who has watched TV in the past 20 years.
 
-If an effect has a transitions applied a green bar will appear for an in transitions and a red bar for an out transitions. If the in and out transitions overlap, the overlap area will appear yellow.
+| Transition | Description |
+|---|---|
+| Blend | Fills the model with random square blocks until it is full (or removes them on the way out). **Adjustment** sets the block size |
+| Blinds | Like turning the wand of vertical blinds. **Adjustment** sets how many blinds; **Reverse** sets the side they fill from |
+| Blobs | The effect appears or disappears as random rounded shapes |
+| Bow Tie | A wipe in a bow-tie shape. **Adjustment** sets the starting point (50 is the middle); **Reverse** flips the direction |
+| Circle Explode | Like Square Explode, but with a circular edge |
+| Circles | The effect appears or disappears through a grid of growing circles. **Adjustment** sets the grid size (2 to 8 circles across) |
+| Circular Swirl | The effect appears or disappears with a rotating swirl |
+| Clock | A clock hand sweeps around the centre of the model. **Adjustment** sets the start position; **Reverse** sweeps anticlockwise |
+| Dissolve | The effect appears or disappears by adding or removing random pixels |
+| Doorway | The effect starts or ends as a small box that grows or shrinks to fill the frame |
+| Fade | The effect fades in or out |
+| Fold | The effect folds onto itself like a piece of paper |
+| From Middle | A curtain that opens from (or, with **Reverse**, closes to) the middle. **Adjustment** changes the angle |
+| Pinwheel | Blades like a fan sweep the effect in or out. **Adjustment** sets the number of blades |
+| Shatter | The image breaks into shards that fly apart |
+| Slide Bars | 1-24 horizontal slices (set by **Adjustment**) fill in from opposite sides, interlacing until the model is full |
+| Slide Checks | A checkerboard mask whose squares fill in. **Adjustment** sets the size; **Reverse** sets the direction |
+| Square Explode | The effect is drawn from the middle outwards with square edges until the model is filled. **Reverse** starts from the outer edges |
+| Star | A wipe in a star shape. **Adjustment** sets the number of points (40 for a four-pointed star, 50 for five ...) |
+| Swap | The effect swings in or out in perspective, as if swapping places with the effect before it |
+| Wipe | A line crosses the model. **Adjustment** sets the direction: 0 from the top, 25 from the left, 50 from the bottom, 75 from the right |
+| Zoom | The effect starts large and shrinks into place |
+
+**Blur** is available on Blend, Blinds, Blobs, Circle Explode, Clock, From Middle, Slide Bars, Slide Checks, Square Explode and Wipe.
+
+An effect with an in transition shows a green bar on the grid, and one with an out transition a red bar. Where the two overlap the bar is yellow.
 
 ![](images/manual/image-1170.png)
-
-Many of the transitions support a Blur setting, which softens the edge of the transition as it wipes across the model so the change between effects is less abrupt.
-
-## Mix Slider
-
-This slider adjusts the level of each effect in the combined output of the effects. You can use this to just put a hint (or more) of one effect on another.
-
-![](images/manual/image-1150.png)
 
 ## Canvas
 
 ![](images/manual/image-411.png)
 
-Canvas Mode is a special render mode that only works with specific effects. The default render mode in xLights will draw the effects on a blank buffer for each layer. Canvas Mode allows an effect to draw on a previous layer without "blanking it" out. This is used by effects like the Warp and Kaleidoscope Effect that manipulate data from the underlying layers.
+Normally each layer is drawn on its own blank buffer. With **Canvas** ticked, the effect draws on top of the layers below instead of on a blank buffer, so it can work with what they produced. Effects such as Warp and Kaleidoscope use this to change the layers beneath them.
 
-### Canvas Layer
+### Canvas Layers
 
-This Dialog allows the user which layers to use when Canvas Mode is Enabled
+With Canvas ticked, click **Layers ...** to open **Choose canvas layers ...** and tick which layers (and, on a sequence with model blending, the **Model Blending** entry) are used as the canvas. Right-click the list for **Select All**, **Deselect All** and **Select Layers With Effects**.
 
-![](images/manual/image-259.png)
+<!-- SCREENSHOT: images/sequencer/canvas-layers-dialog.png — the Choose canvas layers ... dialog opened from Layers ... on a Warp effect on layer 1 of a four-layer model, with Layer 2 and Layer 3 ticked -->
 
-![](images/manual/image-522.png)
-
-<!-- manual-source: chapters/chapter-four-sequencer/layers/layer-blending.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/BlendingPanel.cpp, resources/effectmetadata/shared/Blending.json, src-ui-wx/sequencer/LayerSelectDialog.cpp, src-core/render/PixelBuffer.cpp); originally from manual chapters/chapter-four-sequencer/layers/layer-blending.md -->

@@ -4,121 +4,133 @@
 
 ## Layer Settings
 
-![](images/manual/image-936.png)
+The **Layer Settings** window controls the buffer the selected effect is drawn on: its layout, transformation, blur, sub-buffer and rotation/zoom. Open it with the Layer Settings button on the Windows toolbar, **View › Windows › Layer Settings**, or **Ctrl+F3**.
 
-The Layer Settings window can be opened by clicking on the Layer Settings icon from the toolbar, or via the View, Windows menu.
-
-![](images/manual/image-904.png)
-
-#### Reset panel when changing effects
-
-![](images/manual/image-1105.png)
-
-This will reset the Layer Setting back to default every time you select or create a new effect. Checked is the recommended setting for most users.
+It has a **Reset panel when changing effects** checkbox at the top (ticked by default, and recommended) which puts the panel back to its defaults each time you select or create an effect, and two tabs: **Buffer** and **Roto-Zoom**.
 
 ## Buffer
 
-![](images/manual/image-1123.png)
+![The Buffer tab of Layer Settings](images/sequencer/layer-settings-buffer.png)
 
-#### Render Style
+| Setting | Meaning |
+|---|---|
+| **Render Style** | How the model or group is laid out as a buffer (see below) |
+| **Buffer Stagger** | -100 to 0. Only for groups using *Horizontal Stack* or *Vertical Stack*: offsets each model in the stack to give a cascading look |
+| **Camera** | For *Per Preview* and *Per Model Per Preview*: *2D* (default) or a saved 3D viewpoint to project the model through |
+| **Transformation** | *None*, *Rotate CC 90*, *Rotate CW 90*, *Rotate 180*, *Flip Vertical*, *Flip Horizontal*, *Rotate CC 90 Flip Horizontal*, *Rotate CW 90 Flip Horizontal* |
+| **Blur** | 1-15 (1 = no blur), with a value curve button |
+| **Persistent** | Doesn't clear the buffer between frames |
+| Sub-buffer | The area of the buffer the effect uses |
 
-This attribute controls how the buffer is laid out for a model or model group when the effect is rendered. Every model has a ‘Default’ buffer which can be view by opening the model's node layout in the Layout Tab.
+### Render Style
+
+Every model has a *Default* buffer, which you can see in the model's node layout on the Layout tab. For arches, for example, the default buffer treats each arch as one line and stacks the arches on top of each other; for a star it is a square grid, so effects chase across the face of the star.
 
 ![Arch Model Render Styles](images/manual/image-953.png)
 
-For example, for Arches – the default buffer treats each arch as a single line and stacks the arches on top of eachother, for a Star model, the default is a square grid that cases effects to chase across the face of a star.
-
-Additional options are available to change the buffer representation for the model or group. The list of values that are selectable are dynamic depending on the type of model.
+The styles offered depend on the type of model.
 
 ![](images/manual/image-235.png)
 
-For model groups, additional buffer render styles are available. The list below discrips all model render styles.
+**Models** offer:
 
-| Render Style                | ​Description                                                                                                                             |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Default                     | Uses the Default buffer for a model or SubModel and Per Preview for a Model Group.                                                       |
-| Per Preview                 | This will render the way the model has been laid out in the preview.                                                                     |
-| Single Line                 | Places all the strings/stands end to end and renders the effect on the resulting one pixel high line.                                    |
-| As Pixel                    | Treats all the model nodes as one pixel.                                                                                                 |
-| Horizontal Stacked          | Places each Model next to each other horizontally in a single row that is aligned to the bottom                                          |
-| Vertically Stacked          | Places each Model on top of each other Vertically in a single column, aligned to the left side.                                          |
-| Horizontal Stacked - Scaled | Places each Model next to each other horizontally in a single row, scales each models buffer size to be the same.                        |
-| Vertically Stacked - Scaled | Places each Model on top of each other Vertically in a single column, scales each models buffer size to be the same.                     |
-| Horizontal Per Model        | Each Model's nodes are setup as a single row in the buffer horizontally and then each model is stacked vertically.                       |
-| Vertical Per Model          | Each Model's nodes are setup as a single column in the buffer vertically and then each model is place horizontally next to each other.   |
-| Horizontal Per Model/Strand | Each Model's strands are setup as a single row in the buffer horizontally and then each model is stacked vertically.                     |
-| Vertical Per Model/Strand   | Each Model's strands are setup as a single column in the buffer vertically and then each model is place horizontally next to each other. |
-| Overlay - Centered          | Model are "set" on top of each other and the buffers are Centered                                                                        |
-| Overlay - Scaled            | Model are "set' on top of each other and the buffer sizes are scaled to be the same.                                                     |
-| Single Line as a Pixel      | Each Model is represented as a single Pixel and placed in a single line.                                                                 |
-| Per Model Default           | Render the Effects on Each Individual Model using the model's default buffer                                                             |
-| Per Model Per Preview       | Render the Effects on Each Individual Model using Per Preview                                                                            |
-| Per Model Single Line       | Render the Effects on Each Individual Model using Single Line                                                                            |
+| Render Style | Description |
+|---|---|
+| **Default** | The model's own buffer (or, for a group, the group's **Default Layout Mode**) |
+| **Per Preview** | Renders the way the model is laid out in the preview |
+| **Single Line** | All the strings end to end on a one-pixel-high line |
+| **As Pixel** | The whole model as one pixel |
 
-#### Camera
+Some models add their own: Stars have *Layer Star*, Poly Lines have *Line Segments*, and Custom and Cube models have stacked, overlaid and per-side styles (for example *Stacked X Horizontally*, *Overlaid Z*, *Unique X and Y X*, *Front Side*).
 
-When using the "Per Preview" render style, this dropdown allows the user to select which viewpoint to use. 2D is the default.
+**Model groups** offer the model styles plus:
 
-![](images/manual/image-158.png)
+| Render Style | Description |
+|---|---|
+| **Horizontal Stack** | Places each model next to the others in a single row, aligned to the bottom |
+| **Vertical Stack** | Places each model on top of the others in a single column, aligned to the left |
+| **Horizontal Stack - Scaled** / **Vertical Stack - Scaled** | As above, with every model's buffer scaled to the same size |
+| **Horizontal Per Model** | Each model's nodes form one row, and the models are stacked vertically |
+| **Vertical Per Model** | Each model's nodes form one column, and the models are placed side by side |
+| **Horizontal Per Model/Strand** | Each strand of each model forms one row |
+| **Vertical Per Model/Strand** | Each strand of each model forms one column |
+| **Overlay - Centered** | The models are laid on top of each other, centred |
+| **Overlay - Scaled** | The models are laid on top of each other, scaled to the same size |
+| **Single Line Model As A Pixel** | Each model is one pixel, placed in a single line |
+| **Default Model As A Pixel** | Each model is one pixel, placed where the model is in the preview |
+| **Per Model Default** | Renders the effect separately on each model, using each model's Default buffer |
+| **Per Model Per Preview** | Renders separately on each model using Per Preview |
+| **Per Model Single Line** | Renders separately on each model using Single Line |
+| **Per Model Default Deep** | Like Per Model Default, but also goes inside groups within the group, so every individual model gets its own copy |
+| **Per Model Vertical Per Strand** / **Per Model Horizontal Per Strand** | Renders separately on each model, one column or row per strand |
 
-#### Transformation
+> [!TIP]
+> A group whose **Default Layout Mode** is *Per Model Default* renders effects using the *Default* style per model automatically. See [Model Groups](Model-Groups#default-layout-mode).
 
-The transformation attributes can be used to rotate the effect clockwise, counter clockwise (90 or 180 degrees) or to flip it either horizontally or vertically.
+### Transformation
+
+Rotates the effect 90 degrees either way or 180 degrees, or flips it horizontally or vertically.
 
 ![](images/manual/image-461.png)
 
 > [!NOTE]
-> While some effects have settings to do similar things this is now the standard way to flip or rotate an effect.
+> Some effects have their own settings to do similar things, but this is the standard way to flip or rotate an effect.
 
-#### Blur
+### Blur
 
-This attribute will cause the effect to ‘blur’ i.e. the colors become less distinct (hazy) and the edges of two colors will fade into each other i.e. will not have sharp edges. The level of haziness can be increased from 0 onwards using the slider or adjusted using the Value Curve functionality by clicking on the Value Curve icon.
+Blur makes the colours less distinct, so edges between colours fade into each other. Increase it with the slider, or use a value curve.
 
 ![](images/manual/image-1050.png)
 
-#### Sub Buffer Selection
+### Sub-Buffer
 
-The Sub Buffer selection can be used to limit the area that an effect is active. This basically redefines the size of the model/group (on a per effect basis). This option is different than masking, because the entire effect is rendered based on this new model size, whereas a mask covers up what you specify.
+The sub-buffer limits the area of the model or group that the effect uses. This is different from masking: the whole effect is rendered into the smaller area, rather than part of it being covered up.
 
-![](images/manual/image-613.png)
+![The sub-buffer right-click menu](images/sequencer/sub-buffer-menu.png)
 
-So if you only want the effect to be on the top half of the model or group, bring the bottom part of the dotted yellow line to the middle of the black box. The ‘handles’ of the yellow grid are in the corners. Double Clicking will reset the defaults to the full size.
+Drag the corner handles of the yellow dotted rectangle to change the area; for example, drag the bottom edge up to the middle to use only the top half. Double-click to go back to the full size. When a value curve is in use the handles turn red.
 
-> [!TIP]
-> If you right click on the black box you can access and select some of the common buffer settings. ‘Full Buffer’ will reset to the full size. The "Edit" option allows the user to manually input the X/Y locations and use value curves.
+Right-click the box for:
 
-As an example, drop the Fire effect on a Model Group covering your ‘whole house’.
+| Item | What it does |
+|---|---|
+| **Full Buffer** | The whole buffer |
+| **Halves** | **Left Half**, **Right Half**, **Top Half**, **Bottom Half** |
+| **Thirds** | **Left Third**, **Middle Third**, **Right Third**, **Top Third**, **Center Third**, **Bottom Third** |
+| **Quarters** | **Top Left**, **Top Right**, **Bottom Left**, **Bottom Right** |
+| **Oversize** | Makes the buffer three times the size of the model (from -100% to 200%), so only the middle of the effect shows |
+| **Edit** | Opens **Buffer Size** to type **Top**, **Left**, **Bottom**, **Right**, **X Center** and **Y Center**, each with a value curve, and to save or delete buffer presets |
+| **Apply to selected effects** | Copies this sub-buffer to all the selected effects |
 
-Then adjust the yellow dotted lines of the box inwards and look at the effect it has on your house preview. You can limit the effect to say the left side of your house, with another similar one of a different color on the right side of the house applied on another layer.
+For example, drop a Fire effect on a whole-house group and pull the box in to the left side: the fire burns only on the left of the house. Another Fire, in a different colour, on another layer can cover the right side.
 
-> [!NOTE]
-> The Sub-Buffer area selection also supports Value Curves. The bounding box handles will appear Red when a value curve is in use.
+### Persistent
 
-#### Persistent
-
-The Persistent option when enabled does not clear the display buffer before rendering each frame. The result is the preview frame remains until overwritten by a subsequent frame. For example, drop the balls or fan effect on a model, select the blending to “Effect 1”, then toggle Persistent on/off. You will see a huge difference. Doing the same for a “Chase” effect also results in a very different look.
+With **Persistent** ticked, the buffer is not cleared before each frame, so each frame is drawn on top of the last until overwritten. Drop a Balls or Fan effect on a model, set the blend mode to *Effect 1* and toggle Persistent to see the difference. A Chase looks very different too.
 
 ![](images/manual/image-558.png)
 
-The term came from high persistence scopes where each trace just kept layering on top of previous traces.
+The name comes from high-persistence oscilloscopes, where each trace stays on top of the earlier ones.
 
 ## Roto-Zoom
 
-The Roto-Zoom functionality enables the effect to be Rotated as well as have aspects of the effect Zoomed.
+Roto-Zoom rotates the effect in 3D and zooms it.
 
-![](images/manual/image-254.png)
+![The Roto-Zoom tab of Layer Settings](images/sequencer/layer-settings-rotozoom.png)
 
-The Preset defines the type of rotation to be applied to the effect. The effect can be continuously rotated clockwise or counterclockwise, made to explode outwards , implode inwards , shake etc.
-
-The Rotation attribute changes the orientation of the effect. The attribute cannot be used if a Rotation Preset has been selected.
-
-The Pivot Point attributes work if the Rotation attribute has been used by moving the point at which the effect rotates along the other axes.
-
-The Zoom attribute increases the size of the effect - for a Text effect - the text will be made larger. The Zoom quality increase or decreases the pixels when the zoom attribute is used. These two attributes cannot be used if a Zoom (i.e. explode or implode ) Preset has been selected.
-
-Application Order specifies which order to apply the rotation in.
+| Setting | Meaning |
+|---|---|
+| **Preset** | Fills in the settings below for a common movement: *None - Reset*, *1 Rev CW*, *1 Rev CCW*, *Explode*, *Collapse*, *Explode + Spin CW*, *Shake*, *Spin CW Accelerate*. The dropdown goes back to blank afterwards |
+| **Z Rotation** | Rotation in the plane of the model, 0-100 (100 is a full turn). Value curve available |
+| **Z Rotations** | Number of full turns over the effect, 0-20. Value curve available |
+| **Z Pivot Point X** / **Z Pivot Point Y** | The point the Z rotation turns around, as a percentage of the buffer (default 50, the centre). Value curves available |
+| **Zoom** | 0-3.0x (default 1.0). Value curve available |
+| **Zoom Quality** | 1-10 (default 1). Higher values sample more points, giving a smoother zoom at the cost of render time |
+| **X Rotation** / **Y Rotation** | Tilts the effect around the X or Y axis, 0-360 degrees. Value curves available |
+| **X Pivot Point** / **Y Pivot Point** | Where the X or Y rotation pivots (default 50). Value curves available |
+| **Application Order** | The order the X, Y and Z rotations are applied: *X-Y-Z* (default), *X-Z-Y*, *Y-X-Z*, *Y-Z-X*, *Z-X-Y*, *Z-Y-X* |
 
 > [!TIP]
-> Select the Preset of ‘None - Reset’ to reset the settings before trying another combination or if the rotation / zoom settings appear to be different to what is expected.
+> Choose the *None - Reset* preset to clear the Roto-Zoom settings before trying another combination, or when the rotation or zoom doesn't behave as you expect.
 
-<!-- manual-source: chapters/chapter-four-sequencer/layers/layer-settings.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/BufferPanel.cpp, src-ui-wx/sequencer/SubBufferPanel.cpp, src-ui-wx/sequencer/BufferSizeDialog.cpp, resources/effectmetadata/shared/Buffer.json, src-core/models/Model.cpp, src-core/models/ModelGroup.cpp, src-core/render/PixelBuffer.cpp); originally from manual chapters/chapter-four-sequencer/layers/layer-settings.md -->

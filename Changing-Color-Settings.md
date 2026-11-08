@@ -4,125 +4,109 @@
 
 ## Changing Color Settings
 
-From the Color window, you can change the Colors that apply to the effect, as well as the Sparkles, Brightness and Contrast values. How effects use the colors is defined by the effect. Some support just one, some support up to 8.
+The **Color** window sets the colours an effect uses, plus its sparkles, brightness, contrast and colour adjustments. How an effect uses the palette is up to the effect: some use one colour, some use all eight.
 
-![](images/manual/image-854.png)
+Open or close the window with the **Effect Colors** button on the Windows toolbar, **View › Windows › Colors**, or **Ctrl+F2**.
 
-The 'Update' button will apply the current colors palettes to all the selected effects.
+![The Color window](images/sequencer/color-panel.png)
 
-![](images/manual/image-833.png)
+| Control | Meaning |
+|---|---|
+| **Reset panel when changing effects** | When ticked (the default), the panel goes back to its defaults each time you select or create an effect |
+| Palette | Eight colour buttons. Tick a colour's checkbox to use it in the effect |
+| Reverse / shift buttons | The three small buttons to the right of the palette reverse the order of the colours or shift them one place left or right |
+| Palette dropdown | Saved palettes to choose from |
+| **☰** (palette menu) | See [Color Palettes](#color-palettes) |
+| **Chroma Key** | Slider (1-255), colour and checkbox. When ticked, pixels close to the chosen colour become transparent, so the layer below shows through; the slider sets how close |
+| **Sparkles** | Adds random white (or the colour you pick) sparkles, 0-200. Has a value curve button |
+| **Sparkles reflect music** | The sparkles increase from the slider value with the loudness of the music |
+| **Brightness** | 0-400%, default 100. Has a value curve button |
+| **Contrast** | -100 to 100, default 0 |
+| **Brightness Level** | Evens out brightness between colours: a pixel with two channels lit is halved and one with all three lit is cut to a third, so mixed colours are no brighter than pure red, green or blue |
+| **Adjustment › Hue** | Shifts the hue of the whole effect, -100 to 100 (wraps around). Has a value curve button |
+| **Adjustment › Saturation** | Raises or lowers the saturation, -100 to 100. Has a value curve button |
+| **Adjustment › Value** | Raises or lowers the lightness, -100 to 100. Has a value curve button |
 
-Use the Sparkles slider to increase the sparkles for the effect. If the Sparkles reflect music option is selected, then the sparkles will increase from the selected value based on the intensity of the music. The Sparkles color can be changed with the color picker on the right side.
-
-![](images/manual/image-241.png)
-
-Use the Brightness slider to increase or decrease the brightness of the effect.
-
-![](images/manual/image-89.png)
-
-You can open/close the Color Window by Clicking on the Effect Colors icon in the toolbar.
-
-![](images/manual/image-903.png)
+Under each colour is a padlock: a locked colour is not changed by randomizing or **Create Random Effects**.
 
 > [!TIP]
-> If this window is not open, select and open the Window from the Views, Window menu. You can save all your window positions as a “Perspective” for easy recall.
+> **Preferences › View › Color Palette Size** can make the colour buttons *Large*.
 
 ## Changing Colors
 
-To change the colors used by an effect, select the effect, and double click the color that needs to be modified.
+Select the effect and click the colour button you want to change. The colour picker opens. While it is open the button and the effect preview follow the colour you are choosing; **Cancel** puts the original colour back.
 
-![](images/manual/image-773.png)
+<!-- SCREENSHOT: images/sequencer/colour-picker-custom.png — the custom colour picker (Preferences > Other > Use custom color picker ticked) opened from a palette button, showing the HSV disc, brightness slider, named colour swatches, recent colours and hex entry -->
 
-The Color Manager Dialog allows the use to then select a different color.
+By default this is the system colour dialog. Tick **Use custom color picker** in **Preferences › Other** for xLights' own picker, with an HSV colour disc, a brightness slider, CSS named-colour swatches, recent colours (no duplicates) and hex entry. Its **System Picker...** button opens the system dialog instead, and **Reset to Default** and **Randomize** are also available.
 
-![](images/manual/image-145.png)
+You can also drag a colour from the **Color Dropper** window (**View › Windows › Color Dropper**) onto a palette button.
 
-The user can create custom colors by clicking "Define Custom Colors" and manually adjusting the RGB color settings.
-
-![](images/manual/image-402.png)
-
-For any effect, you can change the initial colors selected for the effect by selecting a different color or colors from the Color Window. You can use the Control key and select multiple effects.
-
-Once you select all the effects and change the color , hit the 'Update' button in the color panel. It will modify just the colors for all selected effects.
-
-> [!TIP]
-> Clicking on the any of the color icons opens up a Palette window, where the standard colors can then be replaced with a new standard color or a custom color can be selected.
+To give several effects the same colours, select them (Ctrl+click or drag), set the palette, then use the **☰** menu: **Update Palette** or **Update Only Colors**. xLights asks you to confirm when more than one effect is selected (turn this off with **Hide Color Update Warning** in **Preferences › Effects Grid**).
 
 ## Color Palettes
 
-The Save button allows the user to save the current selected color for future use as a color palette. These color palette files are stored in the current show folder.
+The **☰** button next to the palette dropdown opens the palette menu.
 
-![](images/manual/image-868.png)
+| Item | What it does |
+|---|---|
+| **Update Palette** | Applies the whole palette, including which colours are ticked, to the selected effects |
+| **Update Only Colors** | Applies just the colours to the selected effects, leaving each effect's colour checkboxes as they were |
+| **Save Palette** | Saves the palette to the `Palettes` folder of the show folder (named `PAL001.xpalette`, `PAL002.xpalette` ...) |
+| **Save Palette As** | Saves the palette under a name you choose |
+| **Delete Palette** | Deletes the selected saved palette file |
+| **Import Palette** | Paste a list of 1-8 colours such as `#000000,#454545,#565657` |
+| **Generate Palette** | Asks an AI service to generate a palette. Only shown when an AI service for colour palettes (for example Claude/Anthropic, ChatGPT or Apple Intelligence) is set up in **Preferences › Services** |
 
-The Drop-Down allows the user to select the previously saved color palette stored in the show folder.
+![The palette menu in the Color window](images/sequencer/palette-menu.png)
 
-![](images/manual/image-490.png)
-
-The update button will save any pending changes to the currently selected color palette file. Delete will delete the selected color palette file. If the user hovers over the color palette, the file name will appear.
-
-![](images/manual/image-886.png)
+The dropdown lists palettes from the show folder, its `Palettes` folder and the palettes shipped with xLights. Pick one to load it into the palette buttons. Hover over a palette to see its file name.
 
 ## Color Curves
 
-This functionally enables a color to change within an effect duration I.E. where previously the same color value would have been displayed for a particular segment duration it can now be made to change within that segment duration.
+A colour curve lets a colour change during an effect instead of staying the same.
 
-As an example, drop a Bars effect against a model on the grid.
-
-After selecting the required colors (white, red and green in this example), right click on the first color .
-
-![](images/manual/image-458.png)
-
-The Color Curves window is displayed.
+Right-click a palette button to open the **Color Curve** dialog.
 
 ![](images/manual/base64eacafafa4c161559.png)
 
-The window representing the Color curve is black in color.
-
-Double click on the mark (which turns yellow to indicate it has been selected) and from the resulting Palette window select a color (White).
-
-Move the marker to the far left. Then click within the White Color curve window. This creates another mark , Double click on that mark and select Blue as a Color.
-
-You now have a color effect that starts White and Turns blue over the duration of the effect.
+- Click in the curve to add a point, double-click a point to choose its colour, and drag points to move where the colour changes.
+- **Blend Mode** is *None* (sharp change), *Gradient* or *Random*.
+- **Flip Colours** reverses the curve.
+- **Export** saves the curve as an `.xcc` file; **Load** reads one back. Saved curves are shown below the blend mode; click one to use it.
 
 ![](images/manual/base64e91d72d6a28f41d0.png)
 
-You can adjust the markers to control where the color changes.
+For example, drop a Bars effect, right-click the first colour, set the first point to white and add a point at the far end set to blue: the colour starts white and turns blue over the effect.
 
-You can have up to 40 different color changes.
-
-The Blend Mode can be set to Gradient or None (sharp change).
-
-For effects that have the Platte color option (such as the Butterfly), the Palette must be selected for the colors to come into play.
+The palette colour must be ticked for the curve to be used.
 
 ![](images/manual/base64ad69768227d7616f.png)
 
-You can select any one of the color curves present just below the Blend Mode attribute by clicking on it.
-
-The color curve values will be copied into the window just above and you can then use the markers to adjust the color.
-
-To can export a color curve by clicking on the Export button. You will be prompted to specify a name for the Color curve and a .xcc file of the specified name will be created in the location specified.
-
-Similarly you can load a previously exported color curve file by clicking on the load button and then navigating to the location of a .xcc file and selecting it.
-
 ### Types of Color Curves
 
-Color curves can be timed based or spatial based. A timed based color curve will change color over the duration of the effect, while a spatial color curve will change over the models X/Y location. A spatial color curve has direction. The icon below the color specified what type of color curve is selected. Click the icon to change the color curve type. A clock is a time based and an arrow is used for a spatial color curve. The Direction of the arrow represents the direction of the spatial color curve.
+The small button under a colour-curve palette button sets how the curve is applied. Click it to step through the types the effect supports:
+
+| Type | Meaning |
+|---|---|
+| Time (clock icon) | The colour changes over the duration of the effect |
+| Left, Right, Up, Down (arrow icons) | The colour changes across the model in that direction |
+| Radial In, Radial Out | The colour changes from the centre outwards or inwards |
+| Clockwise, Counter-Clockwise | The colour changes around the centre |
 
 ![](images/manual/image-726.png)
 
-This functionality works on most effects but not all. For example – it is not applicable to effects such as DMX, Faces, Fire, Glediator, Pictures, State and Video.
+Colour curves work with most effects but not all - for example DMX, Faces, Fire, Glediator, Pictures, State and Video ignore them.
 
 ## Single Channel Colors
 
-Single Channel colors react only to the color that they are defined as. If you define them as single color blue then it will only react to the blue channel. You can set any color and it will route the blue portion of that color to that model.
+Single channel models react only to the colour they are defined as. A single colour blue model only uses the blue part of whatever colour it is sent.
 
-If you send White (R=255, G=255 B=255), to a single color blue model then it will turn fully blue. If you send blue it will turn fully blue. If you send red or green it won't turn on at all. If you send pink which is R=255, G=0, B=128 you will get a half brightness blue.
+Send white (R=255, G=255, B=255) to a single colour blue model and it is fully on. Send blue and it is fully on. Send red or green and it stays off. Send pink (R=255, G=0, B=128) and it lights at half brightness.
 
-You can therefore include those single color models inside a group and they will react to the colors dropped on the group. Any of the "blue" components of the RGB values assigned to that model will cause it to fire at the associated brightness of the component.
-
-The strings will light up with the intensity of the color for each channel. So if you send Purple R=128, G=0, B=128), that will light up all the Red and Blue strings but only about 50% intensity.
+So single colour models can sit in a group with RGB models and react to the colours dropped on the group. In the same way, RGB strings light each channel at the strength of that part of the colour: purple (R=128, G=0, B=128) lights the red and blue at about 50%.
 
 > [!TIP]
-> If you just want a string to turn on full brightness without worrying about it then use White.
+> If you just want a string to turn on at full brightness, use white.
 
-<!-- manual-source: chapters/chapter-four-sequencer/changing-an-effect/changing-color-settings.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/color/ColorPanel.cpp, src-ui-wx/color/wxColorCurveButton.cpp, src-ui-wx/color/ColorCurveDialog.cpp, src-ui-wx/color/xlColourData.cpp, src-ui-wx/color/xlColourPickerDialog.cpp, resources/effectmetadata/shared/Color.json, src-core/render/ColorCurve.h, src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/preferences/ViewSettingsPanel.cpp); originally from manual chapters/chapter-four-sequencer/changing-an-effect/changing-color-settings.md -->

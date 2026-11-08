@@ -4,68 +4,101 @@
 
 ## Models
 
-![](images/manual/image-624.png)
+Each model or model group in the current [view](Sequencer-Tab-Views) has a row in the sequencer, with its name in the row headings on the left. This page covers what you can do from a model's row heading. For layers, see [Layers](Sequencer-Tab-Layers).
 
-### Play
+<!-- SCREENSHOT: images/sequencer/model-row-headings.png — the left-hand row headings of the sequencer showing a model group (with its group symbol) expanded to show its models, one model expanded to show its submodels and strands, and one strand expanded to show nodes -->
 
-If the Model Preview window is open, you can play the model effects in the window by right clicking to the left of the sequencer grid and selecting Play Model. The sequencer will start playing and the effects in this window will focus on the selected window.
+### Groups, Submodels, Strands and Nodes
 
-You can also achieve the same result by clicking on an effect against the model in the grid and then selecting Play.
+Model groups have a symbol after their name so you can tell them from models.
 
-### Export Model / Render and Export
+| Action | Result |
+|---|---|
+| Double-click a group's row heading | Shows or hides the models in the group (same as **Toggle Models**) |
+| Double-click a model's row heading | Shows or hides its submodels (and its strands too if any strand has effects) |
+| **Shift**+double-click a model's row heading | Shows or hides its submodels and strands (same as **Toggle Strands (Shift+DblClick)**) |
+| **Toggle Nodes** on a strand's menu | Shows or hides the individual nodes of the strand |
+| Drag a row heading up or down | Moves the row to a new place in the current view |
+| Drag the right edge of the row headings | Makes the row headings wider or narrower |
 
-This function is used if you wish to export effects from your model to another sequencer, such as LOR, LSP, Vixen, HLS. It can also be used to export an eseq (effect sequence) to the Raspberry Pi Falcon Player (FPP). Effect files are .fseq format files with an .eseq extension. These special sequence files contain only the channels for a specific effect and always start at channel 1 in the sequence file. The actual starting channel offset for the Effect is specified when you run it or configure the Effect in an Event on the FPP.
-
-> [!TIP]
-> Eseq (effect sequences) can be played on the FPP any time while a main fseq sequence is running and you can have as many effect sequences running as you want on different elements of your display. If you create an fseq called ‘background.eseq’ and upload to the FPP, it will execute as soon as the FPP has started i.e no definition is required on the FPP.
-
-Right click to the left of the sequencer grid and select Export Model or Render and Export Model.
-
-‘Render and Export’ renders the model to a clean buffer and thus would ONLY contain the data from the effects on that model.
-
-‘Export Model’ could include data from other sources that may affect the model such as data layers, model groups, overlapping models.
-
-You will then be presented with a window where you can select the target sequencer type and the filename to be created. Press OK when done.
-
-![](images/manual/base64f1483e644bc504f7.png)
-
-Status messages will be displayed on the last line of your sequencer as the model is exported. The file will be created in your show directory.
+Showing nodes is useful to see exactly how an effect has rendered down to each pixel.
 
 > [!TIP]
-> You can use this functionality to export a models effects to the Falcon Player and then use the effect to run a continuous background sequence such as a “Tune to” sign, independently of sequences running in via the fseq file.
-
-### Model Export as Video
-
-You can export your effects as a video avi file. It is limited to matrices, trees and custom models. It generates a low res video which can be used in the video effect or in other sequencers. Right click against the Model name on the sequencer grid, select Export Sequence and then select either Compressed video or Uncompressed video. Enter the filename and press Ok. The avi file will be created in your show directory.
-
-![](images/manual/base644deef9fce5a1ae6d.png)
-
-### Toggle Strands and Nodes
-
-From the sequencer grid view, right click on a model name, and click on the Toggle Strands option, to display all strands for the model.
-
-![](images/manual/pasted-image-0-19.png)
+> If a model has submodels they are listed above its strands. Drop effects on a submodel row to affect only that part of the model.
 
 > [!TIP]
-> You can also Shift+double-click a model row to expand or collapse its strands. When expanding a model you can use the right-click menu to hide any unused submodels so only the ones with effects are shown.
+> Dropping an effect on a model group gives a different result from dropping it on each model in the group: on the group the effect is rendered across the group's whole buffer and then mapped onto the models. Some effects work better at group level than others; see [Model Groups](Model-Groups).
 
-With the strands view open (i.e. displayed), right click on a strand to either toggle the strands closed or to Toggle Nodes and display the nodes for a strand.
+### Row Heading Menu
 
-This is often useful to see how a particular effect has been rendered down to the node level.
+Right-click a model's row heading to open its menu. The first part acts on the row and its layers:
+
+| Item | What it does |
+|---|---|
+| **Insert Layer Above** / **Insert Layer Below** / **Insert Multiple Layers Below** | Adds layers (see [Layers](Sequencer-Tab-Layers)) |
+| **Delete Layer** / **Delete Multiple Layers** / **Delete Unused Layers** | Removes layers. Shown when the model has more than one layer |
+| **Edit Layer Name** | Names the layer |
+| **Show All Timing Tracks** | Shows timing tracks that have been hidden. Only shown when one is hidden |
+| **Hide Unused Submodels** / **Show All Submodels** | When a model is expanded, hides submodels that have no effects, or shows them all again. The choice is remembered |
+| **Toggle Strands (Shift+DblClick)** / **Toggle Models** | Shows or hides strands (models) or the models in a group |
+| **Toggle Nodes** | On a strand: shows or hides its nodes |
+| **Show All Effects** | Expands every model whose submodels, strands or nodes have effects |
+| **Collapse All Models** | Collapses every expanded model |
+| **Collapse All Layers** | Collapses the layers of every model and timing track |
+| **Convert To Effect** | Turns the row's rendered data (for example from a data layer) into effects |
+| **Promote Node Effects** | Replaces matching effects on every node or strand with one effect on the strand or model |
+| **Model** › | Actions for the whole model (below) |
+| **Row** › | Actions for just this row/layer (below) |
+| **Edit Display Elements** | Opens the [Display Elements](Sequencer-Tab-Views) window |
+
+### Model and Row Submenus
+
+| Item | Model › | Row › |
+|---|---|---|
+| **Enable Render** / **Disable Render** | Turns rendering of the model on or off. A disabled model keeps its effects but outputs nothing | |
+| **Enable Render On All Models** | Re-enables every disabled model. Shown when any model is disabled | |
+| **Play** | Plays the sequence with the [model preview](Sequencer-Tab-Windows) following this model | |
+| **Export** / **Render and Export** | Exports the model's effects (see below) | |
+| **Export Selected Model Effects** / **Render and Export Selected Model Effects** | Exports only the time span of the selected effects | |
+| **Select Effects** | Selects all the model's effects | Selects the row's effects |
+| **Select Effects incl SubModels** | Also selects effects on submodels and strands | |
+| **Cut Effects** / **Copy Effects** / **Paste Effects** | Cut, copy or paste every effect on the model | The same, for the row |
+| **Copy Effects incl SubModels** | Copies the model's effects including submodels and strands | |
+| **Copy Layers/SubModels to Models** | Copies this model's layers and submodel effects onto other models you tick in a **Choose Model(s)** list | |
+| **Delete Effects** | Deletes every effect on the model | Deletes the row's effects |
+| **Delete SubModel Effects** / **Delete Strand Effects** / **Delete Node Effects** | Deletes effects at that level only | |
+| **Create Timing From Effects** | | Creates a timing track with a mark for each effect on the row |
+| **Convert Effects to 'Per Model'** | On a group: changes the effects to a Per Model render style | The same, for the row |
+
+The export items are disabled for model groups.
+
+### Exporting a Model
+
+Use **Model › Export** or **Model › Render and Export** to send a model's effects to another sequencer, to a video, or to the Falcon Player (FPP).
+
+- **Render and Export** renders the model into a clean buffer, so the file holds *only* the data from the model's own effects.
+- **Export** uses the data the model shows in the sequence, which can include output from groups, overlapping models and data layers.
+
+In the **Export Sequence** dialog, under **Select export format:**, choose:
+
+| Format | Use |
+|---|---|
+| **Lcb, LOR Clipboard \*.lcb** / **Lcb, LOR S5 Clipboard \*.lcb** | Paste into Light-O-Rama |
+| **Vir, Vixen Routine file. \*.vir** | Vixen |
+| **LSP, Light Show Pro** | Light Show Pro |
+| **HLS, Hinkle Lighte Sequencer \*.hlsnc** | HLS |
+| **Compressed Video, \*.mp4**, **High Quality Compressed Video, \*.mp4**, **HD ProRes Video, \*.mov**, **Uncompressed Video, \*.avi** (not on macOS), **ProRes 4444 Video, \*.mov**, **Lossless RGB Video, \*.mov** | A video of the model, for the Video effect or other software |
+| **Minleon Network Effects Controller, \*.bin** | Minleon NEC |
+| **GIF Image, \*.gif** | An animated GIF of the model |
+| **FPP Sub sequence. \*.eseq** / **FPP Compressed Sub sequence. \*.eseq** | An effect sequence for FPP |
+
+Click **Next** and choose where to save the file. Progress is shown in the status bar.
+
+<!-- SCREENSHOT: images/sequencer/export-model-dialog.png — the Export Sequence dialog opened from Model > Render and Export on a matrix model, with the "Select export format:" list showing and "FPP Sub sequence. *.eseq" selected -->
+
+An `.eseq` file is an FSEQ file holding only the model's channels, starting at channel 1. You set the real start channel when you run the effect on FPP, or in an FPP command or playlist.
 
 > [!TIP]
-> Dropping an effect on a Model group will give different results than dropping the same model on all elements of the group (because in the former case the canvas is treated as a whole matrix and then the effect is applied to the models within it). Some effects work at the Group level better than others.
+> Effect sequences can play on FPP at any time, alongside the main sequence, and you can run as many as you like on different parts of your display. This is handy for a continuous background effect such as a "Tune to" sign.
 
-> [!TIP]
-> If a model has sub-models they will be listed above the strand names. You then can use these to define an effect applied only to the sub-model.
-
-On the left column of the sequencer tab, Model Groups have a symbol after the name that distinguishes them from Models.
-
-![](images/manual/base64480bd533022123b4.png)
-
-![](images/manual/base648764bf7cac98f365.png)
-
-> [!TIP]
-> When on the sequencer tab, If you right click on a Model group, the window will display a ‘Toggle Models’ option which will display all the models under the Model group (or hide them if you select the option again). You can also double click on the Model Group to obtain the same results.
-
-<!-- manual-source: chapters/chapter-four-sequencer/models.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/RowHeading.cpp, EffectsGrid.cpp, tabSequencer.cpp, src-ui-wx/import_export/SeqExportDialog.cpp, src-ui-wx/render/RenderUI.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/models.md -->
