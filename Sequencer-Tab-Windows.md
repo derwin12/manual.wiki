@@ -24,8 +24,8 @@ Open or close a window from **View › Windows** (a check mark shows it is open;
 | **Color Dropper** | Alt+F11 | Colours used in the sequence, to drag onto palette buttons |
 | **Effect Assist** | Ctrl+F8 | Extra editing help for some effects (for example the [Pixel Editor](Pixel-Editor) used by the Pictures effect) |
 | **Effect Presets** | Ctrl+F10 | See [Effect Presets](Effect-Presets) |
-| **Select Effect** | | Find and select effects by type, render style, model, time and colour |
-| **Search Effects** | Ctrl+F11 | Search the sequence's effects |
+| **Select Effect** | Ctrl+F11 | Find and select effects by type, render style, model, time and colour |
+| **Search Effects** | | Search the sequence's effects |
 | **Video Preview** | | Plays the sequence's video, if it has one |
 | **Jukebox** | Ctrl+Alt+F8 | Numbered buttons linked to effects, to select and play them |
 | **Find Effect Data** | | Lists the effects found by **Find Possible Source Effects** (right-click a node row in the grid); click one to go to it, switching to the Master View if needed |

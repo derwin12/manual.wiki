@@ -82,7 +82,7 @@ Key bindings are saved in `xlights_keybindings.xml`. A copy is kept both in your
 | **Ctrl+Alt+F8** | Jukebox |
 | **Ctrl+F9** | Effect Dropper |
 | **Ctrl+F10** | Effect Presets |
-| **Ctrl+F11** | Select Effects (effect search) |
+| **Ctrl+F11** | Select Effect window |
 | **Ctrl+F12** | Perspectives |
 | **Alt+F11** | Color Dropper |
 | **Alt+F12** | Value Curves |

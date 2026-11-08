@@ -1,92 +1,180 @@
 # Configure Matrix Panels
 
-## Configure P10 Matrix Panels
+[Home](Home) › **Configure Matrix Panels**
 
-In this example, the setup consists of 8 P10 panels (4H x 2 W) driven via a Beagle Black Bone (BBB) with an octoscroller running the Falcon Player (referred to as the FPBBB). This process should be the same for Raspberry Pi's running FPP with a Pi Hat or Colorlight Card.
+This tutorial sets up a matrix of P10 (or P5, P4...) HUB75 LED panels driven by the Falcon Player (FPP).
+In the example, 8 P10 panels (2 wide x 4 high) are driven by a BeagleBone Black (BBB) with an
+Octoscroller cape running FPP. The process is the same for a Raspberry Pi running FPP with a panel hat,
+or for ColorLight receiver cards driven by FPP.
 
-First Add a New Ethernet Controller to the Controller Tab. It is recommended to use a DDP Protocol for FPP based P10/P5 panels. An E131 Protocol can also be used but for this guide DDP was selected.
+The steps are:
 
-![](images/manual/image-835.png)
-
-![](images/manual/image-106.png)
-
-Set the Name to FPPBB. Set the IP Address of the device IP(192.168.5.200 in this example). The Id is a unique controller ID for xLights to use, this Id must be different for each out. The default Id of 1 is okay for this example. The number of channels is the total number of channels for the P10 matrix. To calculate this number channels, multiple the number of channels per LED(3 in most cases) by the number of LEDs per panel(512 for P10's) and then multiple that result by the number of Panels(eight in this example). The final values is the total channel for the Matrix.
-
-$$
-Channels Per LED  * LED Per Panel * NumberOfPanel  = Channel Count
-$$
-
-For this example, the total number of channels is: 3 x 512 x 8 = 12288 channels.
-
-![](images/manual/image-356.png)
-
-Set the Description Field To 'P10Matrix' and set the Vendor to 'FPP' and the Controller Type to 'PiHat'. The Description . Enable the 'Auto Upload Configuration' setting.
-
-Click 'Save' when complete.
-
-![](images/manual/image-348.png)
-
-Next, Define a model ‘P10Matrix’ for in the Layout Tab
-
-![Layout Tab](images/manual/image-1099.png)
-
-First Select the 'Matrix' model icon in the Model Toolbar.
-
-![Matrix Model](images/manual/image-396.png)
-
-Click the Left Mouse Button Down then Drag the Pointer to the Right, and Release.
-
-![](images/manual/image-392.png)
-
-Next, define the model settings. Set the model name to ‘P10Matrix’ (or any name of your choice) set it as a horizontal matrix.
-
-![](images/manual/image-112.png)
-
-Set ‘# Strings’ = 64 (corresponds to number of rows), ‘Nodes/String’ as 64 (corresponds to the columns) and ‘Strands /String’ = 1. 'Starting Location' = Top Left.
+1. Add the FPP controller in xLights.
+2. Set up the panel matrix on FPP's **LED Panels** page.
+3. Add a Matrix model in xLights and connect it to the controller's LED panel port.
+4. Upload the configuration to FPP.
 
 > [!NOTE]
-> A single 32 \* 16 P10 panel has 16 rows (height) and 32 columns (width). Right click on the image in your Layout and select Node Layout to view the node definition.
+> Since **xLights 2026.15** one FPP controller can drive several panel matrices at once (FPP allows up to 5),
+> each driven its own way - for example panels on a cape or hat and ColorLight receivers on the network.
+> The model's **Port** is the matrix number FPP shows on its LED Panels page.
 
-To set the Start Channel Click the Ellipsis(three periods) button in the Start Channel Box.
+## Add the Controller
 
-![](images/manual/image-924.png)
+On the **Layout** tab pick the **Controllers** page and choose **Add > Add E1.31/ArtNET/DDP**
+(see [Ethernet Controller](Ethernet-Controller)). DDP is recommended for FPP; E1.31 also works.
 
-Set the start Channel by Clicking the 'Controller' Option and selecting the Controller Name set earlier, from the drop-down list. Keep the 'Start Channel' set to 1.
+<!-- SCREENSHOT: images/reference/matrix-panels-add-controller.png — Layout > Controllers page with the Add menu open on "Add E1.31/ArtNET/DDP" -->
 
-![](images/manual/image-463.png)
+Set the controller properties (see [Controller Settings](Controllers-Settings)):
 
-The start channel should be set to '!P10Matrix:1' and xLights will automatically calculate the end channel.
+| Setting | Example | Notes |
+|---|---|---|
+| **Name** | `FPPBB` | Models refer to the controller by this name |
+| **Description** | `P10Matrix` | Your own notes |
+| **Vendor** | `FPP` | |
+| **Model/Category** | `Octoscroller` | Use `Pi Hat` for a Pi with a panel hat, or `LED Panels` for a Pi or BBB driving panels (including ColorLight). The models that support panel matrices are *LED Panels*, *Virtual Matrix*, *Pi4/Pi5 Virtual Matrix*, *Pi Hat* and *Octoscroller* |
+| **IP Address** | `192.168.5.200` | The FPP's address |
+| **Protocol** | `DDP` | |
+| **Auto Layout Models** | on | Start channels follow the controller ports |
+| **Auto Size** | on | The channel count is sized to fit the models |
+| **Auto Upload Configuration** | on (optional) | Uploads when **Output to Lights** is turned on |
 
-![](images/manual/image-420.png)
+<!-- SCREENSHOT: images/reference/matrix-panels-controller-properties.png — Controller Properties of an FPP / Octoscroller DDP controller named FPPBB, IP 192.168.5.200, Auto Layout and Auto Size ticked -->
 
-Click the 'Save' Button when done.
+With **Auto Size** off, set **Channels** by hand: channels per LED (3 for RGB) x LEDs per panel
+(512 for a 32x16 P10) x number of panels. For this example: 3 x 512 x 8 = **12288** channels.
 
-![](images/manual/image-354.png)
+## Set Up the Panels on FPP
 
-### Upload Config to FPP
+Open the FPP web page by entering its IP address in a browser (or select the controller on the **Controllers** page and click
+**Open**). These screenshots are of FPP's own web interface from an older FPP version, so
+your FPP may look different.
 
-Switch back to the Controller Tab. Highlight the 'FPPBB' controller and click 'Upload Output'. This will automatically set the Panel Start channel In FPP for you.
+![FPP main page](images/manual/image-503.png)
 
-![](images/manual/image-746.png)
+FPP must be able to accept the DDP data from xLights. On older FPP versions this meant **Bridge** mode;
+for the show you can also run FPP as a player or remote. No channel inputs need to be set up: DDP
+handles that.
 
-### BBB FPP definition
+Open **Input/Output Setup > Channel Outputs** and select the **LED Panels** tab.
 
-Open The Beaglebone controller web page by entering the IP address in your web browser of choose or by right-clicking on the DDP output and selecting 'Open Controller'.
+![Channel Outputs menu](images/manual/image-1189.png)
 
-![](images/manual/image-503.png)
+![LED Panel Output page](images/manual/image-274.png)
 
-Set the FPP controller to bridge mode for testing for now. When running your show you can use bridge mode or switch to FPP Remote Mode, both will work with the DDP setup. No channel inputs need to be setup the DDP protocol handle that for you.
+- Tick **Enable LED Panel Output**.
+- **Panel Layout (WxH)**: `2x4` in this example.
+- **Single Panel Size (WxH)**: the panel size and scan rate. Most indoor P10 panels are *32x16 1/8 Scan*.
+- **Model Start Corner**: must match **Starting Location** of the xLights model.
+- **Default Panel Color Order**: as the panel vendor recommends. Vendors differ, so you may have to try
+  the options until the colours are right.
+- **Brightness**: 10 is 100%, 1 is 10%.
+- **Connection**: how the panels are driven - a *Hat/Cap/Cape*, or *ColorLight* receiver cards.
+- Leave the other settings at their defaults. **Start Channel** is filled in by xLights when you upload.
 
-Click the 'Input/Output Setup' Menu Banner and Select the 'Channel Outputs' Option
+The **LED Panel Layout** grid is seen from the **front** of the panels. The arrows show the up/down
+direction of the arrows printed on the back of each panel. *O-1*, *O-2*... are the outputs of the
+Octoscroller; *P-1*, *P-2*... is the panel's position on that output (the first panel plugged into an
+output is P-1, the next P-2, and so on).
 
-![](images/manual/image-1189.png)
+![Octoscroller outputs](images/manual/image-1015.png)
 
-On the LED Panel page, Check the Enable LED Panel Output Option. The panel layout is 2 x 4. The Start channel should automatically been updated by the Upload To Controller Option used earlier. Make sure this matches the model definition in xLights. 'Single Panel Size' sets the Panel Size and Scan Rate. For most indoor P10 panels this is '32x16 1/8 Scan'. The channel count is automatically is calculated. This should also match the model in xLights. The 'Model Start Corner' should be the same as the 'Starting Location' in xLights. 'Default Panel Color Order' should match the panel vendors recommendation. Different vendors use different Color Orders. You may have to do try all the options to find the correct one. 'Brightness' is the Panel brightness, 10 is 100%, 1 is 10%. All the other options keep to the defaults.
+If the controller drives more than one panel matrix, each one has its own number on this page
+(Panel Matrix 1, 2...). Note which number this matrix has - it is the **Port** of the xLights model.
 
-![LED Panel Output Page](images/manual/image-274.png)
+> [!NOTE]
+> xLights does not create panel matrices on FPP. Add the matrix on FPP's LED Panels page first; uploading
+> only sets its start channel and turns it on.
 
-The vertical arrows correspond to the Up/Down physical setting of the arrows on the panel backside. The LED Panel Layout orientation is as if viewed from the **front** of the panels. 'O-1', 'O-2', 'O-3', etc are the outputs ports on the Octoscroller. 'P-1', 'P-2', 'P-3', etc. is the panel order for each output. The first panel connected to the Octoscroller output is 'P-1', the second panel is 'P-2' and so forth.
+## Add the Matrix Model
 
-![Octoscroller](images/manual/image-1015.png)
+On the **Layout** tab pick the **Models** page, click the **Matrix** button in the model toolbar, then
+click and drag in the preview to draw the model (see [Matrix Model](Matrix-Model)).
 
-<!-- manual-source: tutorials/configure-matrix-panels.md @ 72771a0 -->
+![Matrix model button](images/manual/image-396.png)
+
+![Matrix drawn in the preview](images/manual/image-392.png)
+
+Set the model properties:
+
+| Property | Example | Notes |
+|---|---|---|
+| **Name** | `P10Matrix` | Any name |
+| **Direction** | `Horizontal` | |
+| **# Strings** | `64` | Number of rows (height in pixels) |
+| **Nodes/String** | `64` | Number of columns (width in pixels) |
+| **Strands/String** | `1` | |
+| **Starting Location** | `Top Left` | Must match FPP's **Model Start Corner** |
+
+![Matrix model properties](images/manual/image-112.png)
+
+> [!NOTE]
+> A single 32x16 P10 panel has 16 rows and 32 columns. 2 panels wide x 4 high gives 64 x 64.
+> Right-click the model in the layout and choose **Node Layout** to check the node numbering.
+
+### Connect the Model to the Panel Port
+
+Set **Controller** to the FPP controller (`FPPBB`), then in the **Controller Connection** section:
+
+| Property | Meaning |
+|---|---|
+| **Port** | The panel matrix number on FPP's LED Panels page (1-5) |
+| **Protocol** | Which kind of panel matrix the model targets (see below) |
+
+You can also drag the model onto an **LED Panel** port in the [Controller Visualizer](Controller-Visualizer)
+(the **Visualise** button on the Controllers page).
+A model dropped there gets the *LED Panel Matrix* protocol.
+
+<!-- SCREENSHOT: images/reference/matrix-panels-controller-connection.png — Matrix model property grid, Controller = FPPBB, Controller Connection with Port 1 and the Protocol list open showing the three LED Panel Matrix protocols -->
+
+| Protocol | Use for |
+|---|---|
+| **LED Panel Matrix - Hat/Cap/Cape** | Panels driven by a Pi hat or BeagleBone cape (e.g. Octoscroller) |
+| **LED Panel Matrix - ColorLight** | Panels driven by ColorLight receiver cards |
+| **LED Panel Matrix** | The original protocol. It matches whatever panel matrix is on that port, so existing shows keep working |
+
+If the protocol doesn't match the kind of matrix FPP has at that number, the upload stops with a message
+like *"LED Panel Matrix port 1 is set to 'LED Panel Matrix - Hat/Cap/Cape' but panel matrix 1 on ... is a
+'ColorLight5a75' matrix. Nothing was uploaded to it."* This protects you from writing a start channel onto
+the wrong matrix if the numbers no longer line up.
+
+With **Auto Layout Models** on, xLights sets the start channel from the port, shown as `!FPPBB:1`, and
+works out the end channel.
+
+#### Setting the Start Channel by Hand
+
+Without Auto Layout, click the **...** button in the **Start Channel** box,
+
+![Start Channel button](images/manual/image-924.png)
+
+choose **Controller**, pick the controller from the list and leave **Start Channel** at 1. The start
+channel becomes `!FPPBB:1`.
+
+![Start Channel dialog](images/manual/image-463.png)
+
+<!-- SCREENSHOT: images/reference/matrix-panels-model-list.png — Layout Models list showing P10Matrix with start channel !FPPBB:1 and end channel !FPPBB:12288 -->
+
+## Upload to FPP
+
+On the **Controllers** page select `FPPBB` and click **Upload Output** (or turn on **Output to Lights**
+if Auto Upload Configuration is ticked). xLights sets the start channel of each panel matrix that has
+models and turns it on. A panel matrix port with models but no matching matrix on FPP gives the message
+*"Models are assigned to LED Panel Matrix port N but ... has no panel matrix N configured. Add it on the
+controller's LED Panels page first."*
+
+<!-- SCREENSHOT: images/reference/matrix-panels-upload-output.png — Controllers page with FPPBB selected and the Upload Output button highlighted -->
+
+Check that FPP's **Start Channel** and **Channel Count** now match the model in xLights.
+
+To send sequences to a show player, use [FPP Connect](FPP-Connect).
+
+## See Also
+
+- [Matrix Model](Matrix-Model)
+- [Controller Settings](Controllers-Settings#fpp-settings)
+- [Ethernet Controller](Ethernet-Controller)
+- [Controller Visualizer](Controller-Visualizer)
+- [FPP Connect](FPP-Connect)
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-core/controllers/FPP.cpp, src-core/models/Pixels.h, src-core/controllers/ControllerCaps.cpp, resources/controllers/fpp.xcontroller, src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, src-ui-wx/modelproperties/adapters/MatrixPropertyAdapter.cpp, src-ui-wx/setup/ControllerModelDialog.cpp); originally from manual tutorials/configure-matrix-panels.md -->

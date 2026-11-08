@@ -1,215 +1,204 @@
 # Keyboard Shortcuts
 
-*This page lists the shortcuts that can be used from your keyboard in xLights.*
+[Home](Home) › **Keyboard Shortcuts**
 
-A list of keyboard shortcuts is also available by selecting Fil&#x65;_/Key Bindings_ within xLights.
-
-![](images/manual/screen-shot-2021-12-08-at-35522-pm.png)
+This page lists the keys that work in xLights out of the box. Most of them are *key bindings*, which you can change; a few (the arrow keys, Delete, clipboard keys and so on) are built in. For the sequencer keys explained in context, see [Sequencer Tab › Shortcuts](Sequencer-Tab-Shortcuts).
 
 > [!NOTE]
-> The shortcuts listed here are based on a Windows computer.  Other operating systems may vary somewhat.
+> On macOS, **Ctrl** in the tables below means the **Cmd** key, and **Alt** means **Option**. A few bindings (such as **Ctrl+.** and **Ctrl+/**) also work with the Mac's **Control** key.
 
 > [!WARNING]
-> Keyboard shortcuts are case sensitive.  If you are not getting the desired effect, check your Caps Lock.
+> Key bindings are case sensitive. A capital letter means the key is pressed with **Shift**: **Shift+O** drops an Off effect, **o** drops an On effect. If a key does not do what you expect, check Caps Lock.
+
+## Seeing and Changing the Keys
+
+| Where | What it does |
+|---|---|
+| **Help › Key Bindings** | Lists every key binding that currently has a key, grouped into those that work everywhere, on the Layout tab, and on the Sequencer tab |
+| **File › Key bindings** | Opens the **Edit Keybindings** dialog to change keys, add effect keys (**Add Effect**), preset keys (**Add Preset**) and setting keys (**Add Apply Setting**). See [Seeing and Changing Key Bindings](Sequencer-Tab-Shortcuts#seeing-and-changing-key-bindings) |
+| **Ctrl+Shift+K** | Opens the [Command Palette](Command-Palette): type a few letters to find and run any menu command or add any effect, without needing to remember a key |
+
+<!-- SCREENSHOT: images/reference/help-key-bindings.png — the Help › Key Bindings window listing the bindings in three blocks (everywhere, Layout, Sequencer) -->
+
+### Where Key Bindings Are Stored
+
+Key bindings are saved in `xlights_keybindings.xml`. Since xLights 2026.14 a copy is kept both in your show folder and in xLights' application data folder, and the two are kept in step every time you save, back up or restore. **Use keybindings from:** in [Preferences › Other](Preferences-Other) chooses which copy xLights uses:
+
+| Choice | Meaning |
+|---|---|
+| **Show Folder** (default) | Each show folder has its own key bindings |
+| **AppData-shared** | The same key bindings for every show folder |
+
+A backup takes whichever copy is in use. See [Key Bindings and Backups](Backup-and-Recovery#key-bindings-and-backups).
 
 > [!WARNING]
-> On occasion, the keybindings.xml file has been known to become corrupt and the keyboard shortcuts no longer function as intended.  If this occurs:
->
-> * Close xLights
-> * Go into your show directory
-> * Delete the keybindings.xml file
-> * Restart xLights
->
-> When xLights restarts, it will regenerate the keybindings.xml file to the default settings and the keyboard shortcuts should function again.
+> If the key bindings file becomes damaged and keys stop working: close xLights, delete `xlights_keybindings.xml` from your show folder (and from the application data folder if you use **AppData-shared**), then restart. xLights recreates the default bindings.
 
-The following are the default keyboard presets.  These can be changed by the user by editing the keybindings.xml file if desired.
+> [!TIP]
+> If keys in the sequencer stop responding because another window has the keyboard focus, press **F12** to send the focus back to the effects grid.
 
-## General
+## Everywhere
 
-* F1
-  * Brings up a Basic Content Window based on the currently open tab
-* F9
-  * [Select Show Folder](Defining-a-Show-Directory)
-* F10
-  * Backup
-* F11
-  * Alternate Backup
-* ALT-F4
-  * Quit or Close xLights
-* CTRL + c
-  * Copy
-* CTRL + o
-  * Open Sequence
-* CTRL + n
-  * New Sequence
-* CTRL + s
-  * Save (for the currently selected tab)
-* CTRL + v
-  * Paste
-* CTRL + x
-  * Cut
-* CTRL + y
-  * Redo
-* CTRL + z
-  * Undo
-* Esc (Escape)
-  * Cancel Render
+These work on every tab.
+
+| Key | Action |
+|---|---|
+| **F1** | **Help › Content**: a short description of the tab you are on |
+| **Ctrl+N** | New sequence |
+| **Ctrl+O** | Open sequence |
+| **Ctrl+W** | Close the open sequence |
+| **Ctrl+S** | Save the current tab (the sequence on the Sequencer tab, the layout on the Layout tab) |
+| **Ctrl+,** | Preferences |
+| **Ctrl+Shift+K** | [Command Palette](Command-Palette) |
+| **Ctrl+Z** / **Ctrl+Y** | Undo / redo (**Ctrl+Shift+Z** also redoes in the sequencer) |
+| **Ctrl+X** / **Ctrl+C** / **Ctrl+V** | Cut / copy / paste |
+| **F9** | Select show folder |
+| **F10** | Backup ([Backup and Recovery](Backup-and-Recovery)) |
+| **F11** | Alternate backup |
+| **Space** | Play / stop |
+| **Pause** | Pause playback (press again to carry on) |
+| **Home** / **End** | Jump to the start / end of the song |
+| **F12** | Move keyboard focus to the effects grid |
+| **Alt+F4** | Quit (**Cmd+Q** on macOS) |
 
 ## Layout Tab
 
-* Arrow Keys
-  * Move Model Left, Right, Up, Down
-* CTRL + l (lower case L)
-  * Lock Model
-* CTRL + u
-  * Unlock Model
-* CTRL + g
-  * Creates a new group from the selected models (on Layout Tab)
-* CTRL + a
-  * Select All Models
-* Delete
-  * Delete highlighted model or 3D object
-* Mouse Wheel Click or Alt + Left Mouse (2D)
-  * Pan House View
-* Ctrl + Left Mouse
-  * Select Multiple Models
+| Key | Action |
+|---|---|
+| **Arrow keys** | Nudge the selected models or objects. Holding a key down moves them faster; turn this off with **Disable key acceleration when held down** in [Preferences › View](Preferences-View) |
+| **Ctrl+A** | Select all models |
+| **Ctrl+G** | Make a new group from the selected models |
+| **Ctrl+L** / **Ctrl+U** | Lock / unlock the selected models |
+| **Delete** / **Backspace** | Delete the selected models, groups or objects |
+| **Shift+Delete** | Cut (Windows and Linux) |
+| **Ctrl+Insert** / **Shift+Insert** | Copy / paste (Windows and Linux) |
+| **Enter** / **Esc** | Finish drawing a polyline. In 3D, **Esc** also clears the selection |
 
-## Effects
+Mouse shortcuts on the Layout tab, such as **Ctrl**+click to select several models, **Alt**+drag to pan and **Shift**+drag to box-select, are on [Moving Model/Objects](Moving-Model-Objects).
 
-* b (lower case)
-  * Insert Bars Effect
-* c (lower case)
-  * Insert Curtain Effect
-* d (lower case)
-  * Insert Ramp Down/Fade (On Effect which goes from from 100% to 0%)
-* f (lower case)
-  * Insert Fire Effect
-* F (upper case)
-  * Insert Fan Effect
-* g (lower case)
-  * Insert Garlands Effect
-* i (lower case - "_I" not "L"_)
-  * Insert Circles Effect
-* m (lower case)
-  * Insert Morph Effect
-* n (lower case)
-  * Insert Snowflakes Effect
-* o (lower case)
-  * Insert On Effect (with constant 100% intensity
-* O (upper case)
-  * Insert Off Effect
-* p (lower case)
-  * Insert Pinwheel Effect
-* r (lower case)
-  * Insert Ripple Effect
-* R (upper case)
-  * Insert a Random Effect
-* S (upper case)
-  * Insert Spirals Effect
-* u (lower case)
-  * Insert Ramp Up (On Effect which goes from 0% to 100%)
-* w (lower case w)
-  * Insert Color Wash Effect
-* x (lower case)
-  * Insert Text Effect
-* y (lower case)
-  * Insert Butterfly Effect
+## Sequencer Tab
 
-## Effect Manipulation
+### Playing and Moving Around
 
-* F5
-  * Effect Update
-* CTRL + SHIFT + Right Arrow
-  * Expand Effect to Next Timing Mark or End of the Sequence
-* CTRL + SHIFT + Left Arrow
-  * Expand Effect to Previous Timing Mark or Start of the Sequence
-* CTRL + l (lower case L)
-  * Lock Effect
-* CTRL + u
-  * Unlock Effect
+| Key | Action |
+|---|---|
+| **Space** | Play / stop from the selected position |
+| **Pause** | Pause / resume |
+| **Home** / **End** | Jump to the start / end of the song |
+| **+** / **-** | Zoom in / out of the effects grid |
+| **Ctrl+0** to **Ctrl+9** | Scroll to [timeline tag](Timeline-and-Waveform#timeline-tags) 0 to 9 |
+| **Ctrl+Shift+0** to **Ctrl+Shift+9** | Scroll to 0%, 10% ... 90% of the way through the song |
+| **Ctrl+.** | Mark the current spot |
+| **Ctrl+/** | Return to the marked spot |
+| **Page Up** / **Page Down** | Scroll the rows up / down a page |
+| **Ctrl+Page Up** / **Ctrl+Page Down** | Scroll to the first / last row |
+| **Ctrl+F** | Show or hide the prop filter box, to jump to a model ([Views](Sequencer-Tab-Views#filtering-the-sequencer-rows)) |
 
-## Sequence Grid
+### Timing Marks
 
-* Space
-  * Toggle Play/Stop from currently selected position - will restart from the original selected location on the timeline
-* Pause
-  * Pause playback - pressing again will resume from that location
-* Home
-  * Go to the start of a sequence  on the timeline
-* End
-  * Go to the end of a sequence on the timeline
-* CTRL + 0 - 9
-  * Jump to Timeline Tag
-* CTRL + SHIFT + 0 - 9
-  * Jump to 0%-90% through the song in the sequencer
-* CTRL + SHIFT + Left Arrow
-  * Expand Effect to Previous Timing Mark or Start of Sequence
-* CTRL + SHIFT + Right Arrow
-  * Expand Effect to Next Timing Mark or End of Sequence
-* \+
-  * Zoom in
-* \-
-  * Zoom out
-* CTRL + .  (period)
-  * Mark Spot
-* CTRL + /
-  * Return to Spot
-* CTRL + A (upper case)
-  * Insert Layer below
-* CTRL + a (lower case)
-  * Select All effects but no timing tracks (on Sequencer Tab)
-* CTRL + ALT +a (lower case)
-  * Select All Effects and Timing Tracks (on Sequencer Tab)
-* t (lower case)
-  * Add timing mark at currently selected location on timeline
-* s (lower case)
-  * Split timing mark at currently selected location on timeline
-* CTRL + I (upper case I)
-  * Insert Layer above (on Sequencer Tab)
-* CTRL + X
-  * Toggle Element Expand (to show models in group, strands, nodes, etc)
+| Key | Action |
+|---|---|
+| **t** | Add a timing mark at the play position, or over the selected range ([Timing Tracks](Timing-Tracks#creating-and-editing-marks)) |
+| **s** | Split the timing mark at the play position |
 
-## Sequence Toolbar Windows
+### Selecting, Moving and Editing Effects
 
-* ALT + 1
-  * Change Effect Tool Icon Size to Small
-* ALT + 2
-  * Change Effect Tool Icon Size to Medium
-* ALT + 3
-  * Change Effect Tool Icon Size to Large
-* ALT + 4
-  * Change Effect Tool Icon Size to Extra Large
-* CTRL + F1
-  * Toggle Effect Window On/Off
-* CTRL + F2
-  * Toggle Color Selector Window On/Off
-* CTRL + F3
-  * Toggle Layer Settings Window On/Off
-* CTRL + F4
-  * Togle Layer Blending Window On/Off
-* CTRL + F5
-  * Toggle Model Preview Window On/Off
-* CTRL + F6
-  * Toggle House Preview Window On/Off
-* CTRL + F7
-  * Toggle Display Elements Window On/Off
-* CTRL + F8
-  * Toggle Effect Assist Window On/Off
-* CTRL + F9
-  * Toggle Effects Window On/Off
-* CTRL + F10
-  * Show Effect Presets Window
-* CTRL + F11
-  * Select Effects Toggle
-* CTRL + F12
-  * Perspectives toggle
-* CTRL + ALT+ F8
-  * Jukebox toggle
+| Key | Action |
+|---|---|
+| **Ctrl+A** | Select all effects, but not timing marks |
+| **Ctrl+Alt+A** | Select all effects and timing marks |
+| **Left** / **Right** | Move the selected effects one frame (with a range of cells selected, move the selection one cell; **Shift** extends it) |
+| **Ctrl+Left** / **Ctrl+Right** | Move the selected effects to the previous / next timing mark of the active timing track, or up against the neighbouring effect |
+| **Ctrl+Shift+Left** / **Ctrl+Shift+Right** | Stretch the selected effects the same way |
+| **Up** / **Down** | Move the selected effect to the row above / below (with a range of cells selected, move the selection; **Shift** extends it) |
+| **Delete** / **Backspace** | Delete the selected effects |
+| **Shift+Delete** | Cut (Windows) |
+| **Ctrl+Insert** / **Shift+Insert** | Copy / paste (Windows) |
+| **F5** | Apply the current effect settings to all the selected effects |
+| **Ctrl+L** / **Ctrl+U** | Lock / unlock the selected effects |
+| **Shift+R** | Drop a random effect in the selected cells |
+| **Shift+U** | Give the selected effects a 1.00 second fade in |
+| **Shift+D** | Give the selected effects a 1.00 second fade out |
+| **Esc** | Cancel rendering |
+
+See [Moving and Stretching Effects](Changing-An-Effect#moving-and-stretching-effects) for how these keys behave with timing tracks.
+
+### Layers and Rows
+
+| Key | Action |
+|---|---|
+| **Ctrl+Shift+I** | Insert a layer above the current row |
+| **Ctrl+Shift+A** | Insert a layer below the current row |
+| **Ctrl+Shift+X** | Expand or collapse the current model (show its submodels, strands and nodes) |
+
+### Windows
+
+These show or hide the sequencer windows (see [Windows](View-Windows)).
+
+| Key | Window |
+|---|---|
+| **Ctrl+F1** | Effect Settings |
+| **Ctrl+F2** | Colors |
+| **Ctrl+F3** | Layer Settings |
+| **Ctrl+F4** | Layer Blending |
+| **Ctrl+F5** | Model Preview |
+| **Ctrl+F6** | House Preview |
+| **Ctrl+F7** | Display Elements |
+| **Ctrl+F8** | Effect Assist |
+| **Ctrl+Alt+F8** | Jukebox |
+| **Ctrl+F9** | Effect Dropper |
+| **Ctrl+F10** | Effect Presets |
+| **Ctrl+F11** | Select Effect |
+| **Ctrl+F12** | Perspectives |
+| **Alt+F11** | Color Dropper |
+| **Alt+F12** | Value Curves |
+
+### Effect Keys
+
+A single key drops an effect into the selected cells (or the range between the active timing track's marks), using the effect's default settings unless the binding says otherwise.
+
+| Key | Effect | | Key | Effect |
+|---|---|---|---|---|
+| **o** | On | | **g** | Garlands |
+| **u** | On, fading up (0 to 100) | | **i** | Circles |
+| **d** | On, fading down (100 to 0) | | **m** | Morph |
+| **Shift+O** | Off | | **n** | Snowflakes |
+| **b** | Bars | | **p** | Pinwheel |
+| **c** | Curtain | | **r** | Ripple |
+| **f** | Fire | | **Shift+S** | Spirals |
+| **Shift+F** | Fan | | **w** | Color Wash |
+| **y** | Butterfly | | **x** | Text |
+
+> [!TIP]
+> Double-click an empty cell to pop up the [radial effect wheel](Sequencer-Tab-Shortcuts#radial-effect-wheel) of your effect keys and click one to drop it.
+
+### AC Mode Keys
+
+When the [AC toolbar](Menus-View#ac-toolbar) is active and a range of cells is selected, these keys apply that AC button to the selected cells straight away, instead of dropping effects:
+
+| Key | Button | | Key | Button |
+|---|---|---|---|---|
+| **L** | Select | | **U** | Ramp Up |
+| **Delete** | Off | | **D** | Ramp Down |
+| **N** | On | | **A** | Ramp Up/Down |
+| **S** | Shimmer | | **F** | Fill |
+| **K** | Twinkle | | **H** | Cascade |
+| **I** | Intensity | | **G** / **B** | Foreground / Background |
+
+> [!NOTE]
+> The On button's tooltip says **O**, but the key that selects it is **N**.
+
+## Commands with No Default Key
+
+Many more commands can be given a key in **File › Key bindings**. They include Render All, Save Sequence, Save As, Sequence Settings, Play, Play Loop, Stop, Output to Lights, the audio playback speeds, increasing and decreasing playback speed, Paste By Cell / Paste By Time and the alternate paste mode, Zoom to Selection, jumping to or playing from the prior or next timeline tag, the Jukebox buttons 1 to 5, Import Effects, FPP Connect, the Effect Description dialog, aligning effect start and end times, applying the current colors to the selected effects, the Video Preview window, enabling or disabling rendering of the selected model or effects, toggling background rendering, turning selected effects into timing marks, selecting timing track 1 to 9 (or none), and dividing timing marks by 2, 3, 4, 6, 8, 12 or 16.
+
+On the Layout tab: the wiring view, node layout, exporting a model (DXF, STL or VRML) or the layout (DXF), saving the layout, aligning, distributing and flipping the selected models, and editing a model's submodels, faces, states or custom model data.
 
 ## See Also
-- [[Menus]]
-- [[Sequencer-Tab]]
 
-<!-- manual-source: appendicies/keyboard-shortcuts.md @ 72771a0 -->
+- [Sequencer Tab › Shortcuts](Sequencer-Tab-Shortcuts)
+- [Command Palette](Command-Palette)
+- [File menu](Menus-File)
+- [Menus](Menus)
 
-<!-- manual-source: appendicies/keyboard-shortcuts.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/app-shell/KeyBindings.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/MainSequencer.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/preferences/ViewSettingsPanel.cpp, README.txt); originally from manual appendicies/keyboard-shortcuts.md -->

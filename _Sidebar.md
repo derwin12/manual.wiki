@@ -76,7 +76,7 @@
 ## Tutorials
 - [[Configure Matrix Panels|Configure-Matrix-Panels]]
 - [[Coming from LOR|Coming-from-LOR]]
-- [[Editing xLights_rgb.xml|Editing-xLights-rgb-xml]]
+- [[Editing xlights_rgbeffects.xml|Editing-xLights-rgb-xml]]
 
 ---
 [xlights.org](https://xlights.org)

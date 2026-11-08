@@ -1,196 +1,310 @@
 # Glossary
 
-## Bulk Edit
+[Home](Home) › **Glossary**
 
-**Bulk editing** is a way to change the settings on multiple effects at the same time, rather than having to do each individually. Select multiple effects by highlighting them, and right click on the setting you would like to change.
+Terms you will meet in xLights and in the xLights community, in alphabetical order.
+
+## ArtNet
+
+**Art-Net** is a protocol for sending DMX512 data over an IP network, similar to [E1.31](#e131). xLights can send ArtNet to controllers that support it.
+
+## Base Show Folder
+
+A **base show folder** is a shared folder whose controllers, models, 3D objects and effect presets are merged into your show, so several show folders can share one set. Items that come from the base folder are marked with a link icon. It is turned on with **Enable Base Show Folder Settings** in Preferences.
+
+See [Base Show Folder](Show-Directory#base-show-folder).
 
 ## Buffer
 
-**Buffer** or Render Buffer is the 2D grid representation of a model or model group used to render the effects on. Each Model has a "Default" Render Buffer that can be viewed using the Node Layout Dialog. The Buffer settings are found on a tab of the Layer Settings Window.
+The **buffer**, or render buffer, is the 2D (or 3D) grid of a model or model group that effects are drawn onto before the result is mapped to the lights. How the grid is laid out is chosen by the **Render Style** on the Buffer tab of the Layer Settings window.
+
+See [Layer Settings › Buffer](Layer-Settings#buffer).
+
+## Bulk Edit
+
+**Bulk editing** changes a setting on several effects at once instead of one at a time. Select the effects, then right-click the setting you want to change.
+
+See [Bulk Edit](Changing-An-Effect#bulk-edit).
 
 ## Channel
 
-A **channel** is the smallest controllable element that xLights can control. The channel value may be set to on or off, or in many cases, a value that is between these two. Each channel has a level which is 256 "steps" divided over a range of 0 (off) to 255 (fully on). Below are some common examples of light types and channels.
+A **channel** is the smallest element that xLights can control. Each channel has a level from 0 (off) to 255 (fully on). Some common examples:
 
-* AC Lights (both incandescent and LED) will use one channel per outlet on the controller.  The entire string of lights reacts the same way when a command is sent to it, therefore all the lights are considered to be a single channel.
-* Dumb RGB lights will use one channel per color (Red, Green, and Blue) for each string of lights, or a total of three channels. The entire string of lights will react the same, and you can't control individual LEDs.
-* Smart RGB lights will use one channel per color (Red, Green, and Blue) per node. Therefore, the total number of channels will be 3 times the number of nodes/pixels. Note that some strings of smart pixels will have multiple LEDs that will all react the same.  The number of channels is 3 times the number of chips that control the LEDs, not the number of LEDs itself.
+* AC lights (incandescent or LED) use one channel per controller outlet: the whole string reacts together.
+* "Dumb" RGB lights use one channel per color (red, green and blue) per string, three channels in all. The whole string reacts together.
+* Smart RGB pixels use one channel per color per [node](#node), so three times the number of nodes (four for RGBW). Some pixel strings have several LEDs per chip that always react together; channels are counted per chip, not per LED.
+
+## Controller
+
+A **controller** is the hardware that receives data from xLights (or a show player such as [FPP](#fpp-falcon-player)) and drives the lights. Controllers are set up on the Controllers tab.
+
+See [Controllers Tab](Controllers-Tab).
 
 ## DDP
 
-**DDP** (Distributed Display Protocol) is a high efficiency data protocol. It is more efficiency than ArtNET or E1.31. This protocol is supported by most modern controllers(2021+). It is NOT supported by all Ethernet based controllers. FPP/Kulp, Falcon FW 2.58+, HinksPix, ESPixelStick, WLED FW 0.12+, Genius, and Minleon all support it.
+**DDP** (Distributed Display Protocol) is a lightweight protocol for sending pixel data over a network. It has less overhead than ArtNet or E1.31 and no universes to set up. Most current pixel controllers and players support it, including FPP, Falcon, HinksPix, ESPixelStick, WLED and Genius, but not every Ethernet controller does.
 
 ## DMX
 
-**DMX** or **DMX512** is standard protocol for digital communication that is commonly used to control stage lighting and theatrical effects. (ex: moving lights, color changing lights, fog machines, etc.). It has also been adapted to be used with many Christmas light controllers.
+**DMX**, or **DMX512**, is a standard for controlling stage lighting and effects such as moving heads, color-changing fixtures and fog machines. It has also been adopted by many Christmas light controllers.
 
-* DMX uses a RS-485 serial hardware interface.
-* Each DMX signal/output is a set of 512 separate channels.
-* Each DMX output of 512 channels is defined as a Universe.
-* Each DMX device is addressed to specific DMX channel or range of channels.
-* DMX devices can be daisy-chained together.  The last device may need to the terminated for the chain to function properly.
+* DMX uses an RS-485 serial connection.
+* Each DMX output carries 512 channels, called a [universe](#universe).
+* Each DMX device is set to a start address (channel) or range of channels.
+* DMX devices can be daisy-chained. The last device may need a terminator for the chain to work reliably.
+
+In xLights a DMX fixture is set up as a **DMX model**. See [DMX Model](DMX-Model).
 
 ## E1.31
 
-**ANSI** **E1.31** also known as Streaming ACN or sACN is a standard to transport DMX512 data over a IP networks. Protocol is supported by xLights and most Ethernet based hardware controller available today.
+**ANSI E1.31**, also known as Streaming ACN or sACN, is a standard for carrying DMX512 data over IP networks. xLights and most Ethernet controllers support it.
 
 ## Effect
 
-An **Effect** is what xLights uses to determine which lights are on at which intensity and color on a model, submodel, or group.  See below for the Built-in Effects in xLights. Note that thru the use of layers, buffering render styles, and other options, additional effects can be generated from these.
+An **effect** decides which lights are on, at what color and brightness, on a model, submodel or group over a period of time. Combined with layers, render styles and other settings, the built-in effects can produce a huge range of looks.
 
 See [Built-in Effects](Built-in-Effects).
 
-## Face (aka Singing Face)
+## Effect Preset
 
-**Faces** is a setting for each model which allows for the definition of certain parameters which allow the model to look as if the mouth is singing to the song. This requires a lyric track to function well.
+A **preset** saves an effect, or a group of effects with their layers, so it can be reused in the same or other sequences, or shared with others.
+
+See [Effect Presets](Effect-Presets).
+
+## Effect Symbol
+
+An **effect symbol** is a reusable effect: define it once, link any number of effects to it, and changing one linked effect changes them all.
+
+See [Effect Symbols](Changing-An-Effect#effect-symbols).
+
+## Face (Singing Face)
+
+A **face** is a definition on a model of which nodes form the eyes and each mouth shape, so the model can appear to sing along with the song. The Faces effect uses a lyric [timing track](#timing-track) to pick the mouth shape for each moment.
 
 See [Singing Faces](Singing-Faces).
 
 ## FPP (Falcon Player)
 
-The **Falcon Player** (FPP) is a lightweight, optimized, feature-rich sequence player designed to run on low-cost SBC's (Single Board Computers). It was originally created to run on the Raspberry Pi, hence the middle 'P' in the short name. The FPP software runs on more than just the Raspberry Pi, such as the BeagleBone Controllers, but the name has remained.
+The **Falcon Player** (FPP) is a sequence player and controller software that runs on small single-board computers such as the Raspberry Pi and BeagleBone (hence the "P" in the name, from Pi). FPP plays your sequences and schedules your show, and can drive lights directly from its own outputs or send E1.31, ArtNet, DDP and other protocols to other controllers. xLights uploads sequences and controller settings to FPP with **FPP Connect**.
 
-FPP is a software solution that you download and install on hardware which can be purchased from numerous sources around the internet. FPP aims to be controller agnostic, it can talk E1.31, DMX, Pixelnet, and Renard to hardware from multiple hardware vendors.
+See [FPP Connect](FPP-Connect).
 
 ## FSEQ
 
-This is the file format that xLights sequences are stored in for playback on various platforms, most commonly xSchedule and FPP.  FSEQ files have multiple versions and compression types. V1 FSEQ files have no compression. V2 FSEQ files can be uncompressed  or use the ZStandard or zLib compression format. Not all software and/or hardware support all the versions and compression types.
+An **FSEQ** file holds the rendered channel data of a sequence, frame by frame, ready for a player such as FPP to play. xLights writes it each time you save a sequence. FSEQ files come in versions: V1 files are not compressed; V2 files can be uncompressed or compressed with zstd or zlib. Not every player supports every version and compression type.
 
 > [!WARNING]
-> The FSEQ file will become very large with high channel counts, long sequence lengths, or when certain effects such as video are added.  This can be of concern with small storage drives or slow connection speeds.
+> FSEQ files can become very large with high channel counts, long sequences, or effects such as video. This matters on small storage cards and slow network connections.
 
 > [!CAUTION]
-> xLights will not open FSEQ files to allow for editing of the sequence.  The XSQ files are used for the purpose.  A FSEQ file can always be generated from the XSQ files if the FSEQ files were deleted, but the XSQ files **cannot** be generated from the FSEQ files.
+> xLights does not open FSEQ files for editing; it edits the [XSQ](#xsq) file. An FSEQ file can always be recreated from the XSQ file by saving the sequence again, but an XSQ file **cannot** be recreated from an FSEQ file.
 
-## Group (aka Model Group)
+## Group (Model Group)
 
-A **Group** is simply a combination of models and/or submodels. Effects can be placed on groups so that they will be displayed on multiple props or even the entire display. Note that the order of the models/submodels impacts how effects are displayed for certain render styles.
+A **group** is a combination of models and/or submodels. Effects placed on a group are drawn across all its members, so an effect can cover several props or the whole display. The order of the members, and the group's default layout, change how some render styles look.
 
 See [Model Groups](Model-Groups).
 
+## House Preview
+
+The **House Preview** is the window that shows the whole display (the [layout](#layout)) playing as you sequence. The **Model Preview** shows just the selected model.
+
+See [Windows](View-Windows#house-preview).
+
 ## IP
 
-**IP** or IP address is the numerical label assigned to each device connected to a computer network.
+An **IP address** is the numerical label given to each device on a computer network, for example `192.168.1.50`. Ethernet controllers and FPP players each need one.
 
-## Matrix
+## Key Binding
 
-A **matrix** is simply combination of rows and columns. Most commonly, a matrix is a model that is made up of panels (P5 and P10 being the most common) or pixels laid out in a grid fashion.
+A **key binding** links a key to a command or effect, for example **o** to drop an On effect. Key bindings can be changed under **File › Key bindings**.
+
+See [Keyboard Shortcuts](Keyboard-Shortcuts).
+
+## Layer
+
+Each model row in the sequencer can have several **layers** of effects. Upper layers are drawn on top of lower layers, and the Layer Blending window controls how they mix.
+
+See [Layers](Sequencer-Tab-Layers) and [Layer Blending](Layer-Blending).
+
+## Layout
+
+The **layout** is the arrangement of all your models (and other objects such as images and meshes) as they appear in your display. It is built on the Layout tab and saved in `xlights_rgbeffects.xml`. A layout can have several **previews** (for example front yard and back yard).
+
+See [Layout Tab](Layout-Tab) and [Layout Previews](Layout-Preview).
 
 ## LOR (Light-O-Rama)
 
-**Light-O-Rama** is a company/lighting system designed for animated lighting displays. All in one system with proprietary software and hardware. Some of the LOR protocols/standards has been reverse engineered and ported to xLights. Currently Supported LOR devices and formats
+**Light-O-Rama** is a company that makes lighting hardware and its own sequencing software. xLights can work with LOR in several ways:
 
-* Importing of S2, S4, S5, S6 SuperStar and Pixel Editor Sequences
-* Controlling LOR controllers in DMX mode.
-  * Must be configures with the LOR Hardware Utils
-* Controlling LOR controllers in LOR protocol mode with a LOR dongle.
-  * Not Recommended if DMX mode is available.
-* Converting LOR Singing Faces Channel Data to Phonemes data.
+* importing LOR sequences, including S5 and S6 SuperStar and Pixel Editor sequences, and LOR singing faces,
+* driving LOR controllers set to DMX mode (configured with the LOR Hardware Utility),
+* driving LOR controllers in LOR protocol mode through a LOR USB adapter (DMX mode is recommended when available).
+
+See [Coming from LOR](Coming-from-LOR).
+
+## Matrix
+
+A **matrix** is a grid of rows and columns. Most often it is a model made of LED panels (P5 and P10 are common) or of pixels laid out in a grid.
+
+See [Matrix Model](Matrix-Model).
 
 ## Model
 
-A **model** in xLights defines the entire required characteristic about a single physical element(prop) in your display.
+A **model** describes one physical element (prop) of your display in xLights: its shape, how many nodes it has, how it is wired, and where it sits in the layout.
 
-See [Models](Layout-Tab-Models).
+See [Models](Layout-Tab-Models) and [Model Settings](Model-Settings).
+
+## Model Set
+
+A **model set** links several models in the layout so they move as one, for example the parts of a single physical prop. Hold **Alt** while dragging to move one member on its own.
+
+See [Linking Models into Sets](Moving-Model-Objects#linking-models-into-sets).
+
+## Moving Head
+
+A **moving head** is a DMX light fixture that can pan and tilt its beam, and usually change color, brightness and shutter. In xLights it is set up as a DMX Moving Head (or **Moving Head Adv**) model and sequenced with the Moving Head effect.
+
+See [DMX Model › Moving Head](DMX-Model#moving-head), [Moving Head Adv](DMX-Moving-Head-Advance) and [Moving Head effect](Effect-MovingHead).
 
 ## Multicast
 
-**Multicast** is a one-to-many communication technique over an IP network. A data packet sent from a device and can be received by multiple endpoints. It can be more efficient as no acknowledgment from the receivers is required, but sends more information over the network.
+**Multicast** is a one-to-many way of sending data on an IP network: one packet can be received by several devices. No reply is needed from the receivers, but more traffic reaches every device on the network.
 
 ## Node
 
-A **node** is the the number of controllable elements on a string of lights. It is a combination of Red, Green, and Blue channels in any order. This can be, but is not necessarily, the same as the number of LEDs.  Some strings will use multiple LEDs in a single pixel. All LEDs that act together based on the wiring of the lights are considered a single node. Each node consists of 3 channels.
+A **node** is one individually controllable point on a string of lights: a set of red, green and blue channels (in any order), plus white on RGBW lights. A node is often, but not always, one LED; some pixels have several LEDs that always act together, and these count as a single node.
 
 ## Null Pixel
 
-A **null pixels** is a pixel that is used to pass data to other pixels, but does not light up itself. The controller setting must be configured to skip these pixels.
+A **null pixel** passes data on to the pixels after it but does not light itself; it is used to boost the data signal over a long gap. The controller (or the model) must be told to skip it.
+
+## Perspective
+
+A **perspective** is a saved arrangement of the sequencer's windows, so you can switch quickly between, for example, a layout for sequencing and one for checking previews.
+
+See [Perspectives](View-Perspectives).
+
+## Phoneme
+
+A **phoneme** is one of the ten mouth shapes (such as AI, E, O, MBP and rest) used by [singing faces](#face-singing-face). xLights breaks lyrics into phonemes using its dictionary.
+
+See [Mouth Shapes (Phonemes)](Singing-Faces#mouth-shapes-phonemes).
 
 ## Pixel
 
-**Smart Pixel,** or **Pixel**. Each individual LED is addressable. In xLights, taken to be the as the same as a Node.
+A **smart pixel**, or **pixel**, is an individually addressable LED (or group of LEDs on one chip). In xLights a pixel is the same as a [node](#node).
 
 ## Port
 
-The physical output number of a connections on a controller.
-
-## Presets (aka Effect Presets)
-
-**Presets** or Effect Presets are a way of saving an effect or effects, including their settings and/or layering, so that it can be easily available for use in the same or other sequences, or shared with others.
-
-See [Effect Presets](Effect-Presets).
+A **port** is a numbered physical output on a controller that a string of lights connects to.
 
 ## Render
 
-**Rendering** in the process which xLights uses to take the effects on the sequencer tab and generate them on the models. Rendering will generally take place automatically when working with a single effect on an existing model. When working with groups, layers, or making large amounts of changes, Rendering all is often needed.
+**Rendering** is how xLights turns the effects in the sequencer into channel data for every model. Rendering happens automatically as you add or change effects; after big changes, or with groups and many layers, **Render All** refreshes the whole sequence.
+
+See [Rendering](Sequencer-Tab-Rendering).
 
 ## Sequence
 
-A **sequence** is the file which contains the information about which effect is placed on which model, in order to make the actual lights display. There will be two files for each sequence - the XSQ file, which is used by xLights to generate the data, and the FSEQ file which is used by the show player to control the lights.
+A **sequence** is the set of effects, placed on models over time and usually set to music, that makes your show. Each sequence has an [XSQ](#xsq) file that xLights edits and an [FSEQ](#fseq) file that the show player plays.
 
-## Show Directory
+See [Creating a New Sequence](Creating-a-New-Sequence).
 
-The **Show Directory** or Show Folder is the folder location on the computer's hard drive where xLights will store all the light show related files and data.
+## Show Directory (Show Folder)
+
+The **show directory**, or show folder, is the folder where xLights keeps everything for one show: the layout and controller files, sequences, and usually the media they use.
 
 See [Show Directory](Show-Directory).
 
+## Song Structure Region
+
+A **song structure region** is a named, colored section of the timeline, such as *Intro*, *Verse* or *Chorus*, that you can copy, recolor, fill or export as a whole.
+
+See [Song Structure Regions](Song-Structure-Regions).
+
+## State
+
+A **state** is a named set of nodes (and optionally colors) defined on a model, for example the segments of a seven-segment display or the parts of a prop. The State effect turns states on, either directly or from a timing track.
+
+See [State effect](Effect-State).
+
 ## Strand
 
-A **strand** is the number of times a string of lights folds or zig-zags back and forth. For example, a string of lights that starts at the bottom of a model, goes up, down, up and finally back down would have 4 strands.   The total number of pixels per string is divided equally to each of the strands.
+A **strand** is one run of a string of lights that folds or zig-zags across a model. For example, a string that goes up, down, up and down again has four strands. The string's pixels are shared equally between its strands.
 
 ## String
 
-A **string** in xLights is the number of physical connections to a controller. It is **NOT** the number of physical strings that are connected together.  For example, in xlights there is no difference between 1 physical string of 250 pixels and 5 physical strings of 50 pixels each connected or spliced together - both of these would be seen as 1 string of 250 pixels in xLights.
+A **string** in xLights is one physical connection (output) to a controller, **not** the number of light strings plugged together. One string of 250 pixels and five strings of 50 pixels joined end to end are both one string of 250 pixels to xLights.
 
 ## Submodel
 
-A **Submodel** is a selection of the full model. This allows you split models into smaller parts for sequencing.
+A **submodel** is a part of a model, for example one arch of a set, the eyes of a face, or a ring of a star, that can be sequenced on its own.
 
 See [SubModels](Layout-Tab-SubModels).
 
+## Timing Track
+
+A **timing track** is a row of timing marks at the top of the sequencer that divides the song into beats, bars, phrases, words or other intervals, giving you a grid to drop effects onto. Lyric timing tracks also drive singing faces.
+
+See [Timing Tracks](Timing-Tracks).
+
 ## Unicast
 
-**Unicast** is a one-to-one transmission from one point in the IP network to another point. The sender and receiver, are each identified by a IP address.
+**Unicast** is one-to-one transmission from one device on an IP network to another, each identified by its IP address.
 
 ## Universe
 
-A **Universe** is a grouping of channels normally totalling 510 or 512 channels. In DMX a universe is one physical output on the light console. With E1.31 it is used to group channels into blocks for sending over Ethernet.
+A **universe** is a block of up to 512 channels. In DMX a universe is one physical output. With E1.31 and ArtNet, universes group channels into blocks for sending over the network (often 510 channels each, so that whole pixels fit).
 
 ## Value Curve
 
-A **Value Curve**, allows an effect or sequence setting change over the duration. For example, if the user wants to increase the line thickness of an effect, a "Ramp" value curve would be used on the line thickness setting. Value Curves can also be manually defined by the user.
+A **value curve** makes an effect or layer setting change over the length of the effect: for example a **Ramp** curve on a line thickness setting makes the lines thicken as the effect plays. You can also draw your own curves.
 
 See [Value Curves](Value-Curves).
 
+## View
+
+A **view** is a saved list of models (and timing tracks) to show in the sequencer, so you can work on part of the display without scrolling past everything else. The **Master View** shows every model.
+
+See [Views](Sequencer-Tab-Views).
+
 ## XML
 
-**XML** is a file format used to encode program data. XML is human-readable and machine-readable making it easier to decipher if needed. Most data is xLights is saved in a XML format.
+**XML** is a text file format that both people and programs can read. Most xLights data is stored as XML:
 
-* "xlights\_networks.xml" - XML file containing Controller Tab data.
-* "xlights\_rgbeffects.xml" - XML file containing Model Settings, Groups, Views, Perspective, Effect Presets, and Color Manager Data.
-* "xlights\_keybindings.xml" - XML file containing Keyboard Shortcuts data.
+* `xlights_rgbeffects.xml`: the layout: models, groups, views, previews and other show settings.
+* `xlights_networks.xml`: controllers.
+* `xlights_keybindings.xml`: key bindings.
+
+Effect presets are kept in `xlights_effectpresets.json`.
 
 ## XSQ
 
-**XSQ** is a file extension used by xLights for sequencing files. The XSQ file is encode in XML format.
+**XSQ** is the file extension for xLights sequence files, for example `My Song.xsq`. They are XML files holding the sequence's effects and timing tracks.
 
-* "sequence\_name.xsq" - XSQ file containing Sequencing data.
+## XSQZ
+
+An **XSQZ** file is a packaged sequence: a zip of the sequence together with its layout and media (audio, images, videos and so on), made with **Tools › Package Sequence** so it can be opened on another computer or shared.
+
+See [Package Sequence](Menus-Tools#package-sequence).
 
 ## xSchedule
 
-**xSchedule** is the 'builtin' Show Player installed with xLights. The user can create song playlists and schedule when to play the playlists. There is a build in web interface, for show control from you smartphone or tablet. See the xSchedule manual for more information.
+**xSchedule** is a show player and scheduler from the xLights project: it plays playlists of sequences on a schedule and has a built-in web interface for controlling the show from a phone or tablet. It used to be installed with xLights; since 2026 it is developed and released separately.
 
 ## Zig Zag
 
-**Zig-Zag** is the number of 'folds' in a string of of lights. This can normally be defined in the controller or xLights, but it is recommended to use xLights when possible.
+**Zig-zag** describes a string of lights that folds back and forth across a model. It can usually be set up in the controller or in xLights; setting it up in xLights is recommended where possible.
 
 ## Zoom Room
 
-The **Zoom Room** is a online meeting room with audio and video, where users can meet for technical support. Participants can share their computers desktop for remote assistance. It is Recommended to have a microphone to help other participants talk you through the issue. It is also possible to use your phone and call in for audio only assistance. There is a "Official" US meeting at every Wednesday 8pm EST , and Australian meeting every Friday, 8pm AEST. The Zoom Room is open 24/7 and can be used anytime for tech support questions.
+The **Zoom Room** is a free online meeting room where xLights users help each other: you can talk, and share your screen so others can see the problem. A microphone helps; you can also dial in by phone for audio only. Open it from **Help › Zoom Room Help**.
 
 ## See Also
-- [[Quick-Start-Guide]]
-- [[Menus]]
 
-<!-- manual-source: appendicies/glossary.md @ 72771a0 -->
+- [Quick Start Guide](Quick-Start-Guide)
+- [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Menus](Menus)
 
-<!-- manual-source: appendicies/glossary.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-core/outputs/Output.h, include/globals.h, src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/KeyBindings.cpp, src-core/render/SequencePackage.cpp, build_scripts/msw/xLights_common.iss, README.txt); originally from manual appendicies/glossary.md -->

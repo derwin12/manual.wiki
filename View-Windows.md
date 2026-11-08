@@ -22,8 +22,8 @@ The Sequencer tab is made up of windows (panels) that can be shown or hidden, mo
 | **Color Dropper** | Alt+F11 | Saved colors and color curves to drag onto the palette |
 | **Effect Assist** | Ctrl+F8 | Extra editing help for some effects |
 | **Effect Presets** | Ctrl+F10 | Saved effect presets |
-| **Select Effect** | | Selects effects by type, render style, model, time and color |
-| **Search Effects** | Ctrl+F11 | Searches the effects' settings |
+| **Select Effect** | Ctrl+F11 | Selects effects by type, render style, model, time and color |
+| **Search Effects** | | Searches the effects' settings |
 | **Video Preview** | | Plays the sequence's video |
 | **Jukebox** | Ctrl+Alt+F8 | Buttons linked to effects, for live playback |
 | **Find Effect Data** | | Lists the effects found by **Find Possible Source Effects** |
