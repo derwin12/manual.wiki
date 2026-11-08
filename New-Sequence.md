@@ -4,7 +4,7 @@
 
 To create a new sequence, click the New Sequence button on the toolbar, choose **File › New Sequence**, or press **Ctrl+N** (**Cmd+N** on macOS). Any open sequence is closed first (you are offered the chance to save it). The new sequence wizard then opens in the **Sequence Settings** dialog, on a **Wizard** tab.
 
-<!-- SCREENSHOT: images/menus/new-sequence-wizard.png — File > New Sequence, first wizard page showing the Musical / Animation / Effect sequence buttons -->
+![New Sequence wizard, first page](images/menus/new-sequence-wizard.png)
 
 The wizard steps are:
 

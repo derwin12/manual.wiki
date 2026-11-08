@@ -84,7 +84,7 @@ You can also open an autosave directly: in **File › Open Sequence** choose **S
 
 To bring back files from a backup, close any open sequence and choose **File › Restore Backup**.
 
-<!-- SCREENSHOT: images/menus/restore-backup.png — File > Restore Backup with a backup folder selected on the left, the Controllers/Layout tab showing the ticked files and the controller/model summary tree -->
+![Restore Dialog](images/menus/restore-backup.png)
 
 The **Restore Dialog** shows the backup folder location at the top and the list of **Backups:** on the left, newest first. Select one to see what it contains:
 
