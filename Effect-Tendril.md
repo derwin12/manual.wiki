@@ -1,5 +1,7 @@
 # Tendril Effect
 
+[Built-in Effects](Built-in-Effects) › **Tendril**
+
 ![Effect-Tendril settings](images/effect-tendril.png)
 
 
@@ -23,7 +25,7 @@ Organic, physics-based tendril whose head wanders along a chosen path while a sp
 | Manual X | slider | 0-100 | Manually sets the horizontal target position for the tendril head when Movement is set to Manual. Use with a value curve to animate the path. (default 0) |
 | Manual Y | slider | 0-100 | Manually sets the vertical target position for the tendril head when Movement is set to Manual. Use with a value curve to animate the path. (default 0) |
 
-Tune Movement, Thickness, Horizontal Offset, Vertical Offset, Manual X, and Manual Y all support value curves.
+Tune Movement, Thickness, Horizontal Offset, Vertical Offset, Manual X, and Manual Y all support [value curves](Value-Curves).
 
 When Movement is set to **Manual**, Manual X and Manual Y become enabled and Tune Movement is disabled, since the head position is driven directly rather than by the automatic movement pattern.
 
@@ -33,7 +35,11 @@ Combine a low Friction/high Dampening with a high Trails count for a ribbon-like
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Value Curves](Value-Curves)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Spirograph Effect](Effect-Spirograph)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Tendril.json, src-core/effects/TendrilEffect.cpp); originally generated from effectmetadata -->

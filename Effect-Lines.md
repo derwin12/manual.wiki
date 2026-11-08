@@ -1,5 +1,7 @@
 # Lines Effect
 
+[Built-in Effects](Built-in-Effects) › **Lines**
+
 ![Effect-Lines settings](images/effect-lines.png)
 
 
@@ -9,12 +11,14 @@ Draws one or more moving multi-segment lines whose points bounce off the model e
 
 | Parameter | Type | Range | Description |
 |-----------|------|-------|-------------|
-| Lines | slider | 1-20 | Number of independent line objects drawn; each line uses the next palette color |
-| Points | slider | 2-6 | Number of control points per line; lines are drawn between consecutive points, so more points create multi-segment polylines |
-| Thickness | slider | 1-10 | Pixel width of each drawn line |
-| Speed | slider | 0-10 | How fast the line points move across the model; points bounce off the edges when they reach the boundary |
-| Trails | slider | 0-10 | Number of trailing afterimages left behind each line; zero means no trails |
-| Fade Trails | checkbox | true/false | When enabled, older trail copies fade out progressively for a motion-blur look; when disabled, all trail copies are drawn at full opacity |
+| Lines | slider | 1-20 | Number of independent line objects drawn; each line uses the next palette color (default 2) |
+| Points | slider | 2-6 | Number of control points per line; lines are drawn between consecutive points, so more points create multi-segment polylines (default 3) |
+| Thickness | slider | 1-10 | Pixel width of each drawn line (default 1) |
+| Speed | slider | 0.0-10.0 | How fast the line points move across the model; points bounce off the edges when they reach the boundary (default 1.0) |
+| Trails | slider | 0-10 | Number of trailing afterimages left behind each line; 0 means no trails (default 0) |
+| Fade Trails | checkbox | true/false | Older trail copies fade out progressively for a motion-blur look; when off, all trail copies are drawn at full opacity (default on) |
+
+Thickness and Speed support [value curves](Value-Curves). Speed accepts fractional values (one decimal place), so slow, gentle movement is possible.
 
 ## Tips
 
@@ -22,7 +26,8 @@ Increase Points beyond 2 to turn simple straight lines into bouncing multi-segme
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Changing An Effect](Changing-An-Effect)
+- [Value Curves](Value-Curves)
+- [Spirograph effect](Effect-Spirograph)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Lines.json, src-core/effects/LinesEffect.cpp); originally generated from effectmetadata -->

@@ -1,5 +1,7 @@
 # Wave Effect
 
+[Built-in Effects](Built-in-Effects) › **Wave**
+
 ![Effect-Wave settings](images/effect-wave.png)
 
 
@@ -21,13 +23,19 @@ Draws an animated sine, triangle, square, decaying sine, or fractal/ivy wave acr
 
 When Wave Type is set to "Fractal/ivy", Number of Waves is disabled since the fractal pattern does not use a wave frequency.
 
+Number of Waves, Thickness of Wave, Scale Height of Wave, Speed and Y Offset support [value curves](Value-Curves). Number of Waves is set in wave cycles (0.5 to 10.0); older versions used a degrees slider (180 to 3600), and sequences saved that way are converted automatically when loaded.
+
 ## Tips
 
 Use Fill Colors with Palette or Rainbow to create a solid colored band beneath the wave rather than just an outline. Fractal/ivy produces a randomized branching pattern each time rather than a repeating waveform, so Number of Waves has no effect on it.
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Value Curves](Value-Curves)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Ripple Effect](Effect-Ripple)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Wave.json, src-core/effects/WaveEffect.cpp); originally generated from effectmetadata -->

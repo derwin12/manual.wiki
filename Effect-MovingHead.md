@@ -1,50 +1,119 @@
-# MovingHead Effect
+# Moving Head Effect
+
+[Built-in Effects](Built-in-Effects) › **Moving Head**
 
 ![Effect-MovingHead settings](images/effect-movinghead.png)
 
 
-Controls pan, tilt, path, dimmer, colour, and shutter behavior for intelligent moving-head fixtures.
+Controls pan, tilt, path, pattern, dimmer, colour and shutter for intelligent moving-head fixtures. The effect works on [DMX moving head models](DMX-Model#moving-head) (and groups of them), whose channel settings tell it which DMX channel does what.
+
+Across the top of the panel, the **Fixtures** row has a checkbox for each of the moving heads 1-8 in the model or group, plus **All**, **None**, **Evens**, **Odds**, **Left** and **Right** buttons. The settings you change are written into every checked head, so different heads in one effect can do different things. Below that, the settings are on seven tabs: **Position**, **Dimmer**, **Pathing**, **Pattern**, **Control**, **Link** and **Status**. The Control tab holds a second set of tabs, **Color** and **ColorWheel**.
 
 ## Parameters
 
+### Position tab
+
 | Parameter | Type | Range | Description |
 |-----------|------|-------|-------------|
-| Pan (deg) | slider | -180 to 180 | Horizontal pan angle in degrees for the fixture |
-| Tilt (deg) | slider | -180 to 180 | Vertical tilt angle in degrees for the fixture |
-| Fan Pan | slider | -180 to 180 | Pan offset applied incrementally across grouped fixtures, fanning them apart horizontally |
-| Fan Tilt | slider | -180 to 180 | Tilt offset applied incrementally across grouped fixtures, fanning them apart vertically |
-| Groupings | slider | 1-6 | Number of fixture groupings for fan offset distribution; fixtures in the same group share pan/tilt, with fan offsets applied between groups |
-| Cycles | slider | 0-10 | Number of full movement cycles (pathing animation repeats) to complete over the effect duration |
-| MHPathDef | text | (encoded string) | Desktop-only: encoded definition string for the movement path (waypoints/curves the beam follows); authored via the desktop Effect Assist panel |
-| Scale | slider | -10 to 10 | Scales the size of the movement path; positive enlarges, negative shrinks, zero is default size |
-| Time Offset | slider | -100 to 100 | Shifts the starting point in time along the movement path, used to stagger fixtures following the same path at different phases |
-| Ignore Pan | checkbox | true/false | When enabled, keeps the fixture's current horizontal position and ignores the pan component of the path |
-| Ignore Tilt | checkbox | true/false | When enabled, keeps the fixture's current vertical position and ignores the tilt component of the path |
-| Auto Shutter | checkbox | true/false | When enabled, the shutter automatically opens when the dimmer is above zero and closes when it is zero, preventing light leaks during repositioning |
-| MH1_Settings ... MH8_Settings | text | (encoded string) | Desktop-only: per-fixture override settings for moving head fixtures 1-8, storing individual pan/tilt/other parameters that differ from the group defaults |
+| Pan (deg) | slider | -180.0 to 180.0 | Horizontal pan angle of the beam in degrees (default 0) |
+| Tilt (deg) | slider | -180.0 to 180.0 | Vertical tilt angle of the beam in degrees (default 0) |
+| Fan Pan | slider | -180.0 to 180.0 | Pan offset in degrees added step by step across the checked heads, fanning them apart horizontally (default 0) |
+| Fan Tilt | slider | -180.0 to 180.0 | Tilt offset in degrees added step by step across the checked heads, fanning them apart vertically (default 0) |
+| Groupings | slider | 1-6 | Number of groups the fan offsets are spread over; heads in the same group share the same pan/tilt, with the fan offsets applied between groups (default 1) |
+| Cycles | slider | 0.0-10.0 | Number of times a path or movement repeats over the effect duration |
 
-The following controls are iPad-only (hidden on desktop) and provide equivalent authoring through a touch-friendly UI; they have no numeric range of their own:
+Each of the Position, Dimmer, Pathing and Pattern tabs has a row of preset buttons and a **Save Preset** button for storing your own.
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| MHFixtures | custom control | Eight toggles for Moving Head slots 1-8; each flips the matching MH*_Settings entry between active and empty. Position slider changes (Pan/Tilt/Offsets/Groupings/Cycles) auto-resync into every active fixture |
-| MHIpadInfo | custom control | Explanatory banner for the Moving Head inspector |
-| MHColorRow | custom control | Single-colour authoring via a colour picker; writes one HSV colour into the active fixtures' Color: command |
-| MHColorWheelRow | custom control | Colour-wheel picker for colour-wheel fixtures — a strip of the model's wheel slots that writes a single-colour Wheel: command; hidden for RGB/CMYW fixtures |
-| MHDimmerRow | custom control | Flat-ramp 0-100% dimmer intensity slider that writes a constant Dimmer: command into the active fixtures |
-| MHPathRow | custom control | Touch canvas for drawing Bezier (line/quadratic/cubic) waypoint paths plus path presets; writes the same Path: command desktop's Effect Assist panel reads |
+### Dimmer tab
 
-Pan, Tilt, Fan Pan, Fan Tilt, and Groupings support value curves.
+The Dimmer tab has a curve editor for the dimmer level over the effect, with **On** and **Off** buttons and dimmer presets. It has no settings of its own in the table sense; the curve is stored in each head's settings.
 
-Settings are organized into tabs. On desktop, the main notebook has **Position** (Fixtures info, Pan, Tilt, Fan Pan, Fan Tilt, Groupings, Cycles), **Dimmer** (dimmer row), **Pathing** (path row, MHPathDef, Scale, Time Offset, Ignore Pan, Ignore Tilt), **Control** (Auto Shutter), and **Status**. A separate notebook selects between **Color** (colour row) and **ColorWheel** (Auto Shutter) tabs.
+### Pathing tab
+
+The Pathing tab has a canvas for drawing the path the beam follows (with **Continue**, **Clear** and **Close** buttons and path presets), plus:
+
+| Parameter | Type | Range | Description |
+|-----------|------|-------|-------------|
+| Scale | slider | -10.0 to 10.0 | Size of the movement path: positive enlarges it, negative shrinks it, 0 uses the drawn size (default 0) |
+| Time Offset | slider | -100.0 to 100.0 | Shifts the starting point along the path in time; use it to stagger heads following the same path (default 0) |
+| Ignore Pan | checkbox | true/false | Ignores the pan part of the path, so the head keeps its horizontal position and only tilts (default off) |
+| Ignore Tilt | checkbox | true/false | Ignores the tilt part of the path, so the head keeps its vertical position and only pans (default off) |
+
+If a drawn path crosses directly behind the fixture, a red warning appears under the canvas ("Path crosses behind the fixture - may cause a fast pan/tilt snap"): at that point the head would have to flip 180 degrees mid-move.
+
+### Pattern tab
+
+The Pattern tab generates pan/tilt from a parametric shape, modelled on QLC+ EFX shapes. All settings except Enable Pattern are disabled until Enable Pattern is checked.
+
+| Parameter | Type | Range | Description |
+|-----------|------|-------|-------------|
+| Enable Pattern | checkbox | true/false | Drives Pan/Tilt from the shape generator instead of (or on top of) the drawn path (default off) |
+| Shape | dropdown | Circle, Eight, Line, Line2, Diamond, Square, SquareChoppy, SquareTrue, Leaf, Lissajous | Shape the beam traces over the effect duration (default Circle) |
+| Width | slider | 0-180 | Half-width of the shape in pan degrees; labelled **Pan Size** on the desktop panel (default 90) |
+| Height | slider | 0-180 | Half-height of the shape in tilt degrees; labelled **Tilt Size** on the desktop panel (default 45) |
+| X Offset | slider | -180 to 180 | Pan-axis center of the shape in degrees; labelled **Pan Center** on the desktop panel (default 0) |
+| Y Offset | slider | -180 to 180 | Tilt-axis center of the shape in degrees; labelled **Tilt Center** on the desktop panel (default 0) |
+| Rotation | slider | 0-360 | Rotates the whole shape about its center, in degrees; animate it with a value curve to spin the shape over the effect (default 0) |
+| Start Offset | slider | 0-360 | Where along the shape the beam starts, in degrees (default 0) |
+| Head Spread | slider | -360 to 360 | Staggers the heads along the shape so they chase each other around it; only meaningful on a model group (default 0) |
+| X Frequency | slider | 0-32 | Lissajous only: pan-axis frequency multiplier (default 2) |
+| Y Frequency | slider | 0-32 | Lissajous only: tilt-axis frequency multiplier (default 3) |
+| X Phase | slider | 0-360 | Lissajous only: pan-axis phase in degrees (default 90) |
+| Y Phase | slider | 0-360 | Lissajous only: tilt-axis phase in degrees (default 0) |
+
+X Frequency, Y Frequency, X Phase and Y Phase are only enabled when Shape is Lissajous.
+
+### Control tab
+
+The Control tab contains the **Color** and **ColorWheel** tabs and the Enable Shutter checkbox. On the **Color** tab, a colour wheel sets the colour for RGB and CMYW heads; Ctrl+click (Cmd+click on macOS) on the wheel opens a colour picker so you can type an exact colour, and the wheel reaches full (100%) saturation at its edge. The **ColorWheel** tab is for heads with a colour wheel channel: it shows the model's wheel colours to pick from, plus Auto Shutter.
+
+| Parameter | Type | Range | Description |
+|-----------|------|-------|-------------|
+| Auto Shutter | checkbox | true/false | Opens the shutter automatically while the dimmer is above zero and closes it at zero, so the beam doesn't show while the head repositions (default off) |
+| Enable Shutter | checkbox | true/false | Holds the shutter open at the model's **Shutter On** value for the whole effect, for both RGB and colour wheel heads; Auto Shutter still takes over when it is on. Check Sequence warns if a shutter channel has a Shutter On value of 0 (default off) |
+
+### Link tab
+
+| Parameter | Type | Range | Description |
+|-----------|------|-------|-------------|
+| Link end position to next Moving Head effect | checkbox | true/false | Snaps every checked head's Pan/Tilt to where the next Moving Head effect on the same row starts, and forces the Dimmer to 0, so the head moves into position dark; a preview line underneath shows what was linked (default off) |
+
+### Status tab
+
+The Status tab shows the full settings text stored for each head, with a **Reset to Default** button.
+
+### Stored settings
+
+These hold the effect's data. They are hidden on the desktop panel and are filled in by the tabs above.
+
+| Parameter | Type | Range | Description |
+|-----------|------|-------|-------------|
+| MHPathDef | text | (encoded path) | The drawn path's waypoints and curves, as edited on the Pathing tab |
+| MH1_Settings | text | (encoded settings) | Settings for moving head 1: its pan, tilt, path, pattern, dimmer, colour and shutter commands |
+| MH2_Settings | text | (encoded settings) | Settings for moving head 2 |
+| MH3_Settings | text | (encoded settings) | Settings for moving head 3 |
+| MH4_Settings | text | (encoded settings) | Settings for moving head 4 |
+| MH5_Settings | text | (encoded settings) | Settings for moving head 5 |
+| MH6_Settings | text | (encoded settings) | Settings for moving head 6 |
+| MH7_Settings | text | (encoded settings) | Settings for moving head 7 |
+| MH8_Settings | text | (encoded settings) | Settings for moving head 8 |
+
+Pan, Tilt, Fan Pan, Fan Tilt, Groupings, Scale, Time Offset and the Pattern Rotation support [value curves](Value-Curves).
+
+On iPad the inspector has its own touch controls for the same settings: fixture toggles for heads 1-8, a colour picker, a colour-wheel strip (hidden for RGB/CMYW heads), a dimmer level slider, a path drawing canvas with presets, and a Link tab with a per-head preview and a Re-sync button. Changes to the position, Pattern, shutter and Link settings are copied into every active head automatically.
 
 ## Tips
 
-Assign a MovingHead model type mapped to the fixture's DMX channels before using this effect. Use the desktop Effect Assist panel to author movement paths (MHPathDef); Pan/Tilt/Fan Pan/Fan Tilt/Groupings accept value curves for smooth animated motion without keyframing every effect. Enable Auto Shutter to avoid visible light streaks while the head repositions.
+Set up the fixture as a [DMX moving head model](DMX-Model#moving-head) (or [Moving Head Adv](DMX-Moving-Head-Advance)) with its pan, tilt, dimmer, colour and shutter channels before using this effect. Pan, Tilt, Fan Pan, Fan Tilt and Groupings accept value curves for smooth motion without keyframing every effect. Enable Auto Shutter to avoid visible light streaks while the head repositions, and use the Link tab to move a head dark into the start position of its next effect.
+
+To get started quickly, **Tools › Generate Moving Head Effects** adds white moving head effects (section sweeps, chorus ping-pong, an outro and dark pre-position links) from bars and sections timing tracks; see [Generate Moving Head Effects](Menus-Tools#generate-moving-head-effects).
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [DMX Model](DMX-Model)
+- [DMX Moving Head Advance](DMX-Moving-Head-Advance)
+- [DMX effect](Effect-DMX)
+- [Value Curves](Value-Curves)
+- [Changing An Effect](Changing-An-Effect)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/MovingHead.json, src-core/effects/MovingHeadEffect.cpp, src-ui-wx/effectpanels/MovingHeadPanel.cpp); originally generated from effectmetadata -->

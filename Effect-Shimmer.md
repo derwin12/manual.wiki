@@ -1,5 +1,7 @@
 # Shimmer Effect
 
+[Built-in Effects](Built-in-Effects) › **Shimmer**
+
 ![Effect-Shimmer settings](images/effect-shimmer.png)
 
 
@@ -14,7 +16,7 @@ Rapid on/off flicker of the palette color(s), with duty-cycle control for the cl
 | Use All Colors | checkbox | true/false | When enabled, each pixel is assigned a random color from the palette every frame. When disabled, all pixels use the same color, which cycles sequentially through the palette. |
 | Pre v2017.7 Shimmer | checkbox | true/false | Uses the legacy shimmer rendering algorithm from before version 2017.7, for backward compatibility with older sequences. |
 
-Duty Factor and Cycle Count both support value curves and can be locked.
+Duty Factor and Cycle Count both support [value curves](Value-Curves).
 
 ## Tips
 
@@ -22,7 +24,12 @@ A Duty Factor of 50 gives equal on/off time. Low values create a brief flicker w
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Value Curves](Value-Curves)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Strobe Effect](Effect-Strobe)
+- [Twinkle Effect](Effect-Twinkle)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Shimmer.json, src-core/effects/ShimmerEffect.cpp); originally generated from effectmetadata -->

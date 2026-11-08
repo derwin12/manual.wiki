@@ -1,5 +1,7 @@
 # Spirograph Effect
 
+[Built-in Effects](Built-in-Effects) › **Spirograph**
+
 ![Effect-Spirograph settings](images/effect-spirograph.png)
 
 
@@ -17,7 +19,7 @@ Draws an animated spirograph (hypotrochoid/epitrochoid) pattern traced by a poin
 | Length | slider | 0-50 | How much of the spirograph curve is drawn each frame, measured in degrees. Higher values draw more of the pattern, creating a longer visible trail. |
 | Width | slider | 1-50 | Thickness of the drawn spirograph line in pixels. The line is drawn along the normal to the curve at each point. |
 
-Note: r should be <= R.
+Note: r should be <= R. All seven settings support [value curves](Value-Curves).
 
 ## Tips
 
@@ -25,7 +27,11 @@ The ratio of R to r determines the number of lobes in the pattern. Use the Anima
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Value Curves](Value-Curves)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Spirals Effect](Effect-Spirals)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Spirograph.json, src-core/effects/SpirographEffect.cpp); originally generated from effectmetadata -->

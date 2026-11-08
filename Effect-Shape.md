@@ -1,5 +1,7 @@
 # Shape Effect
 
+[Built-in Effects](Built-in-Effects) › **Shape**
+
 ![Effect-Shape settings](images/effect-shape.png)
 
 
@@ -19,7 +21,7 @@ Spawns geometric shapes, holiday objects, emoji, or an SVG image that grow, shri
 | Start Size | slider | 0-100 | Initial size of each shape when it first appears. The shape then grows or shrinks according to Growth over its lifetime. |
 | Random initial shape sizes | checkbox | true/false | When enabled (default true), each shape starts at a random size and age rather than all beginning at the same start size, creating a more organic initial appearance. |
 | Growth | slider | -100 to 100 | Rate at which each shape changes size over its lifetime. Positive values grow shapes larger, negative values shrink them (default 10). |
-| Points | slider | 2-9 | Number of points on star shapes (default 5). Only applies when Object to Draw is Star (also enabled for Ellipse/Polygon per visibility rule). |
+| Points | slider | 2-9 | Number of points on star shapes (default 5). For Ellipse it sets the height as tenths of the width (5 = half as tall as wide). Only enabled for Star and Ellipse. |
 | Rotation | slider | 0-360 | Rotation angle in degrees applied to each shape. Use a value curve to animate spinning over time. |
 | X Center | slider | 0-100 | Horizontal spawn position for shapes as a percentage of model width, when Random Location is disabled (default 50). |
 | Y Center | slider | 0-100 | Vertical spawn position for shapes as a percentage of model height, when Random Location is disabled (default 50). |
@@ -40,7 +42,7 @@ Spawns geometric shapes, holiday objects, emoji, or an SVG image that grow, shri
 Settings are organized into four tabs in the effect UI: **Shape** (Object to Draw through SVG File), **Size** (Thickness through Rotation), **Motion** (X Center through Hold Color), and **Triggers** (Fire with music through Reg).
 
 Visibility rules:
-- **Points** is only enabled when Object to Draw is Star, Ellipse, or Polygon.
+- **Points** is only enabled when Object to Draw is Star or Ellipse.
 - **Thickness** is disabled when Object to Draw is Snowflake or Emoji.
 - **Rotation** is disabled when Object to Draw is Emoji, Candy Cane, SVG, Random, or Circle.
 - **Hold Color** is disabled when Object to Draw is SVG.
@@ -53,9 +55,17 @@ Visibility rules:
 
 Use Random Location with Fade Away and Hold Color for a classic "floating shapes" background look. Enable Fire with music or Fire with timing track to synchronize new shapes to the beat instead of a steady spawn rate. Random for Object to Draw is a good way to add variety when layering multiple Shape effects.
 
+Emoji are drawn with the font chosen in **Character**. On Windows, Shape and Text effects render through DirectWrite, so if that font is not installed on the machine the substitute font Windows picks may differ from older xLights versions. Starfield, moving-shape and simple-shape effects in LOR S5/S6 sequences are imported as Shape effects.
+
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Value Curves](Value-Curves)
+- [Timing Tracks](Timing-Tracks)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [VU Meter Effect](Effect-VUMeter) (Level Shape type)
+- [Text Effect](Effect-Text)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Shape.json, src-core/effects/ShapeEffect.cpp); originally generated from effectmetadata -->

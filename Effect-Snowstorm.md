@@ -1,5 +1,7 @@
 # Snowstorm Effect
 
+[Built-in Effects](Built-in-Effects) › **Snowstorm**
+
 ![Effect-Snowstorm settings](images/effect-snowstorm.png)
 
 
@@ -19,7 +21,10 @@ Increase Trail Length for a more wind-blown, streaky look, or reduce it for shor
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Snowflakes Effect](Effect-Snowflakes)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Snowstorm.json, src-core/effects/SnowstormEffect.cpp); originally generated from effectmetadata -->

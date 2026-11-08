@@ -1,5 +1,7 @@
 # Strobe Effect
 
+[Built-in Effects](Built-in-Effects) › **Strobe**
+
 ![Effect-Strobe settings](images/effect-strobe.png)
 
 
@@ -16,11 +18,15 @@ Rapid random strobe flashes with configurable count, duration, and flash shape.
 
 ## Tips
 
-Be mindful of photosensitivity when using strobe effects in public displays.
+Be mindful of photosensitivity when using strobe effects in public displays. Flashes are placed at random positions using random palette colors; turn on **Reacts to music** to tie the number of flashes to the song's volume.
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Twinkle Effect](Effect-Twinkle)
+- [Shimmer Effect](Effect-Shimmer)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Strobe.json, src-core/effects/StrobeEffect.cpp); originally generated from effectmetadata -->

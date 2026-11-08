@@ -1,5 +1,7 @@
 # Shockwave Effect
 
+[Built-in Effects](Built-in-Effects) › **Shockwave**
+
 ![Effect-Shockwave settings](images/effect-shockwave.png)
 
 
@@ -24,19 +26,25 @@ Expanding (or repeated) ring of light from a center point, with configurable sta
 | Regex | checkbox | true/false | When enabled, the Filter text is treated as a regular expression pattern instead of a plain text match |
 | Duration (ms) | slider | 50-5000 | How long each shockwave ring expansion lasts in milliseconds after a timing mark fires; only active when a Timing Track is selected |
 
-Center X, Center Y, Radius1, Radius2, Width1, and Width2 support value curves and are lockable, as are Acceleration, Cycles, Timing Track, and Duration.
+Center X, Center Y, Radius1, Radius2, Width1, and Width2 support [value curves](Value-Curves).
 
-Settings are organized into two tabs in the effect UI: **Position** (Center X through Width2) and **Options** (Acceleration through Duration).
+Settings are organized into two tabs in the effect UI: **Position** (Center X through Width2) and **Options** (Acceleration through Duration (ms)).
 
-When Timing Track is set to a track (not blank), Filter, Regex, and Duration are enabled. When Timing Track is blank, Filter, Regex, and Duration are disabled.
+Filter, Regex, and Duration (ms) are only enabled when a Timing Track is selected. With no timing track, the rings expand **Cycles** times evenly across the whole effect; with a timing track, nothing is drawn until the first matching timing mark, and each matching mark fires **Cycles** rings one after another, each lasting **Duration (ms)**.
 
 ## Tips
 
-Use Timing Track with a Filter to trigger rings only on specific beat/labeled marks, giving precise sync to music. Negative Acceleration produces a sharp initial burst that slows as it expands; positive Acceleration produces a slow build that snaps outward. Turn off Scale to Buffer to work in absolute pixel units when precise ring sizing across differently sized models is needed.
+Use Timing Track with a Filter to trigger rings only on specific beat/labeled marks, giving precise sync to music. Negative Acceleration produces a sharp initial burst that slows as it expands; positive Acceleration produces a slow build that snaps outward. Turn off Scale to Buffer to work in absolute pixel units when precise ring sizing across differently sized models is needed. The [Ripple effect](Effect-Ripple) has the same Timing Track / Filter / Regex / Duration triggering.
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Value Curves](Value-Curves)
+- [Timing Tracks](Timing-Tracks)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Ripple Effect](Effect-Ripple)
+- [Circles Effect](Effect-Circles)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Shockwave.json, src-core/effects/ShockwaveEffect.cpp); originally generated from effectmetadata -->

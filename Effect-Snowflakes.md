@@ -1,9 +1,11 @@
 # Snowflakes Effect
 
+[Built-in Effects](Built-in-Effects) › **Snowflakes**
+
 ![Effect-Snowflakes settings](images/effect-snowflakes.png)
 
 
-Simulated falling or driving snowflakes made of 1-13 node crystal shapes, using palette colors 1 and 2.
+Simulated falling or driving snowflakes made of small crystal shapes, using palette colors 1 and 2.
 
 ## Parameters
 
@@ -23,7 +25,11 @@ Use "Driving" for a diagonal snow-drift look with two-color flakes; use "Falling
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Value Curves](Value-Curves)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Snowstorm Effect](Effect-Snowstorm)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Snowflakes.json, src-core/effects/SnowflakesEffect.cpp); originally generated from effectmetadata -->

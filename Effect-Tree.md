@@ -1,5 +1,7 @@
 # Tree Effect
 
+[Built-in Effects](Built-in-Effects) › **Tree**
+
 ![Effect-Tree settings](images/effect-tree.png)
 
 
@@ -19,7 +21,11 @@ Best used on a tree-shaped model with multiple horizontal branch rows. Increase 
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [Tree Model](Tree-Model)
+- [Changing An Effect](Changing-An-Effect)
+- [Layer Settings](Layer-Settings)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Garlands Effect](Effect-Garlands)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Tree.json, src-core/effects/TreeEffect.cpp); originally generated from effectmetadata -->

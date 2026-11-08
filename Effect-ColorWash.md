@@ -1,5 +1,7 @@
 # ColorWash Effect
 
+[Built-in Effects](Built-in-Effects) › **ColorWash**
+
 ![Effect-ColorWash settings](images/effect-colorwash.png)
 
 
@@ -9,14 +11,14 @@ Fills the display with blended palette colors, with optional horizontal/vertical
 
 | Parameter | Type | Range | Description |
 |-----------|------|-------|-------------|
-| Count | slider | 0.1-20 | Number of times the full palette color sequence cycles during the effect; higher values make color transitions happen faster |
-| Vertical Fade | checkbox | true/false | Fades the wash color from full brightness at the vertical center to black at the top and bottom edges |
-| Horizontal Fade | checkbox | true/false | Fades the wash color from full brightness at the horizontal center to black at the left and right edges |
-| Reverse Fades | checkbox | true/false | Reverses the vertical/horizontal fades so brightness is at the edges and fades to black at the center |
-| Shimmer | checkbox | true/false | Alternates between the current wash color and black on every other frame for a rapid strobe-like flicker |
-| Circular Palette | checkbox | true/false | Wraps the palette by blending the last color back into the first for a seamless continuous color loop |
+| Count | slider | 0.1-20.0 | Number of times the full palette color sequence cycles during the effect; higher values make color transitions happen faster (default 1.0) |
+| Vertical Fade | checkbox | on/off | Fades the wash color from full brightness at the vertical center to black at the top and bottom edges |
+| Horizontal Fade | checkbox | on/off | Fades the wash color from full brightness at the horizontal center to black at the left and right edges |
+| Reverse Fades | checkbox | on/off | Reverses the vertical/horizontal fades so brightness is at the edges and fades to black at the center |
+| Shimmer | checkbox | on/off | Alternates between the current wash color and black on every other frame for a rapid strobe-like flicker |
+| Circular Palette | checkbox | on/off | Wraps the palette by blending the last color back into the first for a seamless continuous color loop |
 
-The JSON declares no visibility/enable-disable rules between these settings — all six are always active regardless of the others' values.
+Count supports a [value curve](Value-Curves). All six settings are always active.
 
 ## Tips
 
@@ -24,7 +26,9 @@ ColorWash is the simplest way to put a gradient wash across a matrix. Combine Ve
 
 ## See Also
 
-- [[Built-in-Effects]]
+- [Built-in Effects](Built-in-Effects)
+- [On Effect](Effect-On)
+- [Changing Color Settings](Changing-Color-Settings)
+- [Value Curves](Value-Curves)
 
----
-*Last updated: 2026-07-01*
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/ColorWash.json, src-core/effects/ColorWashEffect.cpp); originally generated from effectmetadata -->
