@@ -14,7 +14,7 @@ It works on raw channel data, not effects, and it is **not** the way to bring a 
 > [!NOTE]
 > The channel numbers in the files are matched against the controllers you have defined, so make sure your controllers and networks are set up accurately before you convert. For LMS files, LOR networks should come first, followed by DMX starting at universe 1.
 
-<!-- SCREENSHOT: images/menus/convert.png — the xLights File Conversion window (Tools > Convert), with a file chosen and the Output Format list open -->
+![xLights File Conversion window](images/menus/convert.png)
 
 ### Formats
 

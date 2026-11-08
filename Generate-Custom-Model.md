@@ -30,7 +30,7 @@ When an automatic scan finishes, xLights switches to the Layout tab with the new
 > [!NOTE]
 > Camera scanning is available on macOS, Windows and Linux. On Linux it needs the FFmpeg runtime libraries; if they are missing xLights says what to install and goes straight to the classic flow. The webcam option is only offered on builds with live camera support.
 
-<!-- SCREENSHOT: images/menus/custom-model-method.png — the "How do you want to build this model?" picker shown by Tools > Generate Custom Model, with the four methods -->
+![Generate Custom Model method picker](images/menus/custom-model-method.png)
 
 ## The Classic Flow
 

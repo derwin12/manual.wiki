@@ -16,7 +16,7 @@ The **Sequence Settings** dialog holds the settings stored in the open sequence.
 
 The same dialog, with an extra **Wizard** tab, is used by the [new sequence wizard](New-Sequence); the Media, Faces and Audio Tracks tabs only appear when editing an existing sequence.
 
-<!-- SCREENSHOT: images/menus/sequence-settings-info.png — File > Sequence Settings on a musical sequence, Info / Media tab, showing media file, Pre:/Post:, duration and Sequence Timing with the Set Default buttons -->
+![Sequence Settings, Info / Media tab](images/menus/sequence-settings-info.png)
 
 ## Info / Media
 
@@ -91,7 +91,7 @@ Import timing marks made elsewhere, for example in Audacity, by hand, or in anot
 
 The **Media** tab lists every image, SVG, shader, video, audio and other file the sequence uses, grouped by type (**Images**, **SVGs**, **Shaders**, **Text Files**, **Other Files**, **Videos**, **Audio**). Each file is either **Embedded** (stored inside the `.xsq`) or **External** (referenced by its path on disk). Embedding makes a sequence self-contained and easier to share. Imports that create many images, such as SuperStar imports, embed them automatically. Media is loaded when the sequence opens and cached for rendering.
 
-<!-- SCREENSHOT: images/menus/sequence-settings-media.png — File > Sequence Settings > Media tab on a sequence that uses a few Pictures/Video effects, showing the type groups and the button column -->
+![Sequence Settings, Media tab](images/menus/sequence-settings-media.png)
 
 | Button | What it does |
 |---|---|

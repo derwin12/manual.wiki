@@ -16,7 +16,7 @@ Open it from **Tools › Test** or the **Test** button on the Tools toolbar.
 
 Make sure **Output to lights** is ticked at the top of the window (it is ticked when the window opens). Untick it to stop sending without closing the window. **Don't send data to unused outputs** stops xLights sending to outputs that have nothing selected.
 
-<!-- SCREENSHOT: images/menus/test-lights.png — the Test Lights window (Tools > Test) with the Controllers tab showing a controller expanded to ports and models, and the Function area on the RGB tab -->
+![Test Lights window](images/menus/test-lights.png)
 
 ## Selecting What to Test
 

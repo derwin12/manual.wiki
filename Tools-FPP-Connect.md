@@ -20,7 +20,7 @@ You can also give it a key in **File › Key bindings** (`FPP_CONNECT`). This pa
 
 When the window opens, xLights searches the network for FPP instances. If one isn't found, click **Add FPP** and type its IP address or host name; **Re-Discover** searches again. Your computer and the FPP instances should be on the same subnet, or reachable through a proxy.
 
-<!-- SCREENSHOT: images/menus/fpp-upload.png — the FPP Upload window (Tools > FPP Connect) with two or three FPP instances listed and a few sequences ticked in the lower pane -->
+![FPP Upload window](images/menus/fpp-upload.png)
 
 ### FPP Instances
 

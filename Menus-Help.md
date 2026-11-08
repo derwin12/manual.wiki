@@ -21,7 +21,7 @@
 | **Check for Updates** | Windows and Linux: checks for a newer version |
 | **About** | Shows the version and license information |
 
-<!-- SCREENSHOT: images/menus/help-menu.png — the Help menu opened from the menu bar on Windows, showing all items including Check for Updates -->
+![Help menu](images/menus/help-menu.png)
 
 ### Tip of the Day
 

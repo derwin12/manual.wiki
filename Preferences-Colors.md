@@ -4,7 +4,7 @@
 
 The **Colors** page sets the colours xLights uses to draw the sequencer and the Layout tab. Click a colour button to change it. The colours are grouped into three boxes: **Timing Tracks**, **Effect Grid** and **Layout Tab**. Colour sets can be saved and shared as theme files.
 
-<!-- SCREENSHOT: images/menus/preferences-colors.png — File > Preferences > Colors on Windows, showing the Timing Tracks, Effect Grid and Layout Tab boxes and the Import/Export/Reset Defaults buttons -->
+![Preferences > Colors page](images/menus/preferences-colors.png)
 
 ## Timing Tracks
 

@@ -4,7 +4,7 @@
 
 The **File** menu creates, opens, saves and closes sequences, opens the Preferences, Sequence Settings and Key bindings dialogs, exports a video of the House Preview, changes the show folder, and backs up or restores the show folder. New Sequence, Open Sequence, Save, Save As and Select Show Folder also have buttons on the main toolbar.
 
-<!-- SCREENSHOT: images/menus/file-menu.png — the File menu dropped down on Windows with a sequence open (so Save/Close are enabled) and a couple of Recent/Favorite Show Folders listed -->
+![File menu](images/menus/file-menu.png)
 
 | Item | Shortcut | What it does |
 |---|---|---|

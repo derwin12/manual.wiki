@@ -4,7 +4,7 @@
 
 The **Services** page is where you turn on and set up the AI services xLights can use. Once a service is enabled and configured, xLights can use it to generate colour palettes, generate images (for example for the Pictures effect), help map models when importing effects, and turn sung vocals into lyrics.
 
-<!-- SCREENSHOT: images/menus/preferences-services.png — File > Preferences > Services with the ChatGPT category expanded (token masked) and the Select Service / Test row visible at the bottom -->
+![Preferences > Services page](images/menus/preferences-services.png)
 
 ## Supported Services
 

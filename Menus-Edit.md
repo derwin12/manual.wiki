@@ -48,7 +48,7 @@ Opens the **Replace Color** window. Pick the **Find Color** and the **Replace Co
 
 The effects are not re-rendered automatically, so render (or **Render All**) afterwards to see the change.
 
-<!-- SCREENSHOT: images/menus/replace-color.png — the Replace Color window (Edit > Color Replace with a sequence open), showing Find Color, Replace Color and Selected Effects Only -->
+![Replace Color window](images/menus/replace-color.png)
 
 ### Effect Symbols
 

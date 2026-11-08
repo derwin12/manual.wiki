@@ -52,7 +52,7 @@ Then switch the show folder back to your own.
 2. Choose **Import › Import Effects** and select the donor `.xsq`, `.xsqz` or `.zip`.
 3. The **Map Channels** window opens.
 
-<!-- SCREENSHOT: images/menus/import-map-channels.png — the Map Channels window (Import > Import Effects with an .xsqz donor) showing your models on the left with some Map To entries filled, the source list on the right, and Show Compare ticked with the two previews -->
+![Map Channels window](images/menus/import-map-channels.png)
 
 The window has your models on the left and the donor's models, groups and submodels (the **sources**) on the right. Model groups are shown in blue.
 

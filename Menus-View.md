@@ -15,7 +15,7 @@ The View menu zooms the sequencer, shows and hides toolbars and windows, and sav
 | **Perspectives ›** | Saves and loads arrangements of windows. See [Perspectives](View-Perspectives) |
 | **Windows ›** | Shows or hides each window, and docks or resets them. See [Windows](View-Windows) |
 
-<!-- SCREENSHOT: images/menus/view-toolbars-menu.png — View > Toolbars submenu opened, showing the toolbar list, AC Toolbar, Show AC Ramps and Reset Toolbars -->
+![View > Toolbars submenu](images/menus/view-toolbars-menu.png)
 
 ### Zoom In and Zoom Out
 

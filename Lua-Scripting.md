@@ -15,7 +15,7 @@ Scripts drive xLights through the same automation commands that the `xlDo` comma
 
 Open it from **Tools › Run Scripts**.
 
-<!-- SCREENSHOT: images/menus/run-scripts.png — the Run Scripts window (Tools > Run Scripts) with a script selected, showing its description and some output in the log pane -->
+![Run Scripts window](images/menus/run-scripts.png)
 
 | Control | What it does |
 |---|---|
@@ -28,6 +28,8 @@ Open it from **Tools › Run Scripts**.
 Right-click the list for **View Script** (opens it in your text editor) and **Open Folder** (opens the folder it is in).
 
 Example scripts are published on GitHub rather than inside the installer, so they can be updated without a new xLights release: browse them at [xLights/resources/scripts](https://github.com/xLightsSequencer/xLights/tree/master/resources/scripts), or use **Download**.
+
+![Download Scripts window](images/menus/download-scripts.png)
 
 > [!WARNING]
 > A script can change or overwrite files in your show folder (sequences, exports) and upload to your controllers. **Back up your show folder before running an unfamiliar script**, just as you would before a batch render.

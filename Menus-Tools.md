@@ -6,6 +6,8 @@
 
 The Tools menu holds the utilities that work on your hardware, your show folder or the open sequence as a whole: testing lights, checking and packaging sequences, uploading to controllers, exporting reports, and a set of generators.
 
+![Tools menu](images/menus/tools-menu.png)
+
 | Item | What it does |
 |---|---|
 | **Test** | Sends test patterns to your lights. See [Test](Tools-Test) |
@@ -201,7 +203,7 @@ Adds sparse white [Moving Head](Effect-MovingHead) effects to your moving head m
 > [!TIP]
 > Create the timing tracks first with the audio analysis (Vamp) plugins. The QM Segmenter only groups similar-sounding sections (1, 2, 3...), so listen to the song and tick Chorus on the label that repeats as the chorus. Lowering its number of segment types (for example 4-5) gives fewer labels to choose from. If the bars track is very short per bar you are warned that it may be a beats track.
 
-<!-- SCREENSHOT: images/menus/generate-moving-head-effects.png — the Generate Moving Head Effects dialog (Tools > Generate Moving Head Effects, with a sequence containing MH models plus bars and sections timing tracks), showing the settings and the Chorus/Peak label rows -->
+![Generate Moving Head Effects dialog](images/menus/generate-moving-head-effects.png)
 
 ### Convert
 

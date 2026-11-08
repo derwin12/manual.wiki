@@ -6,7 +6,7 @@ The **Preferences** dialog holds the global xLights settings. Most are stored in
 
 On Windows and Linux the dialog lists its pages down the left side, each with an icon; click a page to show its settings on the right, then click **OK** to keep your changes or **Cancel** to discard them. On macOS it is a native settings window with the pages as icons along the top, and changes take effect straight away.
 
-<!-- SCREENSHOT: images/menus/preferences-dialog.png — File > Preferences on Windows, showing the page list on the left with the Sequences page selected -->
+![Preferences dialog](images/menus/preferences-dialog.png)
 
 > [!NOTE]
 > Preferences can't be opened when xLights is running in read-only mode.

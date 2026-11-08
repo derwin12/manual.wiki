@@ -17,7 +17,7 @@ The Audio menu sets the playback speed and volume used while you sequence. It do
 | **Very Quiet** | About a tenth of full volume |
 | **Silent** | No sound |
 
-<!-- SCREENSHOT: images/menus/audio-menu.png — the Audio menu opened from the menu bar, showing the speed and volume radio items -->
+![Audio menu](images/menus/audio-menu.png)
 
 ### Speeds
 
