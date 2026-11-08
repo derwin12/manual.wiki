@@ -6,7 +6,7 @@
 
 Drag an effect icon from the **Effects** toolbar and drop it on the row of the model you want it to play on. With a timing track active, the effect fills the space between the two timing marks where you drop it. Then drag either end of the effect to make it longer or shorter.
 
-<!-- SCREENSHOT: images/sequencer/drag-effect-from-toolbar.png — the Effects toolbar above the grid with an effect icon (e.g. Bars) being dragged onto a model row between two timing marks of an active timing track -->
+![Dragging an effect from the Effects toolbar onto a model row](images/quick-start/drop-bars-effect.png)
 
 If no timing track is active you can still drop an effect; it is one second long.
 

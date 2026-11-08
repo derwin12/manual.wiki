@@ -15,7 +15,7 @@ Model groups have a group symbol after their name. Double-click a group's name t
 1. **Pick a timing track.** Click the circle to the left of the timing track's name (for example *Tempo (120 BPM)*). Its marks are drawn down through the grid, and effects snap to them.
 2. **Drop an effect.** Drag the **Bars** icon from the **Effects** toolbar and drop it on the *Arch1* row. It fills the space between the two timing marks where you drop it.
 
-   <!-- SCREENSHOT: images/quick-start/drop-bars-effect.png — Sequencer tab with a beat timing track active and a Bars effect just dropped on the Arch1 row between two marks, Effects toolbar visible above the grid (ShowFolderAI show, any song) -->
+   ![A Bars effect just dropped between two bar marks](images/quick-start/drop-bars-effect.png)
 
 3. **Stretch it.** Drag either end of the effect to make it longer or shorter.
 4. **Change its settings.** The selected effect's settings are in the **Effect Settings** window. For example, drag the Bars **Palette Rep** slider from 1 to 2 for more, thinner bars.
