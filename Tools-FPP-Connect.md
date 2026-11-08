@@ -65,7 +65,7 @@ An **Upload Progress** window then shows:
 
 **Cancel** stops the upload. If **Keep Open** is ticked, the FPP Connect window stays open after the upload so you can upload again, for example after fixing a failed device; xLights remembers this setting. Upload and discovery problems are written to the log with extra detail, which helps when asking for help.
 
-<!-- SCREENSHOT: images/menus/fpp-upload-progress.png — the Upload Progress window after an FPP Connect upload has finished, showing per-step / per-controller results and the summary line -->
+![FPP Connect Upload Progress window](images/menus/fpp-upload-progress.png)
 
 ## See Also
 

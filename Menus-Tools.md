@@ -66,7 +66,7 @@ Some checks can be turned off on the **Check Sequence** page of [Preferences](Fi
 
 To check many sequences at once, run the **BatchCheckSequence** script from **Tools › Run Scripts**; it opens a report for each sequence you pick. See [Lua Scripting](Lua-Scripting).
 
-<!-- SCREENSHOT: images/menus/check-sequence-report.png — the Check Sequence HTML report in a browser (Tools > Check Sequence with a sequence open), showing the table of contents with error/warning counts and the issue stepper -->
+![Check Sequence report in a browser](images/menus/check-sequence-report.png)
 
 ### Cleanup File Locations
 
@@ -104,7 +104,7 @@ Click **Ok** to start. A **Batch Render** window lists each sequence with its st
 > [!TIP]
 > Tick **Bell on render completion or error** in **Preferences › Effects Grid** to hear a bell when the batch finishes or a render fails. The log also records how long the batch took and whether it finished or was cancelled.
 
-<!-- SCREENSHOT: images/menus/batch-render-progress.png — the Batch Render progress window part-way through a batch (Tools > Batch Render, tick 3-4 sequences, Ok), showing per-sequence status/time, time left, Stop and Copy Results -->
+![Batch Render progress window](images/menus/batch-render-progress.png)
 
 ### FPP Connect
 
