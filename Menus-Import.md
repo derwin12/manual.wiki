@@ -4,124 +4,126 @@
 
 ## Import
 
-![](images/manual/2022-08-02-20h45-58.png)
+| Item | What it does |
+|---|---|
+| **Import Effects** | Imports effects from another sequence into the open sequence, mapping the other sequence's models onto yours |
+| **Open Original File ›** | Lists the sequences this sequence's effects were imported from; choose one to import from it again |
 
-### Import Effects
+Both need an open sequence. **Import Effects** can also be given a key in **File › Key bindings** (`IMPORT_EFFECTS`) or run from the [Command Palette](Command-Palette).
 
-The import effects dialog allows the user to import effects from other sequences in the currently open sequence. This option should be used when importing purchased sequences from different vendors.
+## Import Effects
 
-![](images/manual/image-515.png)
+Import Effects copies effects from another sequence into the open one. Use it to bring purchased vendor sequences into your own layout, to share effects between your own sequences, or to reuse effects from an older sequence.
 
-The Import Effect dialog supports multiple sequence file formats. xLights, Light-o-rama S4, S5, SuperStar, Vixen 2, Vixen 3(limited), HLS, LSP, VSA File formats are all supported.
+It reads these formats:
 
-![](images/manual/image-168.png)
+| Format | Files |
+|---|---|
+| xLights sequence | `.xsq`, and older `.xml` sequences |
+| xLights sequence package | `.xsqz`, `.zip`, `.piz` |
+| Light-O-Rama | S4 music `.lms` and animation `.las`, Pixel Editor `.lpe`, S5/S6 `.loredit` |
+| SuperStar | `.sup` |
+| Vixen | Vixen 2 `.vix`, Vixen 3 `.tim` (limited) |
+| HLS | `.hlsIdata` |
+| LSP | LSP 2 `.msq` |
+| VSA | `.vsa` |
+
+> [!NOTE]
+> Sequences last saved with xLights older than 2020 are no longer directly supported. You are warned when you open one; open and save it with a 2025 version of xLights first to migrate it properly.
 
 ### Importing an xLights Sequence
 
-The following example describes how to use this function to import an effects from an xLights XSQ/XML sequence.
+This example imports effects from an xLights sequence or package, from another user or from one of your own older sequences.
 
-* First ensure that you have created or opened an existing sequence that has the models added to the sequencer that you wish to import to. Note you must select a View first. If there are no models or groups displayed on the Sequencer, then you won’t be presented with any models to import to.
+First, create or open the sequence you want to import *into*, and make sure the models you want to import onto are in the sequencer (add them in Display Elements, or pick a view). If no models or groups are shown on the Sequencer tab, there is nothing to map to.
 
-This process can be used to
+#### Step 1 - Study the donor sequence (optional)
 
-* Import effects from a xLights sequence from another user
-* Import effects from another of your (e.g. older) xLights sequence into an existing xLights sequence
-
-#### Step 1
-
-Create a new directory and unzip the sequence files to that directory. It is recommended to create this directory within your show folder. The zip file should contain the xlights\_rgbeffects.xml, the sequence.xsq or sequence.xml and any other required files(image, shader, etc files). Change the show folder in xLights to point to the new directory. Copy the music file to the new folder if missing.
-
-![](images/manual/image-426.png)
-
-Open the sequence, click on Render All and Save the sequence. You should be able to see how the lights flow in the layout window. Study the sequence and determine which models you wish to copy to your own models.
-
-![](images/manual/image-1036.png)
+It helps to watch the donor sequence first. Unzip it into a new folder (inside your show folder is a good place) - the package should contain `xlights_rgbeffects.xml`, the `.xsq` and any images, shaders and so on - and switch your show folder to it. Copy the music in if it's missing. Open the sequence, **Render All**, and watch it in the House Preview to decide which of its models you want to copy onto which of yours.
 
 > [!TIP]
-> Print out the model names from the shared sequence as you will need to know those when you import.
+> Note down the names of the donor models you want. Look for the right number of elements: if you have 4 windows but the donor sequence has 8, pick the 4 you like best.
 
-Look for the correct quantity of elements in the donor sequence that will match your elements. For example If you have 4 windows but the donor sequence has 8, pick the 4 windows that you want to copy.
+Then switch the show folder back to your own.
 
-Make a note of the names of each donor model you want to copy to a model of your own layout. Watch the sequence several times.
+#### Step 2 - Map the models
 
-#### Step 2
+1. Open (or create) your sequence and make sure your models are in the sequencer.
+2. Choose **Import › Import Effects** and select the donor `.xsq`, `.xsqz` or `.zip`.
+3. The **Map Channels** window opens.
 
-Make sure you have the appropriate music file in your own media show directory. Close the sequence you were watching, go to the controller tab and change the show folder back to your own directories.
+<!-- SCREENSHOT: images/menus/import-map-channels.png — the Map Channels window (Import > Import Effects with an .xsqz donor) showing your models on the left with some Map To entries filled, the source list on the right, and Show Compare ticked with the two previews -->
 
-If importing into a new sequence, then
+The window has your models on the left and the donor's models, groups and submodels (the **sources**) on the right. Model groups are shown in blue.
 
-* Create a new musical sequence, select timings and add your display elements or select a view.
-* Save the sequence.
+- Drag a source onto the **Map To** column of the row you want it on. Or highlight the Map To cell and double-click a source, or highlight a source and double-click the Map To cell.
+- Sources that are used turn grey, but can still be used again.
+- The number beside each source is how many effects it has, which helps you decide what's worth mapping.
+- **Auto Map** maps models whose names (or aliases) match. **AI Map** asks an AI service to suggest mappings (when one is set up on **Preferences › Services**; see [Preferences › Services](Preferences-Services)). Check the suggestions before clicking Ok - automatic matches aren't always right.
+- The **Timing Tracks** list at the top left chooses which of the donor's timing tracks to import.
+- **Save Map** saves the mapping to a file; **Load Map** loads one. You can load more than one mapping file in turn: if a loaded map would overwrite mappings already in place you are asked whether to **Replace** them or **Add Additional** mappings on top, so several maps can be stacked.
+- **Update Aliases w/ Maps** adds each source name as an alias on the model it's mapped to, so next time Auto Map finds it.
 
-Else
+Click **Ok** to import.
 
-* Open the sequence you want to import into, add your display elements or select a view.
+#### Finding Your Way Around
+
+| Control | What it does |
+|---|---|
+| **Filter models** / **Filter sources** | Show only the matching rows of your models or of the sources. This only changes what you see: **Ok**, **Save Map**, **Auto Map** and **Clear All** still act on hidden rows |
+| **Hide Unmapped** | Shows only the rows that have a mapping |
+| **Show Compare** | Shows the vendor's model next to yours, so you can see whether they look alike. Hover over or click one of your models and a source to compare them (only for xLights sequences). Drag to resize the previews, double-click to reset |
+| **Show Timeline** | Shows the timing tracks |
+
+Right-click your models for **Select All**, **Select None**, **Collapse All**, **Expand All**, **Show All Mapped Models**, **Auto Map Selected**, **Sort by Name** / **Sort by Master View**, **Sort Submodels By Name**, **Clear All**, **Clear Selected**, **Add Empty Group** and **Edit Display Elements...**.
+
+Right-click the sources for **Auto Map Selected** and **Sort by Name** / **Sort by Master View** (**Sort in File Order** for non-xLights files). Right-click a **group** in the sources and choose **Add Group to Layout and Map** to add that group to your layout and map it in one step. Groups added this way are only kept if you click Ok; **Cancel** removes them again.
+
+#### Import Options
+
+| Option | Meaning |
+|---|---|
+| **Time Adjust (ms)** | Moves the imported effects later (positive) or earlier (negative) |
+| **Map CCR/Strand** | Also map individual strands of CCR-style models |
+| **Erase existing effects on imported models** | Clears effects already on a model before importing onto it |
+| **Lock effects on import** | Locks the imported effects |
+| **Convert Render Style** | When mapping a model to a group, changes the render style to *Per Model* where that makes sense, so the effect lands on each model in the group |
+| **Record donor sequence in this sequence's metadata** | Remembers which sequence the effects came from, so it shows under Meta Data in Sequence Settings and can be reopened from **Import › Open Original File** |
+| **Import Model Blend Mode** / **Blend Mode** | Imports the donor models' layer blending settings |
+| **Import matrix face definitions into the sequence (embedded)** | On by default. Matrix (image) faces on the imported models are stored in this sequence, with their images embedded, instead of being added to your models in the layout. Node and Coro faces are not affected |
+| **Import Media** / **View/Change Options** | For packages: copies the package's media (audio, images, videos...) into your show, and chooses where |
+
+If any imported videos are in a format that won't play on every platform (for example AVI), xLights offers to convert them during the import rather than the next time the sequence is opened.
 
 > [!TIP]
-> Ensure that your models are in your sequencer view before you start the import , else you won’t have any models to import into.
+> Importing the same donor into many sequences? The **BatchImportSequences** Lua script imports sequences or packages from a folder into a destination show using Auto Map or a mapping file. See [Lua Scripting](Lua-Scripting).
 
-Select Import, Import Effects
+## Open Original File
 
-Select the donor sequence xLights XSQ/XML or the Zip File.
+When **Record donor sequence in this sequence's metadata** was ticked during an import, the donor sequence is listed under **Import › Open Original File**. Choose it to open the Import Effects mapping window on that file again, for example to import a model you missed. The list is also shown, and can be added to, changed or cleared, on the Meta Data tab of [Sequence Settings](Sequence-Settings). If the file has since been moved or deleted you are told so.
 
-![](images/manual/2022-08-02-20h49-24.png)
+## Importing a SuperStar Sequence
 
-A model mapping window is displayed. On the top left is a list containing the timing tracks to import. On the left are the models and model groups from YOUR layout/sequencer tab("Model"). 'Blue' items are Model Groups. On the right is a list of models/groups/submodels ("Available") that contain effects from the sequence being imported. Click and drag a model name from the right list to the ‘Map To’ column in the row that you want to import the model to. You may also highlight the "Map To" cell and double click on a "Available" model to map it or highlight a "Available" model and double click the "Map To" cell.
+Choose **Import › Import Effects**, change the file type to **SuperStar File (\*.sup)** and select the file. In the **SuperStar Import** window:
 
-![Import Dialog](images/manual/2022-08-02-20h53-53.png)
+| Setting | Meaning |
+|---|---|
+| **Select Model** | The xLights model to import onto. SuperStar import is designed for CCR ribbon trees |
+| **Image Resizing** | How SuperStar pictures are resized to the model: **None**, **Exact Width**, **Exact Height**, **Exact Width or Height** or **All** (the default, so pictures scale with the rest of the effects on a model of a different size) |
+| **X Size**, **Y Size**, **X Offset**, **Y Offset** | Position and scale. X/Y Size is only used for Visualization sequences |
+| **Layer Blend** | The blend used between imported layers |
+| **Timing Adjustment (ms)** | Moves the imported effects in time |
 
-Models in the "Available" list will turn gray when used. These items can still be used multiple times even when grayed out.
+xLights turns the SuperStar images into pictures embedded in the sequence (you are asked for a group name / prefix for them), and adds them to the model as Pictures and Morph effects.
 
-![](images/manual/2022-08-02-20h51-22.png)
+## Importing a LOR Sequence
 
-When done, select "Save Mapping", and save the XMAP file. This XMAP file can then be loaded in the future when mapping another sequence from the same layout.
+Importing a Light-O-Rama sequence works the same way, but LOR's channels and your xLights models need to line up. For S5/S6 (`.loredit`) sequences:
 
-![](images/manual/image-337.png)
-
-Click OK when done.
-
-### Mapping Dialog Options
-
-The Import Effects mapping dialog provides a number of options to make mapping larger or repeated imports faster.
-
-* **Load Mapping / multiple map files** – A previously saved XMAP file can be loaded to populate the Map To column. You can load more than one mapping file in succession. When a loaded mapping would overwrite mappings that are already in place, you are prompted to either **Replace** the existing mappings or **Add Additional** mappings on top of them, so several maps can be stacked together.
-* **Clear All / Clear Selected** – Clear every mapping at once, or clear only the highlighted rows, without having to start the dialog over.
-* **Number of effects** – The left side of the mapping list shows how many effects each model in the donor sequence contains, helping you decide which elements are worth mapping.
-* **Convert to Per Model** – When importing onto a model group, effects can be converted to render Per Model so they map onto the individual models in the group.
-* **Add empty group** – While mapping you can add an empty group to map effects into.
-* **Submodels** – Submodels can be sorted within their model and unmapped submodels can be hidden to reduce clutter. Models are matched to your layout by alias where one exists.
-* **Show Timeline** – Lyric/phoneme timing tracks are mapped using checkboxes, and the dialog remembers your show-timeline preference between sessions.
-
-A key binding can be assigned to open the Import Effects window directly. See the Key Bindings dialog to set one.
-
-### AI and Lua Auto-Mapping
-
-When one or more AI Services are enabled (see Preferences → Services), xLights can attempt to automatically map the donor sequence's models to the models in your layout, matching them by name and characteristics. Review and adjust the suggested mappings before clicking OK, as automatic matches are not guaranteed to be correct.
-
-Sequence importing and auto-mapping can also be driven from Lua scripts, allowing repetitive imports to be automated.
-
-### Importing a SuperStar Sequence
-
-Change the File Type drop-down to SUP. Then select the SuperStar Sequence File.
-
-![File Select Dialog](images/manual/image-947.png)
-
-The SuperStar Import Dialog will then appear. Select the xlights model to import the SuperStar file onto.
-
-![](images/manual/image-569.png)
-
-xLights will create pictures from the SuperStar files. The next dialog asks the user to select a folder to save these pictures files too. In the file name field set the 'base' file name. This 'base' name is used as the file name root of all the saved image files. In most cases just set the 'base' name to the SUP file name.
-
-![](images/manual/image-657.png)
-
-The SUP file will then be imported to the specified model as picture and morph effects.
-
-![](images/manual/image-107.png)
-
-### Importing a LOR Sequence
-
-Importing a LOR sequence follows the same steps as described above. However, depending on the LOR hardware setup, channel definitions in LOR and correspondingly in xLights need to align. See discussion within Tutorials Section, Coming Over from LOR.
+- Effects on LOR motion-row regions (strands, tiers, columns) land on the matching part of the model, and custom motion rows (bows, outlines, arms, stripes...) are listed as their own sources so you can map them to submodels or groups.
+- Most LOR effect types are carried across, including pictures and GIFs, starfield, moving shapes, spin fade and simple shapes; Single Block becomes Morph, and sketches (drawings, singing faces) become SVG pictures. Later LOR rows draw on top, using as few layers as possible.
+- Singing faces get lip-sync timing tracks built from their mouth shapes (one per voice), and each face can be mapped onto a model as a Faces effect driven by that track.
 
 See [Coming from LOR](Coming-from-LOR).
 
-<!-- manual-source: chapters/chapter-five-menus/import.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/import_export/ImportEffects.cpp, src-ui-wx/import_export/xLightsImportChannelMapDialog.cpp, src-ui-wx/import_export/SuperStarImportDialog.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp); originally from manual chapters/chapter-five-menus/import.md -->

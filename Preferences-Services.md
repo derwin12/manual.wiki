@@ -2,54 +2,61 @@
 
 [Menus](Menus) › [File](Menus-File) › [Preferences](File-Preferences) › **Services**
 
-The Services page (under Preferences) is where you enable and configure the third-party AI services that xLights can use. Once a service is enabled and configured, xLights can call it to generate color palettes, generate images (for example for the Pictures effect), and assist with automatically mapping imported sequences.
+The **Services** page is where you turn on and set up the AI services xLights can use. Once a service is enabled and configured, xLights can use it to generate colour palettes, generate images (for example for the Pictures effect), help map models when importing effects, and turn sung vocals into lyrics.
 
-<!-- TODO: screenshot -->
+<!-- SCREENSHOT: images/menus/preferences-services.png — File > Preferences > Services with the ChatGPT category expanded (token masked) and the Select Service / Test row visible at the bottom -->
 
 ## Supported Services
 
-xLights ships with a number of built-in AI service providers. Which ones appear depends on your platform and on which services you have enabled.
+Each service is a category in the property grid. What each one can do:
 
-| Service | Notes |
-| --- | --- |
-| **ChatGPT** | OpenAI's hosted models. Requires an API key. |
-| **Claude / Anthropic** | Anthropic's hosted models. Requires an API key. |
-| **Gemini** | Google's hosted models. Requires an API key. |
-| **Generic OpenAI** | Any local or remote service that implements the OpenAI v1 API. You supply a Base URL and an API key. |
-| **Ollama** | Locally hosted models running through Ollama. |
-| **Apple Intelligence** | On supported Apple Silicon Macs. |
+| Service | Color Palette | Images | Mapping | Speech to Text | Settings |
+|---|---|---|---|---|---|
+| **ChatGPT** | Yes | Yes | | | **Bearer Token**, **Model**, **Image Model** |
+| **Claude** | Yes | | Yes | | **API Key**, **Model** |
+| **ollama** | Yes | | | | **Host**, **Port**, **Https**, **Model** |
+| **Gemini** | | Yes | | | **API Key**, **Model** |
+| **Generic OpenAI Client** | Yes | Yes | | Yes | **Base URL**, **API Key**, **Completion Model**, **Image Model**, **Transcribe Model** |
+| **Apple Intelligence** | Yes (macOS 26+) | Yes (macOS 15.4+) | | Yes | *(no keys needed)* |
+| **OpenVINO (local)** | | Yes | | Yes | **Inference Device**, model folders, image size and steps. Only in builds that include OpenVINO |
 
-Additional services can be supplied as plug-ins (placed in the `ai_plugins` folder next to the xLights executable) and will appear in the list automatically when present.
+ChatGPT, Claude, ollama and the Generic OpenAI Client also offer a **Prompt** feature, used for general text requests such as model mapping.
+
+* **Generic OpenAI Client** works with any local or remote service that implements the OpenAI v1 API; point **Base URL** at it.
+* **ollama** runs models on your own computer (or another on your network) through Ollama; no key is needed.
+* **Apple Intelligence** only appears on Apple Silicon Macs, and runs on the Mac itself.
+
+Additional services can be supplied as plug-ins in an `ai_plugins` folder next to the xLights program; they appear in the list automatically.
 
 ## Configuring a Service
 
-Each service is configured in the property grid at the top of the page. The settings available depend on the service, but generally include:
+For each service:
 
-* **Enable** checkboxes for each feature the service can be used for - **Color Palette**, **Images**, and **Mapping**. You can enable a service for just the features you want it to handle.
-* An **API Key** (entered as a masked/secret field) for the hosted services that require one. The Generic OpenAI client also has a **Base URL** field for pointing at a local or remote endpoint.
-* A **Model** dropdown, and for services that can also create images, an **Image Model** dropdown.
-
-<!-- TODO: screenshot -->
+* Tick the **Enable** box for each feature you want that service to handle, for example **Enable Color Palette** or **Enable Images**. You can use one service for palettes and another for images.
+* Enter the **API Key** or **Bearer Token** for hosted services. It is shown masked.
+* Choose the **Model** to use (and **Image Model** where offered).
 
 ### Model Lists
 
-For ChatGPT, the Generic OpenAI client, and Ollama, xLights can fetch the list of available models directly from the server and present it as a dropdown, so you can simply pick the model you want to use rather than typing its name. The list is refreshed when you change the service's credentials or endpoint. A model picker is also available in the AI image generation dialog.
+ChatGPT, the Generic OpenAI Client and ollama fetch the list of available models from the server and show **Model** as a drop-down, so you can pick a model rather than typing its name. The list is fetched again when you change the key, address or port. The AI image generation dialog has a model picker too.
 
 ## Testing a Service
 
-At the bottom of the page, choose a configured service from the **Select Service** dropdown and click **Test** to confirm that xLights can reach it. xLights reports whether the service responded successfully, or shows the error returned by the service if it could not be reached or is not yet fully configured.
-
-<!-- TODO: screenshot -->
+At the bottom of the page, choose an enabled service from **Select Service** and click **Test**. xLights reports **Service ... is valid** if the service answered, or shows the error it returned. If the service isn't fully configured yet, you are told which settings to check.
 
 ## What the Services Are Used For
 
-Once enabled, the configured services are available from elsewhere in xLights:
-
-* **Color palette generation** - generate a color palette from a text description in the Generate Palette dialog.
-* **Image generation** - generate an image from a text prompt, for example to use with the Pictures effect.
-* **Sequence mapping** - assist with automatically mapping models when importing a sequence from another layout.
+| Feature | Where you use it |
+|---|---|
+| **Color Palette** | **Generate Palette** on the Colors panel's palette menu creates a palette from a text description |
+| **Images** | **Tools › Generate AI Image**, the **AI Generate...** button on the Pictures effect, and **AI Generate...** on the **Media** tab of [Sequence Settings](Sequence-Settings#media). |
+| **Mapping** | Helps auto-map models in **Import › Import Effects** |
+| **Speech to Text** | **AI Speech 2 Lyrics** on a timing track's right-click menu (in a sequence with audio) turns the vocals into lyrics |
 
 > [!NOTE]
-> The features that are actually available depend on the capabilities of the selected provider and your platform. For example, some Apple Intelligence features require a recent version of macOS, and not every provider can generate images.
+> Which features are available depends on the services you have enabled and on your platform. If no service is enabled for a feature, its menu items and buttons are hidden or report that no service is configured.
 
-<!-- manual-source: chapters/chapter-five-menus/file/settings/services.md @ 72771a0 -->
+> [!TIP]
+> The **API Port** on the [Output](Preferences-Output) page is a different thing: it lets AI tools outside xLights (through its MCP server) drive xLights, rather than xLights calling an AI service.
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/ServicesPanel.cpp, src-core/ai/ServiceManager.cpp, src-core/ai/chatGPT.cpp, src-core/ai/claude.cpp, src-core/ai/gemini.cpp, src-core/ai/ollama.cpp, src-core/ai/GenericClient.cpp, src-core/ai/AppleIntelligence.cpp, src-core/ai/OpenVINOService.cpp, src-core/ai/aiType.h); originally from manual chapters/chapter-five-menus/file/settings/services.md -->

@@ -2,77 +2,83 @@
 
 [Menus](Menus) › [File](Menus-File) › [Preferences](File-Preferences) › **Sequences**
 
-## Sequences
+The **Sequences** page controls rendering and saving, the render cache, autosave, the FSEQ file format and folder, where xLights looks for media, and the default view for new sequences.
 
-![](images/manual/image-31.png)
+| Setting | Meaning |
+|---|---|
+| **Render on Save** | Render all effects before saving (see below). On by default |
+| **Low Definition Render** | Let models such as matrices and trees render at a lower resolution while you sequence, to speed up rendering |
+| **Save FSEQ File On Save** | Write the rendered data to the `.fseq` file when you save. On by default |
+| **Default Model Blending for New Sequences** | **Enabled** or **Disabled**: the starting value of **Allow Blending Between Models** in new sequences |
+| **Render Cache** | **Enabled**, **Locked Effects Only** or **Disabled** (see below) |
+| **Maximum Render Cache Size:** | **Unlimited**, or from **100 MB** to **200 GB** |
+| **Render Cache Directory** | Where the render cache is stored (see below) |
+| **Auto Save Interval** | **Disabled**, **3 Minutes** (default), **5 Minutes**, **10 Minutes**, **15 Minutes** or **30 Minutes** (see below) |
+| **FSEQ Version** | The `.fseq` file format (see below) |
+| **FSEQ Directory** | Where `.fseq` files are written (see below) |
+| **Media/Resource Directories** | Extra folders searched for audio, images and videos (see below) |
+| **Default View for New Sequences** | The view preselected in the new sequence wizard, which decides which models populate the Master View |
 
-### Render On Save
+## Render on Save
 
-The default setting is to render all the effects of all the models and groups when saving the XML. If this setting is unchecked (i.e. to turn off), then it will only save the sequence XML file when you click Save/Save As, resulting in a very fast save operation. If unchecked, then Render All must be used to populate the render buffer. You must Render All and then File Save to create a up to date FSEQ file.
+When ticked, **Save** and **Save As** render every effect on every model and group, then save the sequence and the `.fseq` file. The toolbar buttons then read **Render All and Save** and **Render All and Save As**.
 
-### Low Definition Render
+When unticked, saving only writes the `.xsq` file, which is very quick, but the `.fseq` file isn't brought up to date. Use **Render All** before saving when you need a current `.fseq`, for example before uploading to FPP.
 
-When Enabled model like matrixes and trees can be set to render at a smaller resolution to help lower render times during sequencing.
+## Save FSEQ File On Save
 
-### Default Model Blending for New Sequences
+Writes the current rendered data to the `.fseq` file when you save. If this is off, the `.fseq` isn't written and you have to **Render All** after opening a sequence to see it play. Leave it ticked unless you have a reason not to.
 
-When enabled, the Model Blending option in the sequence settings dialog will be enabled when creating a new sequence.
+## Render Cache
 
-### Default Sequence Duration and FPS
+The render cache stores the rendered frames of each effect in memory and on disk, so unchanged effects don't need to be rendered again. This can speed up rendering a lot.
 
-These settings let you choose the default sequence length and frame rate (fps) used when creating a new sequence, so you don't have to adjust them each time. The duration applies to animation sequences (media sequences take their length from the audio file), and the fps sets the default timing for new sequences.
+| Choice | Meaning |
+|---|---|
+| **Enabled** | Cache every effect |
+| **Locked Effects Only** | Cache only effects you have locked |
+| **Disabled** | Don't cache; render everything each time |
 
-### Default View For New Sequences
-
-![](images/manual/image-34.png)
-
-Select a View to default as the Master View when creating a new sequence.
-
-### Render Cache
-
-![](images/manual/image-412.png)
-
-Render Cache allows xLights to render an effect or group of effects once and then save the individual frames in memory (and on disk) so it doesn't need to render the frames again. This can speed up render times, as xLights does not need to re-render unchanged effects.
+**Maximum Render Cache Size:** limits how much disk space the cache may use.
 
 ### Render Cache Directory
 
-This defines where the render cache files are saved on disk. If "Use Show Folder" is 'checked' xLights will use the current show folder. If 'unchecked' and a folder path is specified all the Render Cache data will be saved to that location. If this folder doesn't exist (move computers or remove a harddrive) the Render Cache directory will default back to the show directory.
-
-![](images/manual/image-759.png)
+With **Use Show Folder** ticked, the cache is stored in the show folder. Untick it and choose a folder to keep the cache elsewhere, such as a fast local drive. If the folder no longer exists (for example after moving computers or removing a drive), xLights goes back to the show folder. This setting is saved with the show folder.
 
 > [!NOTE]
-> There is a purge render cache option under Tools->Purge Render Cache.
+> **Tools › Purge Render Cache** deletes the cache for the open sequence.
 
-### Auto Save Interval
+## Auto Save Interval
 
-The Auto Save functionality creates a copy of your working sequence xml, in your show directory. By default, the open sequence will be saved every 3 minutes and will create or override a file ‘XXX.xbkp’ where ‘XXX’ is the name of your sequence. You can use this menu to change the timeframe this occurs at or to disable it. The ‘\*xml.xbkp’ files will also be included when you press F10 to back up your xml files from the show directory. It won’t be included if F11 is used to back files up to an alternate location.
+Every few minutes xLights saves a backup copy of the open sequence if it has changed since the last save or autosave. The copy is `<sequence name>.xbkp` next to the sequence (or `__.xbkp` in the show folder for a sequence that has never been saved). No rendering is done. Unsaved layout and effect preset changes are autosaved at the same time, to `xlights_rgbeffects.xbkp` and `xlights_effectpresets.jbkp`.
 
-![](images/manual/image-1168.png)
+If xLights finds an autosave that is newer than the file it is opening, it asks whether to use the autosave instead. See [Backup and Recovery](Backup-and-Recovery#autosave).
 
-![](images/manual/base64a2de46b68900ebd5.png)
+## FSEQ Version
 
-In order to recover your sequence file from an unexpected error or corruption to the point when the last autosave executed: e nsure that xlights is not active. Then rename your existing sequence file (’xxx.xml’) to another name and rename the ‘xxx.xbkp. file to ‘xxx.xml’. Restart xLights, open the sequence and Click on Render All.
+| Choice | Meaning |
+|---|---|
+| **V1** | The original format, with every channel of every frame. Large files, but supported by almost everything |
+| **V2 ZSTD** | Version 2, compressed with ZSTD |
+| **V2 Uncompressed** | Version 2 without compression |
+| **V2 ZLIB** | Version 2, compressed with ZLIB, for players that don't support ZSTD |
+| **V2 ZSTD/sparse (Default)** | Version 2, ZSTD compressed, leaving out channel ranges that are never used. The recommended choice |
 
-### Media/Resource Directories
+Version 2 adds compression and can skip unused channels, making files much smaller. Current FPP versions support every format; change it only if a player or controller needs a particular one.
 
-![](images/manual/image-101.png)
+## FSEQ Directory
 
-This defines where xLights will search for audio/picture/video files, This should only be set if the audio/picture/video files are **not** stored in the current show folder or a sub-directory of the current show folder. On Mac OS, adding folders in this section will give xLights the correct permissions to search them.
+With **Use Show Folder** ticked, `.fseq` files are saved next to the sequences in the show folder. Untick it and choose a folder to save them elsewhere. If the folder no longer exists, xLights goes back to the show folder. This setting is saved with the show folder.
 
-### Save FSEQ On Save
+## Media/Resource Directories
 
-This will save the current rendered data to the FSEQ file on save. If this setting is disabled, the user will have to preform a Render All after opening a sequence. It is recommended that thus setting always remain checked (enabled).
+Extra folders where xLights looks for audio, image, video and other files that sequences use. Use **Add** and **Remove** to manage the list. You only need these if those files are **not** in the show folder or a folder inside it. The first folder in the list is where the new sequence wizard starts when you choose an audio file.
 
-### FSEQ Version
+> [!NOTE]
+> On macOS, adding a folder here also gives xLights permission to read the files in it.
 
-![](images/manual/image-344.png)
+## Default View for New Sequences
 
-Version 1 is the "original" FSEQ file format. V1 files contain all the channel data and can be very large file. xLights, FPP, and most controllers support V1. Version 2 of the FSEQ file format added compression and "skips" off channels to reduce file sizes. FPP 2.5 and lower do not support the V2 file format. ZSTD, ZLIB, Uncompressed are additional options to select which compression format to use. ZSTD is the default and is the preferred setting. These options can be changed in xLights to generate FSEQ files in the different file format for devices that require them. xLights 2019.64 and FPP 2.6+ support all the available file formats.
+Choose one of your saved views to have its models start in the Master View of each new sequence; leave it blank to use the wizard's normal default of **All Models**. The new sequence wizard preselects this view in its **Select a View:** step, where you can still pick another. This setting is saved with the show folder.
 
-### FSEQ Directory
-
-![](images/manual/image-585.png)
-
-This defines where xLights will save FSEQ files. The FSEQ files are the raw sequence data for each sequence. If "Use Show Folder" is 'checked' xLights will use the current show folder. If 'unchecked' xLights will use the set folder path. If this folder doesn't exist (move computers or remove a harddrive) the FSEQ directory will default back to the show directory.
-
-<!-- manual-source: chapters/chapter-five-menus/file/settings/sequences.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/TabSequence.cpp); originally from manual chapters/chapter-five-menus/file/settings/sequences.md -->

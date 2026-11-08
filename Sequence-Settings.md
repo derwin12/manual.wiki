@@ -2,174 +2,187 @@
 
 [Menus](Menus) › [File](Menus-File) › **Sequence Settings**
 
-## Sequence Settings
+The **Sequence Settings** dialog holds the settings stored in the open sequence. Open it with **File › Sequence Settings** or the Sequence Settings button on the toolbar. It has seven tabs:
 
-![](images/manual/image-443.png)
+| Tab | What it holds |
+|---|---|
+| [Info / Media](#info--media) | Sequence type, media file, duration, frame timing, model blending |
+| [Meta Data](#meta-data) | Author, song details, comments, and the sequences effects were imported from |
+| [Timings](#timings) | Create and import timing tracks |
+| [Media](#media) | Images, videos, shaders and other files the sequence uses, embedded or external |
+| [Faces](#faces) | Matrix face definitions stored in the sequence |
+| [Data Layers](#data-layers) | Imported data from other sequencers, and the render mode |
+| [Audio Tracks](#audio-tracks) | The main audio and any alternate audio tracks |
 
-Select the Sequence Settings option from the File menu. This screen can also be accessed by clicking on the button of the toolbar. The Sequence Settings screen has four tabs.
+The same dialog, with an extra **Wizard** tab, is used by the [new sequence wizard](New-Sequence); the Media, Faces and Audio Tracks tabs only appear when editing an existing sequence.
 
-![](images/manual/image-85.png)
+<!-- SCREENSHOT: images/menus/sequence-settings-info.png — File > Sequence Settings on a musical sequence, Info / Media tab, showing media file, Pre:/Post:, duration and Sequence Timing with the Set Default buttons -->
 
-## Info/Media
+## Info / Media
 
-The Info/Media tab displays information about the sequence including the xLights release that was used to create the sequence, the number of models saved, the Sequence Type (i.e. Media or Animated), if media has been specified then the name and location of the media file. The sequence duration, the sequence timing and whether the media tags should be overwritten.
+| Setting | Meaning |
+|---|---|
+| **Filename:**, **XML Version:**, **# Models:** | Read-only details of the sequence file: its name, the xLights version that last saved it and how many models it contains |
+| **Sequence Type:** | **Media**, **Animation** or **Effect** (see [New Sequence](New-Sequence)) |
+| **Media:** | The audio (or video) file for a Media sequence. Click the button beside it to choose another; you can also pick a sequence package (`.zip`, `.piz`, `.xsqz`) and xLights extracts its audio |
+| **Hash:** | A fingerprint of the audio file |
+| **Download Sequence and Lyrics** | Look for sequences and lyrics matching this song |
+| **Pre:** / **Post:** and **Adjust Milliseconds** | Add silence to (or, with a negative value, trim time from) the start and end of the audio, then click **Adjust Milliseconds** to create an adjusted copy of the audio file (see below) |
+| **Sequence Duration:** | Length of the sequence in seconds. For a Media sequence this comes from the audio file and can't be changed. **Set Default** saves it as the duration for new animation and effect sequences |
+| **Overwrite Media Tags** | Copy the song, artist and album from the audio file's tags into **Meta Data**, replacing what is there |
+| **Sequence Timing:** | The frame time (see below). **Set Default** saves it as the timing for new sequences |
+| **Allow Blending Between Models** | Whether effects on model groups blend with effects on the models in them (see below) |
 
-The sequence type, media file name or location, the sequence duration and whether media tags can be overwritten can be changed from this tab after the sequence has been created.
+### Sequence Timing
 
-![](images/manual/image-252.png)
+Sequence Timing is the length of each frame, which sets the playback frame rate: frames per second = 1000 ÷ sequence timing in ms. 50 ms is 20 fps; 25 ms is 40 fps. Click the button beside it to change the timing.
 
-#### Sequence Duration
+### Allow Blending Between Models
 
-Sequence Duration determines the playback length of the sequence in seconds. For Media sequence types this is fixed to the media/audio file length used and cannot be changed. Animated Sequence duration defaults to 30 seconds and can be changed to the new length from this dialog.
+When on, an effect on a model group blends with the effects on the individual models in it. When off, models lower in the render order override those higher up.
 
-#### Sequence Timing
+> [!NOTE]
+> After changing the duration, sequence timing or **Allow Blending Between Models**, use **Render All** so the open sequence picks up the change.
 
-Sequence Timing dictates the playback speed of the sequence. A Sequence Timing of 50 milliseconds would have a playback speed of 20 frames per second. Click the Question Mark to change the Sequence Timing.
+### Trimming or Padding the Audio
 
-$$
-fps = 1000ms / sequence timing
-$$
+Use **Pre:** and **Post:** to add silence before or after the song, in milliseconds (for example to give the show a lead-in), or a negative number to cut time off. The fields accept long values, so you can trim whole minutes if needed. When you click **Adjust Milliseconds**, xLights writes a new audio file next to the original, named with the values used (for example `song_2000_0.m4a`; MP3 files are written as `.m4a`), and asks you to choose it as the sequence's media. Existing effects and timing marks are not moved, so adjust the audio before you start sequencing.
 
-#### Allow Blending Between Models
+## Meta Data
 
-Allow Blending Between Models determines if effects from the model groups blend with model level effects. If enabled the model groups effect data will be merged with the model effect data. If disabled models lower in the render order with override effect data of models higher in the render order.
+| Setting | Meaning |
+|---|---|
+| **Author:** | Who made the sequence |
+| **Email:** | The author's email. **Send** starts an email to it |
+| **Website:** | The author's website. **Open** opens it |
+| **Song:**, **Artist:**, **Album:** | The song details. Filled in from the audio file's tags when the sequence is created, or when **Overwrite Media Tags** is ticked |
+| **Music URL:** | Where to get the song. **Open** opens it |
+| **Comment:** | Any notes |
+| **Imported From:** | The sequences effects were imported from, most recent first (see below) |
 
-Changes to the length of sequence duration, Sequence Timing, and Allow Blending Between Models require a "Render All" for the change to take effect in the current open sequence.
+These details don't change how the sequence plays, but they travel with it. If you share a sequence without its audio, fill in the song, artist and music URL so the recipient can find the right track.
 
-#### Trimming Audio
+### Imported From
 
-The audio used by the sequence can be trimmed from this tab, so the sequence works with just the portion of the audio file you want.
+When you import effects with **Import › Import Effects**, xLights can record the source sequence here, so you can reopen it later with **Import › Open Original File** (see [Import](Menus-Import)). You can also manage the list yourself:
 
-#### Alternate Audio
-
-In addition to the main audio file, a sequence can reference one or more alternate audio tracks. Alternate audio can be displayed in the waveform and used by features such as the VU Meter effect and value curves. The selector supports multi-select so you can manage several alternate tracks at once, and you can select audio that lives inside a sequence package (zip/piz/xsqz) file.
-
-## Metadata
-
-The Metadata tab enables the media metadata to be entered or updated. The attributes supported are the author, email, website, song, artist, album, music url and a comment.
-
-![](images/manual/base64f2ca7b13272cf3a7.png)
-
-This information does not drive any functionality in xLights.
-
-xLights will parse and retrieve the information from the media file. It won't update any information entered on the media/info screen unless the Overwrite Media Tags setting on the Media/Info screen is ticked.
-
-After updating any data Click on Done to Update.
+| Button | What it does |
+|---|---|
+| **Add** | Add a sequence to the list |
+| **Remove** | Remove the selected entry |
+| **Change File** | Point the selected entry at a different file, for example after the original was moved |
 
 ## Timings
 
-The Timings tab enables you to create or import one or more sets of timing marks on timing tracks for the audio of your sequence.
-
-![](images/manual/pasted-image-0-12.png)
-
-This screen is part of the flow when creating a new sequence or can be accessed via this tab at any time after creating a sequence to add additional timing tracks.
+The **Timings** tab creates or imports timing tracks for the sequence. It is part of the new sequence wizard, and you can come back to it at any time to add more tracks.
 
 ### New
 
-Clicking on New will present you with a list of options. You can either select a fixed value such as 50 or 100 ms or select from one of the options in the list.
-
-![](images/manual/pasted-image-0-27.png)
+Click **New** and choose **Empty**, a fixed interval (**25ms**, **50ms** or **100ms**, whichever suit the sequence timing), **Metronome**, **Metronome w/ Tags**, **FPP Commands**, **FPP Effects**, or one of the audio analysis options (beats, bars, notes and others, provided by Vamp plug-ins). Most options then let you name the track and change the analysis settings. Click **OK** and the track is created; repeat for more tracks.
 
 > [!NOTE]
-> This component uses the VAMP plugins to generate the timing marks.
-
-Selecting one of the options then presents a window where you can either select the defaults or change the timing name or any of the plug-in settings.
-
-![](images/manual/pasted-image-0-28.png)
-
-![](images/manual/pasted-image-0-29.png)
-
-Click Ok and the audio track will be analysed and a timing track will be created. You can then click New again to select another timing track (‘Beats’) to be created.
-
-Click Done when complete.
+> The audio analysis options use Vamp plug-ins. If they aren't installed, xLights offers to download the Queen Mary Vamp plug-ins.
 
 ### Import
 
-The Import button enables you to import timing marks created externally for example using Audacity or where you have created a timing track manually or wish to import one from another sequencer in a supported format.
+Import timing marks made elsewhere, for example in Audacity, by hand, or in another sequencer. Supported files include text (`.txt`), Light-O-Rama (`.lms`, `.las`), Papagayo (`.pgo`), LSP, and xLights (`.xml`, `.xsq`, `.xtiming`) files. Repeat to import more.
 
-You will be presented with a window to navigate to and select a file containing the timing marks to import to the timing grid. This can be a text file (.txt), a LOR .LMS/.LAS file, Papagayo .PGO file, LSP File, or, xLights .XML/.xsq/.xtiming file.
+## Media
 
-![](images/manual/base64538a6a09649a3a2.png)
+The **Media** tab lists every image, SVG, shader, video, audio and other file the sequence uses, grouped by type (**Images**, **SVGs**, **Shaders**, **Text Files**, **Other Files**, **Videos**, **Audio**). Each file is either **Embedded** (stored inside the `.xsq`) or **External** (referenced by its path on disk). Embedding makes a sequence self-contained and easier to share. Imports that create many images, such as SuperStar imports, embed them automatically. Media is loaded when the sequence opens and cached for rendering.
 
-You can repeat this process to import another timing grid from the same file or from another file. Click Done when complete.
+<!-- SCREENSHOT: images/menus/sequence-settings-media.png — File > Sequence Settings > Media tab on a sequence that uses a few Pictures/Video effects, showing the type groups and the button column -->
 
-## Images
+| Button | What it does |
+|---|---|
+| **Add...** | Add a media file to the sequence |
+| **AI Generate...** | Generate an image with an AI service (see [Services](Preferences-Services)) and add it |
+| **Rename...** | Rename the selected embedded image and update every effect that uses it |
+| **Embed** | Store the selected file inside the sequence |
+| **Extract** | Save the selected embedded file to disk and reference it from there instead |
+| **Embed All** / **Extract All** | Embed or extract every file at once |
+| **Remove** | Remove the selected embedded file from the sequence |
+| **Check Media...** | Check the sequence's audio and video files for formats that won't play on upcoming xLights versions, and offer to convert them |
 
-The Images tab manages the images a sequence uses, for example by the Pictures effect. Images that live in the show or media folder can be embedded directly inside the sequence (.xsq) file rather than only being referenced by path, which makes the sequence more portable when shared. Imports that create many images (such as SuperStar imports) can embed those images automatically. Embedded images are loaded when the sequence is opened and cached for rendering.
+Right-click the list for more options, such as bulk-finding missing images and copying external files into the show folder.
+
+## Faces
+
+The **Faces** tab defines matrix (image) faces that are stored in the sequence rather than on a model. Any matrix, group or submodel in the sequence can use them with the Faces effect, so a face doesn't have to be set up on every model. Face images are embedded through the **Media** tab, so the sequence carries everything it needs; Package Sequence, Import Effects and Check Sequence all understand sequence faces.
+
+| Control | What it does |
+|---|---|
+| **Face:** | The face being edited |
+| **Add** / **Delete** / **Rename** | Create, remove or rename a face |
+| **Import from Model** | Copy matrix face definitions from models in your layout into the sequence |
+| **Download Images** | Download a set of face images |
+| **Image Placement:** | **Centered**, **Scaled**, **Scale Keep Aspect Ratio** or **Scale Keep Aspect Ratio Crop** |
+| Image grid | One row per mouth shape (**Mouth - AI**, **Mouth - E** and so on), with **Eyes Open** and **Eyes Closed** columns. Click a cell to choose its image |
+
+When you import effects, the **Import matrix face definitions into the sequence** option (on by default) stores imported models' matrix faces here, with their images embedded, instead of adding them to your layout. See [Faces effect](Effect-Faces) and [Singing Faces](Singing-Faces).
 
 ## Data Layers
 
-![](images/manual/image-721.png)
-
 ### Render Mode
 
-If the Render Mode is set to Erase (which is the default value), then the fseq file is erased before every render. If set to Canvas Mode, then the data in the fseq is not cleared before a render, rendering is done over the old data.
+| Choice | Meaning |
+|---|---|
+| **Erase** | The default. The sequence data is cleared before every render |
+| **Canvas** | The existing data isn't cleared, and rendering draws over it |
 
 > [!NOTE]
-> If set to Canvas mode, deleting an effect will still show when played until it is overridden with a new effect. Imagine a 6 foot painting in which you paint over a 4 foot section. The 2 foot original section is still visible. This is the how canvas mode works.
+> In Canvas mode a deleted effect still shows when played, until something renders over it. Think of a six-foot painting where you paint over four feet: the other two feet of the original are still visible.
 
-### Data Layers
+### When to Use Data Layers
 
-When should you use the data layer to import effects?
+Data layers bring in sequences from other sequencers (such as Light-O-Rama, LSP, Vixen or HLS) as channel data rather than as individual effects. After importing you can:
 
-Typically if you have sequences from other sequencers such as LSP, LOR, Vixen, HLS that you wish to use within xLights. The imported sequence is mapped very efficiently as a data image rather than individual effects. After importing the sequencer you can:
+* save it (an `.fseq` file is created) and play it from xLights or Falcon Player,
+* add xLights effects on other models, and
+* override some of the imported models with xLights effects.
 
-* Save it ( an .fseq file is created) and run it within xLights or via the Falcon Player
-* Add xLights effects to new models via the sequencer
-* Selectively override some of the effects from the imported models within xLights.
-
-You cannot however ‘edit’ any of the imported effects directly. In order to do that see the Import Effects function. The data layer embeds the CONVERT tab into the sequence. The process is used to convert an incoming file from another sequencer into an \*.iseq file. Therefore, Vix, Lms, Seq, and Hls data into an ISEQ file.
-
-This conversion is done in two places.
-
-* When you a import a data layer
-* When you press the ‘Render All’ button
-
-![](images/manual/image-926.png)
+You can't edit the imported effects themselves; to get editable effects use **Import › Import Effects** instead. The imported file is converted to an `.iseq` file, which is used when you **Render All**.
 
 > [!NOTE]
-> The purpose of ‘Render All’ is to render all the effects and data layers to the sequence object without saving to disk. The already imported ISEQ file data is used. If the source (‘LMS’, ‘SEQ’, ‘HLS’ etc) file is changed, then you need to go to the Data Layer tab, click on that layer and select the Re-Import function.
+> If the original file changes, select its layer and click **Re-Import**; Render All on its own keeps using the `.iseq` converted earlier.
 
 ### Import
 
-Before using this function, a new sequence should have been created or an existing sequence opened.
+With a sequence open, click **Import**, choose the file type and the file. When the import finishes, the layer and the number of channels imported are shown, and the data is stored in an `.iseq` file.
 
-![](images/manual/pasted-image-0-31.png)
-
-From the Main Menu tab, select Sequence Settings and then Data Layers.
-
-Click on Import, navigate to where your input file (‘LMS’, ‘LSP’ etc) is, change the file type as required and select the file to be imported. Click ok.
-
-![](images/manual/pasted-image-0-32.png)
-
-On completion of the import, the Data layer details and the number of channels imported to the data later will be displayed. The file has been imported/converted and stored in an .iseq file.
-
-![](images/manual/pasted-image-0-33.png)
-
-The normal (and default) option is for the xLights ‘layer’ to be on the top and the imported sequence data represented below it. When rendered, the data is rendered from the lowest layer upwards, so the xLights effects will be rendered last. (Refer to discussion under Move Up/Move Down).
-
-![](images/manual/pasted-image-0-34.png)
-
-On the Main Menu, click on the ‘Render All’ button, after which the sequence can be played. Click on the ‘Save’ or ‘Save All’ buttons to save the sequence.
+By default the **Nutcracker** layer (your xLights effects) is on top and imported layers are below it. Layers render from the bottom up, so xLights effects are drawn last, on top.
 
 > [!TIP]
-> You must click Render All or Save the file after the Import function is complete, the data is not automatically rendered.
+> The imported data isn't rendered automatically. Click **Render All**, or save the sequence, after importing.
 
 > [!TIP]
-> To view the details of the data that has been imported, double-click on the model's row title to reveal the strands and then the nodes. The imported effects are at the node level.
+> To see the imported data, expand a model's row in the sequencer down to its strands and nodes; data layers work at the node level.
 
 ### Delete
 
-Use this function if you wish to delete a data layer that has been created via the import function. Select on the layer and delete.
+Select a layer and click **Delete** to remove it.
 
-### Move Up/Move Down
+### Move Up / Move Down
 
-While the most common use of this function is to import effects from a previous sequencer once per sequence, you can import multiple layers to be rendered at the same time. An example of this is where you may have two purchased LOR (or other) sequences for a mega tree singing faces. Or you may have xLights effects on a whole house model which you then want to be ‘overridden’ by the imported data layer.
-
-Using the Up/Down buttons allow you to determine which layer will take precedence over the others. The highest layer will render last i.e. on top of the others and so forth.
+You can have several data layers, for example two purchased sequences for a mega tree, or an imported layer that should override effects on a whole-house model. **Move Up** and **Move Down** set the order: the highest layer renders last, on top of the others.
 
 ### Re-Import
 
-Use this function, if you wish to re-import and overwrite an imported data layer. Normally required if the source i.e. LSP, LOR sequence has been amended in any way and you wish to overwrite the previous import without affecting any other effects that may have been added to the sequence within xLights. Select the data layer and click on the re-import function, after which, functionality is the same as the Import function.
+Re-imports the selected layer from its source file, overwriting the earlier import without affecting your xLights effects. Use it when the source sequence has been changed.
 
-<!-- manual-source: chapters/chapter-five-menus/file/sequence-settings.md @ 72771a0 -->
+## Audio Tracks
+
+The **Audio Tracks** tab lists the sequence's audio. The first row is the main track (the **Media:** file); any further rows are alternate tracks. Alternate tracks can be shown in the waveform and used by audio-driven features such as the VU Meter effect and value curves.
+
+| Button | What it does |
+|---|---|
+| **Add** | Add one or more audio files as alternate tracks (you can select several at once) |
+| **Remove** | Remove the selected alternate track |
+| **Change File** | Point the selected alternate track at a different file |
+| **Edit Name** | Give the selected track a short name (leave it empty for an automatic name) |
+
+Stems split from the main audio with the waveform's stem separation (drums, bass, vocals and so on) are saved here as alternate tracks, so they survive closing the sequence and don't need to be separated again. See [Audio](Menus-Audio) and [Timeline and Waveform](Timeline-and-Waveform).
+
+When you use a sequence package as the media, any alternate tracks in the package are added here too. Tracks that the sequence refers to but that are missing appear with no file, so you can point them at the right file with **Change File**.
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/SeqSettingsDialog.cpp, src-ui-wx/sequencer/SequenceFacesPanel.cpp, src-ui-wx/media/ManageMediaPanel.cpp); originally from manual chapters/chapter-five-menus/file/sequence-settings.md -->

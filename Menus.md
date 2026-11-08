@@ -1,76 +1,51 @@
-# Menus Reference
+# Menus
 
-## File
+The menu bar runs across the top of the xLights window and has seven menus: **File**, **Edit**, **Tools**, **View**, **Audio**, **Import** and **Help**. Most menu items are available on both the Layout and Sequencer tabs; items that need an open sequence (Save, Close Sequence, Export House Preview Video, Import Effects and so on) are greyed out until one is open.
 
-| Menu Item | Shortcut | Description |
-|---|---|---|
-| New Sequence | Ctrl+N | Create a new sequence |
-| Open Sequence | Ctrl+O | Open an existing `.xsq` file |
-| Save | Ctrl+S | Save the current sequence |
-| Save Sequence As | — | Save under a new filename |
-| Close Sequence | — | Close without quitting |
-| Preferences | Ctrl+, | Open the Preferences dialog |
-| Sequence Settings | — | Frame rate, duration, media file |
-| Key Bindings | — | Customise keyboard shortcuts |
-| Select Show Folder | — | Change the active show folder |
-| Backup | F10 | Backup the show folder |
-| Alternate Backup | F11 | Backup to alternate location |
-| Quit | Alt+F4 | Exit xLights |
-
-## Edit
-
-| Menu Item | Shortcut | Description |
-|---|---|---|
-| Undo | Ctrl+Z | Undo last action |
-| Redo | Ctrl+Y | Redo last undone action |
-| Cut | Ctrl+X | Cut selected effects |
-| Copy | Ctrl+C | Copy selected effects |
-| Paste | Ctrl+V | Paste effects |
-| Shift Effects And Timing | — | Move all effects by a time offset |
-| Shift Effects | — | Move effects only (not timing marks) |
-| Color Replace | — | Replace one color with another across the sequence |
-
-## Tools
-
-| Menu Item | Description |
+| Menu | What it holds |
 |---|---|
-| Test | Hardware test — send test patterns to controllers |
-| Check Sequence | Validate sequence for errors |
-| Batch Render | Render multiple sequences at once |
-| [[FPP-Connect]] | Upload sequences, media, models, and controller config to Falcon Player |
-| Bulk Controller Upload | Upload to multiple controllers |
-| Generate Custom Model | Wizard to build a Custom model from an image |
-| Generate 2D Path | Create a motion path |
-| Convert | Convert from other sequencer formats (LOR, Vixen, etc.) |
-| Prepare Audio | Normalise / convert audio files |
-| Run Scripts | Execute Lua automation scripts |
-| View Log | Open the xLights log file |
-| Export Models | Export model definitions |
+| [File](Menus-File) | Create, open, save and close sequences; Preferences, Sequence Settings and Key bindings; export a house preview video; choose the show folder; backup and restore |
+| [Edit](Menus-Edit) | Undo/Redo, Cut/Copy/Paste, shifting effects and timing, Color Replace, and the Effect Symbol Library |
+| [Tools](Menus-Tools) | Test, Check Sequence, Package Sequence, Batch Render, FPP Connect, controller uploads, scripts, exports, logs and caches, and the generators (custom models, 2D paths, AI images, lyrics, moving head effects) |
+| [View](Menus-View) | Zoom, AC ramps, toolbars, perspectives and the dockable sequencer windows |
+| [Audio](Menus-Audio) | Playback speed and volume |
+| [Import](Menus-Import) | Import Effects from another sequence, and Open Original File |
+| [Help](Menus-Help) | Tip of the Day, the manual, Zoom Room, key bindings, forum, videos, release notes, issue tracker, updates and About |
 
-## View
+> [!TIP]
+> You don't have to remember where a command lives. The [Command Palette](Command-Palette) (**Ctrl+Shift+K**, **Cmd+Shift+K** on macOS) searches every menu command and effect by name.
 
-| Menu Item | Description |
+## Keyboard Shortcuts
+
+Menu items with a shortcut show it beside the label. The common ones are:
+
+| Item | Shortcut |
 |---|---|
-| Zoom In / Out | Zoom the sequencer timeline |
-| Reset Toolbars | Restore default toolbar layout |
-| Perspectives | Save/load panel layout presets |
-| Windows > Display Elements | Toggle the model list panel |
-| Windows > Model Preview | Toggle the model preview panel |
-| Windows > House Preview | Toggle the house preview panel |
-| Windows > Effect Settings | Toggle the effect settings panel |
-| Windows > Colors | Toggle the color panel |
-| Windows > Layer Blending | Toggle the layer blending panel |
-| Windows > Effect Presets | Toggle the effect presets panel |
+| File › New Sequence | Ctrl+N |
+| File › Open Sequence | Ctrl+O |
+| File › Save | Ctrl+S |
+| File › Preferences... | Ctrl+, |
+| File › Backup | F10 |
+| File › Alternate Backup | F11 |
+| File › Quit | Alt+F4 |
+| Edit › Undo / Redo | Ctrl+Z / Ctrl+Y |
+| Edit › Cut / Copy / Paste | Ctrl+X / Ctrl+C / Ctrl+V |
+| Help › Content | F1 |
 
-## Audio
+On macOS use **Cmd** in place of **Ctrl**. Most other shortcuts are key bindings that you can change in **File › Key bindings**; see [Keyboard Shortcuts](Keyboard-Shortcuts).
 
-Controls playback speed and volume during preview.
+## macOS Differences
 
-## Import
+xLights uses the native menu bar on macOS, so a few items move or change:
 
-Import effects from other sequencers (LOR, Vixen, HLS, etc.).
-
----
+| Item | Windows / Linux | macOS |
+|---|---|---|
+| **Preferences...** | File menu | xLights application menu (**Cmd+,**) |
+| **Quit** | File menu (**Alt+F4**) | xLights application menu (**Cmd+Q**) |
+| **About** | Help menu | xLights application menu |
+| **Revert To...** | Not available | File menu: reopen the sequence as it was when last saved, or at an earlier saved version |
+| **Open New xLights Instance** | Not available | Bottom of the File menu (also on the Dock icon's menu) |
+| **Check for Updates** | Help menu | Not shown |
 
 ## In This Section
 
@@ -83,7 +58,10 @@ Import effects from other sequencers (LOR, Vixen, HLS, etc.).
 - [Help](Menus-Help)
 
 ## See Also
-- [[Keyboard-Shortcuts]]
-- [[Sequencer-Tab]]
 
-<!-- manual-source: chapters/chapter-five-menus/README.md @ 72771a0 (wiki text kept, sub-page list added) -->
+- [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Command Palette](Command-Palette)
+- [Sequencer Tab](Sequencer-Tab)
+- [Layout Tab](Layout-Tab)
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/KeyBindings.cpp); originally from manual chapters/chapter-five-menus/README.md -->

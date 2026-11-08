@@ -4,24 +4,45 @@
 
 ## Audio
 
+The Audio menu sets the playback speed and volume used while you sequence. It doesn't change the audio file or what plays in your show.
+
+| Item | What it does |
+|---|---|
+| **Play Full Speed** | Normal speed |
+| **Play 1.5x Speed**, **Play 2x Speed**, **Play 3x Speed**, **Play 4x Speed** | Faster playback |
+| **Play 3/4 Speed**, **Play 1/2 Speed**, **Play 1/4 Speed** | Slower playback |
+| **Loud** | Full volume |
+| **Medium** | About two thirds volume |
+| **Quiet** | About one third volume |
+| **Very Quiet** | About a tenth of full volume |
+| **Silent** | No sound |
+
+<!-- SCREENSHOT: images/menus/audio-menu.png — the Audio menu opened from the menu bar, showing the speed and volume radio items -->
+
 ### Speeds
 
-This function enables you to to play the audio during sequencing at normal (Full) speed or to adjust the audio to faster or slower speeds as shown below.  Slower speeds are useful for fine tuning timings to the audio, especially on fast paced songs.  Higher speeds are useful for seeings all the effects used without having to listen to the entire song.
+Slower speeds are useful for fine-tuning timing to the music, especially on fast songs. Faster speeds let you look over all the effects without listening to the whole song.
 
-![](images/manual/audio-speed-options.jpg)
+Choose a speed, then click **Play**. The audio plays at that speed and the play marker moves across the waveform and grid at the same rate. The pitch is preserved at every speed, so the song still sounds in its normal key when sped up or slowed down. To go back to normal, choose **Play Full Speed**.
 
-Click in the waveform and then select one of the speed options. Click Play. The audio will then be played at the selected speed and the vertical visual indicator will move along at the speed being played.
-
-> [!NOTE]
-> On Windows, the audio pitch is now preserved when playing at adjusted speeds, so the song stays at its normal pitch even when sped up or slowed down.
-
-To return to normal speed, select Play Full Speed.
+The speeds can also be given keys in **File › Key bindings** (one for each speed, plus increase and decrease speed); none are set by default.
 
 ### Volume
 
-The volume of the audio can also be adjusted to 4 preset options at the lower portion of the Audio Menu.  This can be used in addition to or instead of the audio volume controls on your computer.
+Five volume levels, from **Loud** to **Silent**. You can use them as well as, or instead of, your computer's volume control.
 
 > [!NOTE]
-> If joining the Zoom help meetings and screen sharing, set the Audio to "Very Quiet" as the volume controls on your computer do not change the volume of the audio that is being shared with others in the meeting.
+> When you are screen sharing in a Zoom help meeting, set the volume to **Very Quiet**: your computer's volume control doesn't change the volume of the audio shared with the others in the meeting.
 
-<!-- manual-source: chapters/chapter-five-menus/audio.md @ 72771a0 -->
+### Listening to Part of the Mix
+
+To hear (and see) just one part of the song while you sequence - for example only the drums or only the vocal - right-click the waveform and choose a filter such as **Stem — Drums** or **Stem — Vocals (ML)**. Both the waveform and the audio you hear follow the stem you pick. Machine-learning stem separation is available on macOS 12 or later, Windows and Linux; Windows and Linux also offer **Stem — Guitar** and **Stem — Piano**, which use a larger 6-stem model downloaded the first time you pick either. Separated stems are saved as alternate audio tracks on the **Audio Tracks** tab of [Sequence Settings](Sequence-Settings), so they are kept when you close the sequence and don't need to be worked out again. **Cancel** stops a separation part way through.
+
+See [Waveform Display Options](Timeline-and-Waveform#waveform-display-options) for all the waveform filters (stems, vocals, LUFS, spectrogram, pitch contour, onsets and more).
+
+## See Also
+
+- [Timeline and Waveform](Timeline-and-Waveform)
+- [Keyboard Shortcuts](Keyboard-Shortcuts)
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/Waveform.cpp, src-core/media/SDLAudioOutput.cpp, src-ui-wx/app-shell/KeyBindings.cpp, src-ui-wx/sequencer/SeqSettingsDialog.cpp); originally from manual chapters/chapter-five-menus/audio.md -->

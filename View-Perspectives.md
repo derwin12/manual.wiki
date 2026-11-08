@@ -4,41 +4,62 @@
 
 ## Perspectives
 
-The Perspectives Window enables you to save your current window positions and retrieve and use them later. So you can have a set of windows open for a single monitor , a different set when you have two monitors etc.
+A perspective is a saved arrangement of windows, so you can keep one set of windows for a single monitor, a different set for two monitors, another for timing work, and switch between them in one click.
 
-![](images/manual/2022-08-02-20h41-34.png)
+A perspective records:
 
-You can specify a name for each Perspective (Single Window Perspective, Dual Monitor Perspective etc). In order to do so, with the windows arranged as required, Click on Save as New. You will be prompted to specify a name. Click on Save to save it.
+- which Sequencer tab windows are open, and their position and size, including windows floated onto a second monitor;
+- the arrangement of the Layout tab's panels, including any floated onto a second monitor;
+- the grid spacing and effect icon size of the sequencer.
 
-The solid circle to the left of the Perspective name indicates which Perspective you are using. To overwrite it, click on Save Current. You will be prompted to confirm that you wish to override the current perspective. Click on Save to save the Perspective.
+Perspectives are saved with the show (in the show folder). If you have no perspectives yet, xLights creates one called **Default Perspective** from your current arrangement.
 
-Select a saved perspective and double click to load the required windows.
+### The Perspectives Menu
 
-To load and use a different perspective or change/remove one, click on Edit/Load. Select the perspective and use the ‘-’ button to delete it or Click on Rename to Rename it.
+| Item | What it does |
+|---|---|
+| **View › Perspectives › Save Current** | Saves the current arrangement into the current perspective, after asking you to confirm |
+| **View › Perspectives › Save As New** | Asks for a name and saves the current arrangement as a new perspective |
+| **View › Perspectives › Edit/Load** | Opens the Perspectives window |
+| **View › Perspectives › Auto Save** | When ticked, xLights saves the Sequencer tab's arrangement on this computer each time you close a sequence and restores it next time, whichever show folder you open |
+| *(perspective names)* | Your saved perspectives (the first ten); the current one has a check mark. Choose one to load it |
 
-![](images/manual/2022-08-02-21h57-47.png)
+**View › Windows › Perspectives** also opens the Perspectives window.
 
-Double Click to load and use the perspective. You can also do this by selecting the perspective directly by clicking on its name in the previous window. To revert to the default perspective, click on Default Perspective in the previous window.
+### The Perspectives Window
 
-## Perspective Definition
+![The Perspectives window](images/sequencer/perspectives-window.png)
 
-There are a number of windows on the left of the Sequencer Canvas (Model Preview, House Preview, Effect Assist, Effect Settings) and on the top of the Canvas (Effects, Color, Layer Blending and Layer Settings). This is currently the Default Perspective.
+The window lists your perspectives; the current one is marked. Double-click a perspective to load it.
 
-If you have a single monitor, you can close the windows that you may not use straight away or if you have multiple displays , then you can drag and rearrange them.
+| Button | What it does |
+|---|---|
+| **+** | Adds a new perspective from the current arrangement |
+| **-** | Deletes the selected perspective |
+| **Rename** | Renames the selected perspective |
+| **Save** | Saves the current arrangement into the selected perspective |
 
-The next image shows the common windows kept open, moved to the left, and the less common ones have been closed.
+## Setting Up a Perspective
+
+By default there are windows on the left of the sequencer grid (such as Model Preview, House Preview and Effect Settings) and along the top (such as Effects, Colors, Layer Blending and Layer Settings).
+
+If you have a single monitor, close the windows you don't use often. If you have more than one display, drag windows onto the other screen and resize them; for example moving the House Preview and Colors windows away gives the sequencer grid much more room.
+
+The next image shows the common windows kept open and moved to the left, and the less common ones closed.
 
 ![](images/manual/2022-08-02-20h45-08.png)
 
-You can however arrange the windows in any fashion.
-
-The rearranged windows must be saved as the default perspective so that it is loaded in that fashion whenever you open xLights.
-
-![Save Current Perspective](images/manual/image-1115.png)
-
-Click on View, Perspective and then Save Current.
+You can arrange the windows any way you like. When you are happy, save the arrangement with **View › Perspectives › Save Current** (or **Save As New** to keep it alongside your other perspectives). The perspective that was in use when you last saved the show is the one loaded the next time you open xLights.
 
 > [!TIP]
-> To Open and select Windows, click on View, Windows and select the Window(s) that you wish to have open.
+> To open or close windows, use **View › Windows**. See [Windows](View-Windows).
 
-<!-- manual-source: chapters/chapter-five-menus/view/perspective-definition.md @ 72771a0 -->
+> [!NOTE]
+> If a perspective was saved with a second monitor that is no longer connected, use **View › Windows › Dock All** to bring floating windows back, or **Reset to Defaults** to start again from the default arrangement.
+
+## See Also
+
+- [Sequencer Windows](Sequencer-Tab-Windows)
+- [View](Menus-View)
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/tabSequencer.cpp, src-ui-wx/sequencer/PerspectivesPanel.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/xLightsMain.cpp); originally from manual chapters/chapter-five-menus/view/perspective-definition.md -->

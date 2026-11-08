@@ -2,196 +2,69 @@
 
 [Menus](Menus) › [File](Menus-File) › [Preferences](File-Preferences) › **Colors**
 
-## Colors
-
-The Color Tab allows the user to change the colors options of xLights. The First two Columns Relate to the colors in the Sequence Tab, while the third column changes Layout Colors.
-
-![](images/manual/image-253.png)
-
-## Sequencer Colors
-
-### Timing Tracks
-
-![](images/manual/image-148.png)
-
-These Colors are used for the Timing Tracks Header's background color in the Sequence Tab.
-
-![Sequence Tab Timing Tracks](images/manual/image-276.png)
-
-### Timings
-
-Changed the Timing Mark's Color.
-
-![Timing Marks](images/manual/image-652.png)
-
-### Effects
-
-Effects Changes the Color of the "Bounding Boxes" of the Effects
-
-![Effects Bounding Box Color](images/manual/image-131.png)
-
-### Effect Selected
-
-Selected Effect Color (When Mouse Click and Dragging to select multiple effects.)
-
-![](images/manual/image-182.png)
-
-### Effect Referenced
-
-Effect Referenced Color.(The Effect the Effect Settings Dialog is Currently Referencing)
-
-![](images/manual/image-236.png)
-
-### Row Heading
-
-Row Heading Background Color
-
-![](images/manual/image-415.png)
-
-### Row Heading Text
-
-Row Heading Text Color
-
-![](images/manual/image-984.png)
-
-### Row Heading Selected
-
-Currently Selected Row Heading Color
-
-![Selected](images/manual/image-309.png)
-
-### Dashed Selected
-
-Mouse Click and Drag Box Color
-
-![](images/manual/image-1129.png)
-
-### Gridlines
-
-The color of the Gridlines between the rows and columns.(Red in the Picture Below)
-
-![](images/manual/image-279.png)
-
-### Labels
-
-Timing Track Label Background Color
-
-![](images/manual/image-724.png)
-
-### Labels Outline
-
-Timing Track Label Outline Color
-
-![](images/manual/image-160.png)
-
-### Phrases
-
-Singing Faces Phrases Background Color
-
-![](images/manual/image-791.png)
-
-### Words
-
-Singing Faces Words Background Color
-
-![](images/manual/image-782.png)
-
-### Phonemes
-
-Singing Faces Phonemes Background Color
-
-![](images/manual/image-1085.png)
-
-### Fixed Timings
-
-Timing Tracks that cannot be edited.
-
-![](images/manual/image-874.png)
-
-### Locked Effects
-
-Selected Locked Effect (Click and Drag Select)
-
-![](images/manual/image-1134.png)
-
-### Locked Reference Effect
-
-Locked Effect Referenced Color (The Effect the Effect Settings Dialog is Currently Referencing)
-
-![](images/manual/image-197.png)
-
-### Waveform
-
-Audio Waveform Color
-
-![](images/manual/image-588.png)
-
-### Waveform Background
-
-Audio Waveform Background Color
-
-### Waveform Selected
-
-Audio Waveform Selected Color
-
-![](images/manual/image-910.png)
-
-### Waveform Selected Effects
-
-Audio Waveform Selected Effect Interval Marker Color
-
-![](images/manual/image-840.png)
+The **Colors** page sets the colours xLights uses to draw the sequencer and the Layout tab. Click a colour button to change it. The colours are grouped into three boxes: **Timing Tracks**, **Effect Grid** and **Layout Tab**. Colour sets can be saved and shared as theme files.
+
+<!-- SCREENSHOT: images/menus/preferences-colors.png — File > Preferences > Colors on Windows, showing the Timing Tracks, Effect Grid and Layout Tab boxes and the Import/Export/Reset Defaults buttons -->
+
+## Timing Tracks
+
+| Setting | Meaning |
+|---|---|
+| **Timing 1** to **Timing 5** | Colours used for timing tracks in the sequencer. Each timing track takes the next colour in turn |
+
+## Effect Grid
+
+| Setting | Meaning |
+|---|---|
+| **Timings** | Timing mark lines |
+| **Effects** | The outline of effects on the grid |
+| **Effect Selected** | Selected effects |
+| **Reference Effect** | The effect currently shown in the Effect Settings panel |
+| **RowHeader** | Row heading background |
+| **RowHeader Text** | Row heading text |
+| **Row Header Selected** | The selected row's heading |
+| **Dashed Select** | The selection rectangle you drag with the mouse |
+| **Gridlines** | Lines between rows and columns |
+| **Labels** | Timing mark label background |
+| **Label Outline** | Timing mark label outline |
+| **Phrases** | Singing face phrase background |
+| **Words** | Singing face word background |
+| **Phonemes** | Singing face phoneme background |
+| **Fixed Timings** | Timing tracks that can't be edited (fixed interval tracks) |
+| **Locked Effects** | Locked effects |
+| **Selected Locked Effects** | Locked effects that are selected |
+| **Locked Reference Effect** | A locked effect shown in the Effect Settings panel |
+| **Disabled Effects** | Effects whose rendering is disabled |
+| **Selected Disabled Effects** | Disabled effects that are selected |
+| **Disabled Reference Effect** | A disabled effect shown in the Effect Settings panel |
+| **Waveform** | The audio waveform |
+| **Waveform Background** | Behind the waveform |
+| **Waveform Selected** | The selected time range on the waveform |
+| **Waveform Selected Effect** | Markers on the waveform showing the selected effect's start and end |
+| **Waveform Mouse Marker** | The line on the waveform following the mouse |
 
 ## Layout Tab
 
-### Model Default
-
-Model Color
-
-![](images/manual/image-404.png)
-
-### Model Selected
-
-Model Selected Color
-
-![](images/manual/image-1012.png)
-
-### Model Overlap
-
-Color of other models with overlapping channels of the selected model. Overlap checks enabled must me active for this to appear.
-
-![](images/manual/image-573.png)
-
-![](images/manual/image-1113.png)
-
-### Dashed Selected
-
-Mouse Click and Drag Box Color
-
-![](images/manual/image-817.png)
+| Setting | Meaning |
+|---|---|
+| **Model Default** | Models in the Layout preview |
+| **Model Selected** | Selected models |
+| **Model Overlap** | Other models whose channels overlap the selected model's (shown when overlap checking is on) |
+| **Model Not On Controller** | Models not assigned to a controller |
+| **Model Picked In Visualiser** | The model picked in the [Controller Visualiser](Controller-Visualizer), highlighted in the Layout preview |
+| **Dashed Select** | The selection rectangle you drag with the mouse |
+| **Unselected Text** | In the Import Effects mapping lists, the text of sources that are already mapped. Black means use the built-in grey |
+| **Highlighted Text** | In the Import Effects mapping lists, the text of model groups. Black means use the built-in blue |
 
 ## Buttons
 
-![](images/manual/image-90.png)
+| Button | What it does |
+|---|---|
+| **Suppress Dark Mode** | *Windows only.* Use light colours even when Windows is set to dark mode |
+| **Import** | Load colours from a theme file (`.xtheme`) |
+| **Export** | Save the current colours as a theme file (`.xtheme`) to share or use on another computer |
+| **Reset Defaults** | Put every colour back to the xLights default |
 
-### Import
+Click **OK** to keep your changes or **Cancel** to discard them.
 
-Import Color Settings from a .xtheme file saved on the computer.
-
-### Export
-
-Export Color Settings as a .xtheme file to use/import on other computers.
-
-### Reset Defaults
-
-Reset Colors to the xLights Default colors
-
-### Cancel
-
-Cancel Color Changes and Close Preference Dialog
-
-### Ok
-
-Save Color Changes and Close Preference Dialog
-
-<!-- manual-source: chapters/chapter-five-menus/file/settings/color-manager.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/ColorManagerSettingsPanel.cpp, src-ui-wx/color/ColorManager.h); originally from manual chapters/chapter-five-menus/file/settings/color-manager.md -->

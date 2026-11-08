@@ -2,87 +2,62 @@
 
 [Menus](Menus) › [File](Menus-File) › **Preferences**
 
-The Preferences dialog groups all of the global xLights settings into a number of pages. On Windows and Linux these pages are listed down the left side of the dialog with an icon for each, and you click a page to display its settings.
+The **Preferences** dialog holds the global xLights settings. Most are stored in your user settings, so they stay the same when you switch show folders. A few folder and view settings (**Backup Directory**, **FSEQ Directory**, **Render Cache Directory** and **Default View for New Sequences**) are saved with the show folder instead, in `xlights_rgbeffects.xml`. Open it with **File › Preferences...** (**Ctrl+,**). On macOS it is in the xLights application menu (**Cmd+,**).
 
-![](images/manual/preferences-page-list.png)
+On Windows and Linux the dialog lists its pages down the left side, each with an icon; click a page to show its settings on the right, then click **OK** to keep your changes or **Cancel** to discard them. On macOS it is a native settings window with the pages as icons along the top, and changes take effect straight away.
 
-## Backup
+<!-- SCREENSHOT: images/menus/preferences-dialog.png — File > Preferences on Windows, showing the page list on the left with the Sequences page selected -->
 
-Backup Preferences contains all the backup and restore settings.
+> [!NOTE]
+> Preferences can't be opened when xLights is running in read-only mode.
 
-See [Backup](Preferences-Backup).
-
-![](images/manual/image-35.png)
-
-## View
-
-View Preferences contains settings related to the scaling and size of items on the screen.
-
-See [View](Preferences-View).
-
-![](images/manual/image-121.png)
-
-## Effects Grid
-
-Effects Grid Preferences contains settings for the Sequencer Effects Grid.
-
-See [Effects Grid](Effects-Grid).
-
-![](images/manual/image-203.png)
-
-## Sequences
-
-Sequences Preferences contains settings for rendering and saving sequences.
-
-See [Sequences](Preferences-Sequences).
-
-![](images/manual/image-31.png)
-
-## Output
-
-Output Preferences are related to sending data to physical hardware.
-
-See [Output](Preferences-Output).
-
-![](images/manual/image-507.png)
+| Page | What it covers |
+|---|---|
+| [Backup](Preferences-Backup) | When backups are taken, how long they are kept and where they go |
+| [View](Preferences-View) | Icon, handle and palette sizes, Effect Assist, House Preview behaviour, zooming |
+| [Effects Grid](Effects-Grid) | Sequencer grid spacing, effect backgrounds, snapping, double-click and paste behaviour |
+| [Sequences](Preferences-Sequences) | Render on save, render cache, autosave, FSEQ format and folders, media folders, default view |
+| [Output](Preferences-Output) | Frame sync, network interface, duplicate frame suppression, API port |
+| [Check Sequence](#check-sequence) | Turn individual Check Sequence warnings off |
+| [Random Effects](#random-effects) | Which effects **Create Random Effects** may use |
+| [Colors](Preferences-Colors) | The colours used in the sequencer and layout, and colour themes |
+| [Other](Preferences-Other) | Video decoding and export, GPU and preview graphics, packaging, tips, key binding location and more |
+| [Toolbars](#toolbars) | Which effects appear on the Effects toolbar, and their order |
+| [Services](Preferences-Services) | AI services for palettes, images, mapping and lyrics |
 
 ## Check Sequence
 
-Enable/Disable warning or errors in the check sequence output.
+Each box turns off one group of [Check Sequence](Menus-Tools) warnings. Hover over a box for an explanation of when it is safe to disable.
 
-![](images/manual/image-1203.png)
+| Setting | Meaning |
+|---|---|
+| **Disable checks on duplicate use of universe/id across controllers.** | Safe if you use unicast and don't use `#universe:startchannel` addressing |
+| **Disable checks for non-contiguous channels on controller ports.** | Safe if all your controllers support virtual strings |
+| **Disable checks for groups containing models from different previews.** | Groups that mix previews can make models show up in other views unexpectedly |
+| **Disable checks for duplicate nodes in model groups.** | Duplicate nodes can make pixels light at unexpected times during effects |
+| **Disable transition time checking.** | Transitions that overlap, or run past the end of the effect, can cause unexpected dimming |
+| **Disable custom model size checking.** | Large, mostly empty custom models slow rendering |
+| **Disable sketch image file checking.** | Sketch effect background images aren't needed for rendering |
+
+> [!CAUTION]
+> Turning checks off reduces clutter in the Check Sequence results, but can also hide the cause of problems such as the wrong pixels lighting up or slow rendering. Make sure you understand what a check does before disabling it on someone's advice.
 
 ## Random Effects
 
-The Random Effects tab allows the user to set which effects are used by the Generate Random Effects Right click menu option in the sequencer.
+**Select Effects for Generate Random** lists every effect, with its icon, and a tick box. Only ticked effects are used when you right-click in the sequencer grid and choose **Create Random Effects**.
 
-![](images/manual/image-113.png)
+## Toolbars
 
-![](images/manual/image-256.png)
+The **Effects Toolbar** section chooses which effects appear on the always-visible Effects toolbar, and in what order. This is useful when the full toolbar no longer fits on a smaller screen.
 
-## Colors
+| Control | What it does |
+|---|---|
+| Effect list | Each effect, with its icon. Untick **Visible** to hide it from the toolbar |
+| **Move Up** / **Move Down** | Change the selected effect's position on the toolbar |
+| **Reset to Defaults** | Show every effect again, in the default order |
 
-The Color Tab allows the user to change the colors options of xLights.
-
-See [Colors](Preferences-Colors).
-
-![](images/manual/image-919.png)
-
-## Services
-
-The Services page lets you enable and configure third-party AI services. Once enabled, these services can be used inside xLights to generate color palettes, generate images (for example for the Pictures effect), and assist with automatically mapping imported sequences.
-
-See [Services](Preferences-Services).
-
-![](images/manual/image-1205.png)
-
-## Other
-
-Output Preferences contains settings that did not fall under the other categories.
-
-See [Other](Preferences-Other).
-
-![](images/manual/image-1204.png)
+> [!TIP]
+> Right-click the Effects toolbar to jump straight to this page. To hide or show whole toolbars, use **View › Toolbars** (see [View](Menus-View)).
 
 ## In This Section
 
@@ -95,4 +70,4 @@ See [Other](Preferences-Other).
 - [Other](Preferences-Other)
 - [Services](Preferences-Services)
 
-<!-- manual-source: chapters/chapter-five-menus/file/settings/README.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/xLightsPreferences.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-ui-wx/preferences/RandomEffectsSettingsPanel.cpp, src-ui-wx/preferences/ToolbarsSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/README.md -->

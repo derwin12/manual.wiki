@@ -4,56 +4,73 @@
 
 ## FPP Connect
 
-![FPP Connect Dialog](images/manual/image-159.png)
+**FPP Connect** uploads files to Falcon Player (FPP) instances used as a show player, a remote or a bridge, and to some FPP-compatible controllers (Falcon V4/V5, Genius, PowerDMX, ESPixelStick). In one go it can upload one or more sequences (with their audio), the channel inputs and outputs, and model data, to one or more devices.
 
-The FPP Connect Dialog is used to upload files to a Falcon Player(FPP) that is being used as a show player, remote player, or in bridge mode. The channel inputs, channel outputs, model configurations and one or more sequences (including associated audio) can be uploaded to one or more FPP instances. FPP Connect only supports FPP 2.0 and newer.
+Open it from:
 
-On startup, xLights will attempt to auto-discover all the FPP instances on your network. If none are found, Click the Add FPP button to manually add a device by its IP Address.
+- **Tools › FPP Connect**;
+- the **FPP Connect** button on the Tools toolbar;
+- the **FPP Connect** button in the controller properties on the Layout tab's Controllers panel;
+- **FPP Connect** on the right-click menu of a single controller in the Layout tab's Controllers panel, which opens the window for just that controller.
 
-![List of FPP Devices](images/manual/image-117.png)
+You can also give it a key in **File › Key bindings** (`FPP_CONNECT`). This page is a summary; [FPP Connect](FPP-Connect) is the full reference, including modes, FSEQ types, models and UDP outputs in detail.
 
-The Upload Checkbox Column will "Enable" the FPP instances for xLights to upload data to it. If unchecked xLights will not upload any data to that device.
+> [!NOTE]
+> FPP Connect needs FPP 7.1 or newer (FPP 6.3.3 or newer is accepted on verified hardware). Older instances are listed as **Unsupported** and can't be ticked.
 
-![Upload Enable Column](images/manual/image-466.png)
+When the window opens, xLights searches the network for FPP instances. If one isn't found, click **Add FPP** and type its IP address or host name; **Re-Discover** searches again. Your computer and the FPP instances should be on the same subnet, or reachable through a proxy.
 
-The Location Column will display the DNS host name and IP address. The Description Column DNS Host description value. The Version Column is the FPP software version installed on the device.
+<!-- SCREENSHOT: images/menus/fpp-upload.png — the FPP Upload window (Tools > FPP Connect) with two or three FPP instances listed and a few sequences ticked in the lower pane -->
 
-![FPP Host Information, IP Address and Version](images/manual/image-792.png)
+### FPP Instances
 
-The FSEQ Type Column allows the user to select which FSEQ file version to upload to each FPP device. V1 FSEQ files are required for FPP 2.5 and lower. The V2 FSEQ file format is a compressed files format that only works with FPP 2.6 and newer. The V2 FSEQ Sparse file format is the same a V2 but limits the channel range to what is required for that FPP instances output devices. If using FPP 2.6 or newer, it is recommended to use the V2 file format on the Standalone/Master FPP devices and the V2 Sparse file format on FPP remote devices. For FPP 2.5 and lower, V1 file format must be used. xLights will select a default FSEQ version based on the FPP version and if a Pixel Hat/Cap is attached or if a LED matrix is set up. This can be changed by the user if needed.
+The top half has one row per device. Hover over a column heading for a description of it.
 
-![FSEQ Version Selector](images/manual/image-1193.png)
+| Column | What it does |
+|---|---|
+| **Upload** | Tick to upload to this device. Unticked devices are left alone |
+| **HostName/IP Address** | The device's name and address; click to open its web page |
+| **Mode** | The FPP mode (player, remote, bridge...) |
+| **Media** | Upload the audio (MP3, MP4 or WAV) with each sequence. Normally only ticked on the device that plays your show audio |
+| **UDP Out** | **None**: this device doesn't send pixel data over the network. **All**: send pixel data to every controller marked Active. **Proxied**: send only to the controllers this device is a proxy for |
+| **Add Proxies** | Adds proxy settings for the controllers behind this device |
+| **Upload Outputs** | Uploads the latest inputs and outputs from xLights (pixel hat/cape, panel, serial and virtual matrix outputs, and the E1.31/DDP inputs). This may restart FPPD and interrupt a running show |
+| **FSEQ Type** | The sequence file format to generate for this device: **V1**, **V2 zstd**, **V2 Sparse/zstd** (recommended unless your device doesn't support it) or **V2 Sparse/Uncompressed**; Falcon and PowerDMX controllers offer the zlib variants. V2 needs FPP 2.6 or newer |
+| **Models** | **None**, **All** or **Local**: uploads model data for FPP's Display Testing page and pixel overlays. Usually not needed, and FPPD restarts when it is sent |
+| **Playlist** | An FPP playlist to add the uploaded sequences to |
+| **Description** | The device's description from its FPP network settings |
+| **Version** | The FPP version |
 
-If the Media checkbox is selected, xLights will upload the Media Files.
+Right-click the **Upload** heading for **Select All**, **Deselect All**, **Sort** and **Select Subnet**; right-click **HostName/IP Address** to sort by **HostName** or **IP Address**.
 
-![Media Upload Column](images/manual/image-925.png)
+The way inputs are uploaded matches **Upload Input** on the Controllers panel. When the universe outputs are regenerated on FPP 10 or newer, any UDP pacing or bandwidth caps already set on FPP are kept rather than wiped.
 
-If the Model checkbox is selected, xLights will upload the Model Data for the display testing page.
+### Sequences
 
-![Model Upload Column](images/manual/image-1086.png)
+The bottom half lists the sequences (`.fseq` files) with their **Sequence** name, **Modified Date**, **Media** file and **Channel Count**. **Filter** chooses **Recursive Search** or **Only Current Directory**, and **Folder** picks a subfolder. The open sequence, and the sequences you picked last time, are ticked for you. If a sequence has audio, the audio is uploaded too when **Media** is ticked.
 
-The UDP Out dropdown will enable xLights to upload The E1.31 and DDP Channel Output definitions from the Setup Tab in xLights. 'All' should be selected on Player FPP Devices that will send E1.31, DDP, or Artnet data to another controller and 'Proxied' should be used for any FPP Devices that act as a proxy tunnel to other controllers like a F16v3.
+Right-click the list for **Select All**, **Clear Selections**, **Select Highlighted**, **Deselect Highlighted**, **Select Batch Render** (the sequences you last batch rendered) and **Select Failed Uploads** (the ones that failed last time).
 
-![](images/manual/image-28.png)
+### Uploading
 
-The Playlist drop allows the user to select a predefined Playlist in FPP to add the uploaded Sequences too.
+Click **Upload** to send everything to the ticked devices. **Close** closes the window without uploading.
 
-![PlayList Drop-Down](images/manual/image-800.png)
+Before uploading, xLights checks the models that it uploaded to each FPP earlier. If they no longer match your layout it warns that FPP would light the wrong pixels for Display Testing and pixel overlays, lists the devices, and offers **Upload Models** or **Leave As Is**. Model uploads include submodels and model groups (FPP 10 or newer), so FPP can run overlay effects on them.
 
-The Pixel Hat/Cap Column will display if a Output device is attached and configured. Devices like PiCaps, Matrix PiHat, F8-B, etc will appear if they are configured in FPP. If the Checkbox is selected the input channels will be configure. For Matrix PiHat the panel start channel will also be configured.
+An **Upload Progress** window then shows:
 
-![Hat/Cap Information](images/manual/image-964.png)
+- the current step and sequence, the overall progress, the elapsed time and the time left;
+- a list of each finished step (controller settings, models, each sequence) with a result for each controller - **Uploaded** (with the time taken), **Already up to date**, or **Failed** with the reason;
+- a summary at the end, such as "3 uploaded, 1 already up to date, 0 failed", with the total time.
 
-You can then select one or more sequences to upload. The sequence FSEQ files are listed here. If the sequence is an audio sequence then the media file will also be uploaded if the media checkbox is selected.
+**Cancel** stops the upload. If **Keep Open** is ticked, the FPP Connect window stays open after the upload so you can upload again, for example after fixing a failed device; xLights remembers this setting. Upload and discovery problems are written to the log with extra detail, which helps when asking for help.
 
-![Sequence Selection](images/manual/image-218.png)
+<!-- SCREENSHOT: images/menus/fpp-upload-progress.png — the Upload Progress window after an FPP Connect upload has finished, showing per-step / per-controller results and the summary line -->
 
-There is a Right Click Menu to Select All Sequences, Clear Selections, Select Highlighted, or Deselect Highlighted.
+## See Also
 
-![](images/manual/image-951.png)
+- [FPP Connect](FPP-Connect) - full reference
+- [Controllers Tab](Controllers-Tab)
+- [Batch Render](Menus-Tools#batch-render)
 
-When the upload button is clicked all selected items will be uploaded to the FPP instances with the Upload Option checked and the dialog will close. Cancel will close the dialog without uploading any changes.
-
-![Add FPP, Upload, and Cancel Button](images/manual/image-866.png)
-
-<!-- manual-source: chapters/chapter-five-menus/tools/fpp-connect.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/controllers/FPPConnectDialog.cpp, src-ui-wx/controllers/FPPUploadProgressDialog.cpp, src-core/controllers/FPP.cpp, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/xLightsMain.cpp); originally from manual chapters/chapter-five-menus/tools/fpp-connect.md -->

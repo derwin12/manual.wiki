@@ -2,77 +2,97 @@
 
 [Menus](Menus) › [File](Menus-File) › [Preferences](File-Preferences) › **Other**
 
-## Other
+The **Other** page holds the settings that don't belong on the other pages: video decoding and export, GPU and preview graphics, packaging, Tip of the Day, controller upload, model renaming, key bindings, and a few others.
 
-![](images/manual/image-1206.png)
+Some settings only appear on some platforms or computers; they are marked below.
 
-### eMail Address
+| Setting | Meaning |
+|---|---|
+| **Hardware Video Decoding** | Use the graphics card to decode video files (see below) |
+| **Shaders on Background Threads** | *Windows only.* Compile and render Shader effects on background threads, which can speed up rendering of shaders |
+| **GPU Rendering** | Render some effects, blur, rotozoom, transitions and layer blending on the graphics card: Metal on macOS, Vulkan on Windows and Linux. On by default; hidden if no usable GPU is found |
+| **Preview graphics (restart required):** | *Windows and Linux.* **Auto**, **OpenGL** or **Vulkan** (see below) |
+| **Video Export Settings** | Codec and bitrate for exported videos (see below) |
+| **Packaging Sequences** | **Exclude Videos** and **Exclude Audio** (see below) |
+| **Prompt issues during batch render** | Stop and show problems (such as missing models or missing effect files) during a batch render. When off, problems are skipped so the batch can run unattended. On by default |
+| **Purge download cache at startup** | Clear xLights' download cache (vendor model lists and other downloaded files) each time xLights starts, so they are always fetched fresh. Worth turning on if you have a fast internet connection. **Tools › Purge Download Cache** does the same on demand |
+| **Ignore vendor model recommendations** | *Windows only.* When you import a model file, don't check the vendor download list for a matching vendor model to recommend |
+| **Tip Of The Day** | **Minimum Tip Level** and **Recycle tips once all seen** (see below) |
+| **Link controller upload:** | **None** or **Inputs and Outputs**. With **Inputs and Outputs**, the controller **Upload Output** button uploads both inputs and outputs and the separate **Upload Input** button is hidden |
+| **Model renaming alias behavior:** | When you rename a model: **Always Prompt** (ask whether to keep the old name as an alias), **Always Yes** or **Always No**. An alias lets sequences made against the old name still map to the model |
+| **Use keybindings from:** | **Show Folder** (default) or **AppData-shared** (see below) |
+| **eMail Address:** | An optional contact address included with crash reports, so the developers can get back to you |
+| **Controller ping interval in seconds (0=Off):** | How often xLights pings the controllers listed on the Layout tab's Controllers page to show whether they are online. 0 turns pinging off |
+| **Moving Head Adv - Position Zones** | **Enable Position Zones** and **Show Zone Indicator in Preview** for DMX Moving Head Adv models (see [Position Zones](DMX-Moving-Head-Advance#position-zones)) |
+| **Use custom color picker** | Use xLights' own colour picker instead of the operating system's (see below) |
+| **Double-click on layout opens:** | What double-clicking a model in the Layout preview does: **Faces/States/Submodels** (open the submodel editor) or **Unassigned** (nothing) |
 
-This settings allows the user to provide a contact email for when xLights submits a crash report. This is completely optional.
+## Hardware Video Decoding
 
-### Hardware Video Decoder
+Lets xLights use the graphics card to decode video files for the Video effect. If videos don't display properly, try turning it off.
 
-This setting allows xLights to use the computer's GPU to render video files. If you are having issues with video file's not displaying, it is recommended to disable this setting.
+On Windows a drop-down chooses the decoder:
 
-![](images/manual/image-1207.png)
+| Choice | Meaning |
+|---|---|
+| **DirectX11** | Windows' own DirectX 11 media decoder |
+| **FFmpeg Auto** | Let FFmpeg choose the hardware decoder |
+| **FFmpeg CUDA** | NVIDIA graphics cards |
+| **FFmpeg QSV** | Intel Quick Sync |
+| **FFmpeg Vulkan** | Vulkan decoding (not recommended) |
+| **FFmpeg AMF** | AMD graphics cards |
+| **FFmpeg DirectX11** | DirectX 11 through FFmpeg |
 
-Configure the Hardware Engine used to Decode Video Files.
+On Linux the checkbox alone controls hardware decoding (xLights tries VAAPI, then VDPAU). On macOS there is only the checkbox.
 
-<table><thead><tr><th width="169.33331298828125"></th><th width="588"></th></tr></thead><tbody><tr><td>DirectX11</td><td>Use Native DirectX 11 Media Library on Windows</td></tr><tr><td>FFmpeg Auto</td><td>FFmpeg library include in xLight will determine the Hardware Render</td></tr><tr><td>FFmpeg CUDA</td><td>FFmpeg library will use the Nvidia Hardware Render</td></tr><tr><td>FFmpeg QSV</td><td>FFmpeg library will use the Intel Quick Sync Hardware Render</td></tr><tr><td>FFmpeg Vulkan</td><td>FFmpeg library will use the Vulkan Hardware Render(Not Recommended)</td></tr><tr><td>FFmpeg AMF</td><td>FFmpeg library will use the AMD Radian Hardware Render</td></tr><tr><td>FFmpeg DirectX11</td><td>Use FFmpeg DirectX 11 Media Library Wrapper</td></tr></tbody></table>
+## Preview Graphics
 
-### Shader On Background Threads
+*Windows and Linux.* Chooses how the model previews, sequencer grid, waveform and colour controls are drawn. Restart xLights after changing it.
 
-This setting allows xLights to compile shader effects on a background. This can help improve render times of shaders.
-
-### Prompt issues during batch render
-
-If enabled this will prompt the user of error during batch render. These errors could be related to missing models and missing effect files. If disables these errors will be ignored and render will be skipped for the models involved. This will cause batch render to pause and require the user to interact with the process.
-
-### Purge download cache on startup
-
-Clear out the Vender Model Download Cache on Startup. This will redownload the Vender Model list on every startup, this will make sure the model list is always up to date. It is recommended to enable this option on fast internet connections.
-
-## Packaged Sequences
-
-### Exclude Presets
-
-If selected, when a sequence is packaged with the Package Sequence option, all effects presets are stripped from the xlights\_rgbeffects.xml file.
-
-### Exclude Audio
-
-If selected, when a sequence is packaged the audio file is skipped as it is generally not legal to share audio files with other people. When the recipient opens the sequence they will need to point to where the audio file is on their computer.
-
-> [!WARNING]
-> If excluding the audio from a packaged sequence, it is necessary to provide the source of the audio file to those the package sequence is being sent to. This is best done by filling on the metadata on the sequence settings for the song, artist, album, and music URL (link for download).
+| Choice | Meaning |
+|---|---|
+| **Auto** | OpenGL, switching to Vulkan only when OpenGL can't be hardware accelerated (for example with no vendor display driver, over Remote Desktop, or in a virtual machine) |
+| **OpenGL** | Always OpenGL |
+| **Vulkan** | The experimental Vulkan renderer. Falls back to OpenGL automatically if Vulkan can't start |
 
 ## Video Export Settings
 
-### Video Codec
+Used by **File › Export House Preview Video** (see [File](Menus-File#export-house-preview-video)).
 
-Set the Video Codec and bitrate used by the Export House Preview Menu Dropdown. H.264 is recommended new Macs (M1, M1 Max, M2) with hardware video rendering. MPEG-4 is an older/slower standard that will create large video files.
+| Setting | Meaning |
+|---|---|
+| **Video Codec:** | **Auto**, **H.264** (default), **H.265** or **MPEG-4**. MPEG-4 is an older standard that produces large files |
+| **Bitrate(KB/s,0=Auto):** | Video bitrate. 0 lets xLights choose |
 
-### Bitrate
+On Linux, xLights encodes H.264 and H.265 on the graphics card through VAAPI when a suitable device is present, and falls back to software encoding automatically.
 
-Set the bitrate of the Exported Video File, 0 is Auto.
+## Packaging Sequences
 
-### Link Controller Upload
+Options for **Tools › Package Sequence** (see [Tools](Menus-Tools)):
 
-When Uploading Controller Inputs and Outputs, this will cause xLights to do both upload actions when Upload Output is clicked.
+| Setting | Meaning |
+|---|---|
+| **Exclude Videos** | Leave video files out of the package, which can make it much smaller |
+| **Exclude Audio** | Leave the audio file out of the package. Sharing music files with other people is usually not legal; the person receiving the package points the sequence at their own copy of the song |
 
-![](images/manual/image-809.png)
-
-### Ignore vender model recommendation
-
-Don't Disable, Will be removed in future versions.
-
-### Controller ping interval in seconds
-
-How often xLights pings the controllers in the Controllers Tab.
+> [!WARNING]
+> If you exclude the audio, tell the people you send the package to where to get the song. The best way is to fill in the song, artist, album and music URL on the **Meta Data** tab of [Sequence Settings](Sequence-Settings).
 
 ## Tip of the Day
 
-Set the 'Level' of tips of the day, you will receive. Off will disable Tip of the day.
+**Minimum Tip Level** chooses which tips appear at startup: **Off**, **Beginner** (default), **Intermediate**, **Advanced** or **Expert**. Tips below the chosen level aren't shown; **Off** turns Tip of the Day off. Tick **Recycle tips once all seen** to start again from the beginning once you have seen every tip. You can also open tips from **Help › Tip of the Day**.
 
-![](images/manual/image-48.png)
+## Use keybindings from
 
-<!-- manual-source: chapters/chapter-five-menus/file/settings/other.md @ 72771a0 -->
+xLights keeps a copy of your key bindings (`xlights_keybindings.xml`) both in the show folder and in your user settings folder, and keeps the two in step whenever you save, back up or restore. This setting chooses which copy is used when they differ:
+
+| Choice | Meaning |
+|---|---|
+| **Show Folder** | Each show folder can have its own key bindings (the default) |
+| **AppData-shared** | The copy in your user settings is used, so the same key bindings apply in every show folder |
+
+## Use custom color picker
+
+An experimental colour picker built into xLights, used instead of the operating system's colour dialog. It has an HSV colour disc, a brightness slider, swatches of the CSS named colours, recently used colours, and a hex entry box.
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/layout/ControllerListPanel.cpp, src-core/models/Model.cpp, README.txt); originally from manual chapters/chapter-five-menus/file/settings/other.md -->

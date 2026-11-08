@@ -4,151 +4,114 @@
 
 ## Windows
 
-There are a number of windows that enable simultaneous display of different views in xLights. When xLights first loads, a default set of windows are displayed. Which windows are open can be controlled via the Windows menu by selecting View, Windows and then clicking on the required window to open it. The window is dropped by default on the left side of the screen, however each window can be moved and docked to alternate locations on the same screen or moved to an alternate display screen if connected to your PC/ MAC.
+The Sequencer tab is made up of windows (panels) that can be shown or hidden, moved, docked to a different edge, or floated - including onto a second monitor. When xLights first starts, a default set is open. **View › Windows** lists every window with a check mark beside the ones that are open; choose a window to open it, and choose it again to close it. Most windows also have a button on the Windows toolbar and a key.
 
-![](images/manual/image-1169.png)
+![View > Windows](images/sequencer/view-windows-menu.png)
 
-![Window Toolbar](images/manual/image-180.png)
+| Window | Key | What it is |
+|---|---|---|
+| **Display Elements** | Ctrl+F7 | Chooses and orders the models and timing tracks in each view |
+| **Model Preview** | Ctrl+F5 | Preview of the selected model |
+| **House Preview** | Ctrl+F6 | Preview of the whole display |
+| **Effect Settings** | Ctrl+F1 | Settings of the selected effect |
+| **Colors** | Ctrl+F2 | Color palette of the selected effect |
+| **Layer Blending** | Ctrl+F4 | How the effect's layer mixes with the layers below |
+| **Layer Settings** | Ctrl+F3 | Buffer, transformation, blur and roto-zoom settings |
+| **Effect Dropper** | Ctrl+F9 | Effect icons to drag onto the grid |
+| **Value Curves** | Alt+F12 | Saved value curves to drag onto settings |
+| **Color Dropper** | Alt+F11 | Saved colors and color curves to drag onto the palette |
+| **Effect Assist** | Ctrl+F8 | Extra editing help for some effects |
+| **Effect Presets** | Ctrl+F10 | Saved effect presets |
+| **Select Effect** | | Selects effects by type, render style, model, time and color |
+| **Search Effects** | Ctrl+F11 | Searches the effects' settings |
+| **Video Preview** | | Plays the sequence's video |
+| **Jukebox** | Ctrl+Alt+F8 | Buttons linked to effects, for live playback |
+| **Find Effect Data** | | Lists the effects found by **Find Possible Source Effects** |
 
-### ![](images/manual/display-elements-icon.jpg) Display Elements
+The keys are the default key bindings (Cmd instead of Ctrl on macOS) and can be changed in **File › Key bindings**. See also [Sequencer Windows](Sequencer-Tab-Windows).
 
-The Display Elements window enables views, Timings as well as models to be defined and updated. Functionality for these functions is described in the Views, Timings and Models section of this document.
+### Display Elements
 
-![](images/manual/image-921.png)
+Defines the views and chooses which models and timing tracks are shown in each, and in what order. See [Views](Sequencer-Tab-Views).
 
-See [Views](Sequencer-Tab-Views).
+### Model Preview
 
-### ![](images/manual/model-preview-icon.jpg) Model Preview
+Shows the effects on the selected model as the sequence plays. With the window open, right-click a model name on the Sequencer tab and choose to play that model.
 
-The Model Preview window displays the effects on a model as the sequence is playing. With the window open, right click on the model name when on the sequencer tab and select Play model. It can also be opened/closed by clicking on the icon on the toolbar.
+### House Preview
 
-![](images/manual/image-418.png)
+Shows your whole display, as laid out in the selected preview on the Layout tab (see [Layout Preview](Layout-Preview) for multiple previews). When the House Preview is floated in its own window, right-click it and tick **Keep on Top** to keep it above other programs, which is handy when previewing alongside another program.
 
-### ![](images/manual/house-preview-icon.jpg) House Preview
+Use **Suppress Dock › House Preview** (or **Model Preview**) at the bottom of the Windows menu to stop that preview docking back into the main window when you drag it, so it stays floating.
 
-The House Preview window displays the effects of your entire display where the model or model group has been assigned to the currently selected Preview window. Refer to explanations of multiple Preview windows in the Layout section. It can also be opened/closed by clicking on the icon on the toolbar.
+### Effect Settings
 
-When the House Preview is popped out into its own window, a right-click **Keep on Top** option keeps that window above other applications, which is handy when previewing alongside another program.
-
-![](images/manual/image-1137.png)
-
-### ![](images/manual/effect-settings-icon.jpg) Effect Settings
-
-The Effect Settings window displays the current or last effect that is being worked with. If an effect on the grid is selected or a new effect dragged to the grid, then this window gets updated with the ‘current’ effect.
-
-![](images/manual/image-529.png)
-
-Use the window to modify the attributes of the effect as required. The results of the change are displayed in the model window when selected and in the House Preview window when the sequence is played.
-
-The Value Curves functionality in this window has been covered under a separate topic entitled Value Curves.
-
-> [!TIP]
-> It is possible to select a group of the same effects and change the settings of all of them all at once. For example you wish to increase 5 instances of the Circle effect to have the Number of Circles = 10. Select multiple instances of the effect by holding down control when you click on them. Change the Number of Circles setting to 10 , then click on the Update (F5) button in the Effect Settings window. The window can also be opened/closed by clicking on the icon in the toolbar.
-
-### ![](images/manual/color-picker-icon.jpg) Color
-
-The Effect Colors window enables the user to change the colors of the current effect that is being worked with. If an effect on the grid is selected or a new effect dragged to the grid, then this window uses the ‘current’ color.
-
-![](images/manual/image-27-1.png)
-
-Use the window to modify the colors of the effect as required. The results of the change are displayed in the model window when selected and in the House Preview window when the sequence is played.
-
-The Value Curves functionality in this window has been covered under a separate topic entitled Value Curves
+Shows the settings of the selected effect, or of the effect last dropped on the grid. Change a setting and the result shows in the Model Preview straight away, and in the House Preview when the sequence plays. See [Changing An Effect](Changing-An-Effect) and [Value Curves](Value-Curves).
 
 > [!TIP]
-> It is possible to select a group of the same effect type and change the color of all of them all at once. For example 5, spiral effects that are all on different models and need to be changed to the same color. Select multiple effects by holding down control when you click on them. Change the color palette then hit the Update button beside the colors. The window can also be opened/closed by clicking on the icon in the toolbar.
+> To change several effects of the same type at once - for example to set **Number of Circles** to 10 on five Circles effects - select them all (hold Ctrl while you click), then right-click the setting and use **Bulk Edit**. See [Bulk Edit](Changing-An-Effect#bulk-edit).
 
-By clicking on one of the colors, the color box will appear allowing you to choose or create any color you desire. To create a custom color, click on the Define Custom Colors >> button.
+### Colors
 
-![](images/manual/pasted-image-0-37.png)
+Sets the color palette of the selected effect. Click a color button to choose any color, or a color curve. See [Changing Color Settings](Changing-Color-Settings).
 
-See [Changing Color Settings](Changing-Color-Settings).
+### Layer Blending
 
-### ![](images/manual/layer-blending-icon.jpg) Layer Blending
+Controls how the effect mixes with the layers beneath it (Morph, Mask, Add, and so on) and its transitions. See [Layer Blending](Layer-Blending).
 
-The first option of Morph is used with two or more layers. If selected, effect #1 will morph/blend/fade into Effect #2 midway through the timing interval in which the effects are placed.
+### Layer Settings
 
-![](images/manual/image-625.png)
+Has two tabs: **Buffer**, which sets how the effect is laid out on the model or group (render style, transformation, blur, sub-buffer), and **Roto-Zoom**, which rotates and zooms the effect. See [Layer Settings](Layer-Settings).
 
-See [Layer Blending](Layer-Blending).
+### Effect Dropper
 
-### ![](images/manual/layer-settings-icon.jpg) Layer Settings
-
-The Layer Settings menu has two tabs. The first tab (Buffer) defines how the effect will be adjusted during the render process in the buffer for the Model or Model Group. The second tab (Roto-Zoom) is used to apply the Roto-Zoom functionality to the model effect.
-
-#### Buffer
-![](images/manual/image-528.png)
-
-#### Roto-Zoom
-![](images/manual/image-1142.png)
-
-See [Layer Settings](Layer-Settings).
-
-### ![](images/manual/effects-icon.jpg) Effect Dropper
-
-The Effects Dropper window displays all the supported effects and enables you to select a required effect and drag it to the sequence grid.
-
-![](images/manual/effects-window.jpg)
-
-The same functionality can also be obtained using the effects from the effects toolbar as below:
-
-![](images/manual/effects-toolbar.jpg)
-
-> [!NOTE]
-> The size on the icons on the Effects Toolbar can be adjusted by going to _Settings/Tool Icon Size._ There are 4 different sized icons are available for use.
+Shows every effect as an icon; drag one onto the grid to add it. The same icons are on the Effects toolbar. Which effects the toolbar shows, and their order, is set on the **Toolbars** page of Preferences; the icon size is **Effect Icon Size** on the **View** page.
 
 ### Value Curves
 
-The Value Curves Dialog allows the user to drag and drop their saved values curves onto the desired effect setting.
-
-![](images/manual/image-697.png)
+Your saved value curves. Drag one onto the value curve button of an effect setting to use it. See [Value Curves](Value-Curves).
 
 ### Color Dropper
 
-The Color Dropper Dialog allows the user to drag and drop their saved colors/color curves onto the color palette.
-
-![](images/manual/image-1079.png)
+Your saved colors and color curves. Drag one onto a palette color button.
 
 ### Effect Assist
 
-The Effect Assist Window is an additional window that helps you determine how an effects is being drawn via a panel view.
+An extra window that helps with some effects. For example, for the Morph effect it shows a grid of the buffer: move a Morph slider and the window shows where the point moves to, or drag a corner in the window and the sliders update. Left-click to set a start point and right-click to set an end point for single-line morphs; for areas, drag with either button or drag the handles. The Pictures effect uses it for the [Pixel Editor](Pixel-Editor).
 
-![](images/manual/image-749.png)
+### Effect Presets
 
-For example, if you open this window against a morph effect, the windows will display a grid corresponding to the x,y coordinates. If you then grab a slider for the morph effect and move it, the Effect Assist window shows exactly where the coordinate is being moved to, making it easier to determine what is being done to the effect.
-
-You can also grab a corner of the image in the Effect Assist window and move it and have the slider values update in real time.
-
-If you want single line morphs instead of area morphs then it's easier to just click with the left mouse button to establish the start points and click with the right mouse button to establish the endpoints. For areas you can either click and drag with either button or drag the handles.
+Saved effect settings you can apply to effects. See [Effect Presets](Effect-Presets).
 
 ### Select Effect
 
-The Select Effects Window allows the user to select effects based on type, model, and time. Based on the these selection, multiple effects can be selected and then bulk edit can be used to adjust the settings. This allows the user to, for example, select all the pinwheel effects on there mini trees and change the number of arms with bulk edit.
+Selects effects by **Effect Type**, **Render Style**, **Model**, **Color** (with a **Sensitivity of Color Match**) and **Time** (**Start** and **End**). The **Effects by Time** list shows the matching effects; highlight the ones you want and they are selected on the grid. You can then use Bulk Edit to change them all, for example every Pinwheel on your mini trees.
 
-![](images/manual/image-83.png)
+### Search Effects
 
-The "Effect Type" allows the user to select which effect type to select. The Model List allows the user to select which models to filter selection on. Only highlighted model names, will have their effects selected. The Time Fields allows the user to effect filter selection by time. The Effects by Time List displays all the effects found based on the other options and will select the highlighted items.
+Searches the settings of the sequence's effects for some text (tick **Regex** for a regular expression), optionally limited to one **Model**. Click **Find**, then select the results to go to them, or **Select All**.
 
 ### Video Preview
 
-The Video Preview Window allows the user to preview the video file, they are using while sequencing it as the audio track.
-
-![](images/manual/image-703.png)
+Plays the sequence's video, if you are sequencing to a video file, so you can watch it while you sequence.
 
 ### Jukebox
 
-The Jukebox Window allows the user to "link" an effect or multiple effects to one of it's 50 buttons. These buttons can then be used for realtime playback i.e in a DJ or theater environment. This mapping can also be used by xFade.
+Has 50 numbered buttons, each of which can be linked to an effect (or several). Click a button to play its effects - for live playback, for example as a DJ or in a theatre. The buttons can also be triggered from xFade and, for the first few, from key bindings.
 
-![](images/manual/image-469.png)
+### Find Effect Data
 
-## Perspectives
+Lists the effects found by **Find Possible Source Effects** (right-click a node row in the grid). Click one to go to it, switching to the Master View if needed.
 
-The Perspectives Window enables you to save your current window positions and retrieve and use them later.
+## Other Items on the Windows Menu
 
-See [Perspectives](View-Perspectives).
+| Item | What it does |
+|---|---|
+| **Suppress Dock › House Preview** / **Model Preview** | When ticked, that preview can't be docked back into the main window |
+| **Perspectives** | Opens the Perspectives window. See [Perspectives](View-Perspectives) |
+| **Dock All** | Docks every floating window back into the main window |
+| **Reset to Defaults** | Puts every window (Sequencer and Layout tabs) and the preview panes back in their default positions. Use it if a window has gone missing |
 
-## Reset To Default
+**Dock All** helps when the windows were arranged for a screen setup you no longer have, for example a second monitor that isn't connected. Toolbars are shown, hidden and reset from [View › Toolbars](Menus-View#toolbars).
 
-The Reset Toolbar option, when selected will reset the Windows and Toolbars to the default locations.This option should be used if you are missing an window or toolbar from the sequence window.
-
-<!-- manual-source: chapters/chapter-five-menus/view/windows.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/SelectPanel.cpp, src-ui-wx/diagnostics/SearchPanel.cpp, src-ui-wx/media/JukeboxPanel.cpp, src-ui-wx/layout/ModelPreview.cpp, src-ui-wx/app-shell/KeyBindings.cpp); originally from manual chapters/chapter-five-menus/view/windows.md -->

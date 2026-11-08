@@ -4,227 +4,226 @@
 
 ## Tools
 
-![](images/manual/2022-08-02-01h48-51.png)
+The Tools menu holds the utilities that work on your hardware, your show folder or the open sequence as a whole: testing lights, checking and packaging sequences, uploading to controllers, exporting reports, and a set of generators.
+
+| Item | What it does |
+|---|---|
+| **Test** | Sends test patterns to your lights. See [Test](Tools-Test) |
+| **Check Sequence** | Checks the setup, layout and open sequence for problems and shows a report |
+| **Cleanup File Locations** | Moves the files the layout and sequence use into the show folder |
+| **Package Sequence** | Zips the open sequence with everything needed to open it on another computer |
+| **Download Sequences/Lyrics** | Browses sequence vendors and their songs |
+| **Batch Render** | Renders many sequences in one go |
+| **FPP Connect** | Uploads sequences, media and configuration to Falcon Player. See [FPP Connect](Tools-FPP-Connect) |
+| **Bulk Controller Upload** | Uploads the configuration to several controllers at once |
+| **HinksPix Export** | Writes sequences and schedules for HinksPix controllers |
+| **Run Scripts** | Runs Lua automation scripts. See [Lua Scripting](Lua-Scripting) |
+| **Export Models** | Writes a spreadsheet of your models |
+| **Export Effects** | Writes a CSV of the effects in the open sequence |
+| **Export Controller Connections** | Writes a spreadsheet of what is plugged into each controller port |
+| **View Log** | Opens the xLights log file |
+| **Package Log Files** | Zips the logs and configuration for a problem report |
+| **Purge Download Cache** | Clears the cached vendor and sequence lists |
+| **Purge Render Cache** | Clears the render cache |
+| **Generate 2D Path** | Draws X/Y value curve paths |
+| **Generate Custom Model** | Builds a custom model from a video, a camera scan or a webcam. See [Generate Custom Model](Generate-Custom-Model) |
+| **Remap Custom Model** | Copies faces, states and submodels onto a rewired copy of a custom model |
+| **Generate AI Image** | Creates an image with an AI service |
+| **Generate Lyrics From Data** | Builds a lyric (phoneme) timing track from singing-face channel data |
+| **Generate Moving Head Effects** | Adds moving head effects driven by bars and sections timing tracks |
+| **Convert** | Converts sequence data between formats. See [Convert](Tools-Convert) |
+| **Prepare Audio** | Builds an audio file from a Reaper or xAudio edit list |
+| **User Lyric Dictionary** | Adds your own words to the lyric phoneme dictionary |
+| **Search for Show Folders** | Finds show folders you have used before |
+
+The most used tools are also on the **Tools Toolbar** (**Test**, **Check Sequence**, **Package Sequence**, **Batch Render**, **FPP Connect**, **Bulk Controller Upload** and **View Log**), which you can show or hide from [View › Toolbars](Menus-View#toolbars).
+
+> [!NOTE]
+> The companion programs xSchedule, xCapture and xScanner are no longer launched from this menu. Since 2026.05 they live in their own repositories and are installed separately. On macOS, a second copy of xLights (for example for mapping between two sequences) is opened with **File › Open New xLights Instance**; see [File](Menus-File).
 
 ### Test
 
-The Test Dialog enables you to test anything from a single channel, all channels for a model or all channels by sending different test patterns to your physical lights.
-
-![](images/manual/base647b688d87c5c65c44.png)
-
-See [Test](Tools-Test).
+Sends test patterns (chases, alternates, twinkles, color cycles, port cycles) to a single channel, a model, a group, a controller port or everything. See [Test](Tools-Test).
 
 ### Check Sequence
 
-The Check Sequence option runs a series of verification routines against the currently loaded setup, layout and sequence. This process will generate a text file containing information on the controller outputs, channel mappings and model information as well as identify any potential issues which could cause problems within xLights. Selecting the option will open up a text file using the default text file editor on your computer.
+Check Sequence runs a series of checks against the current setup, layout and open sequence: controller and network settings, channel overlaps, model problems, missing files (images, videos, shaders, face images), effect settings that will render badly, and system issues such as file locations and performance. It writes the results as an HTML report and opens it in your web browser.
 
-![](images/manual/image-834.png)
+The report is grouped into sections - **Network Configuration**, **Preference Settings**, **Controller Checks**, **Model Checks**, **Sequence Issues** and **System Checks** - with a table of contents showing the number of errors and warnings in each. You can:
+
+- jump straight to a section from the table of contents;
+- step through the problems with the **Previous issue** / **Next issue** buttons (or press **N** and **Shift+N**);
+- show or hide each section, or use **Expand All** / **Collapse All**.
 
 > [!WARNING]
-> ERRORS in a check sequence file indicate there is something wrong with your setup, layout, or sequence and the show will not run correctly. Errors should be fixed before trying to run the sequence from your controllers.
+> **Errors** mean something is wrong with your setup, layout or sequence and the show will not run correctly. Fix them before running the sequence from your controllers.
 >
-> WARNINGS are indications that something is not typical, but the show will still run. Verifying that the warnings are intended, or correcting their cause is recommended before running the sequence from your controllers.
+> **Warnings** mean something is unusual but the show will still run. Check that each warning is intended, or fix its cause, before running the show.
+
+Some checks can be turned off on the **Check Sequence** page of [Preferences](File-Preferences) (for example duplicate universes across controllers, non-contiguous channels on a port, custom model size, transition times). Only turn a check off if you understand what it reports.
+
+To check many sequences at once, run the **BatchCheckSequence** script from **Tools › Run Scripts**; it opens a report for each sequence you pick. See [Lua Scripting](Lua-Scripting).
+
+<!-- SCREENSHOT: images/menus/check-sequence-report.png — the Check Sequence HTML report in a browser (Tools > Check Sequence with a sequence open), showing the table of contents with error/warning counts and the issue stepper -->
 
 ### Cleanup File Locations
 
-Cleanup File Locations will move all the files currently used by xLights (audio, videos, pictures, etc) into the Show directory. This is useful when backing up or packaging your sequence for sharing, so that all of the needed files and paths are retained.
+Moves all the files used by the layout and the open sequence (audio, videos, pictures, shaders and so on) into the show folder and updates the references to point at them. This is useful before backing up or packaging, so nothing is left behind elsewhere on your computer.
 
-![](images/manual/image-998.png)
+A sequence must be open. You hear a bell when it finishes.
 
 ### Package Sequence
 
-This option will take the currently open sequence and packages it up neatly into a zip file with all the images, audio and other files necessary to open and re-render this sequence on another computer. If you plan on sharing a sequence with another person then this is the best way to ensure you grab everything the recipient will need to open and use your sequence.
+Packages the open sequence into a `.xsqz` file (a zip) with the layout and everything needed to open and re-render it on another computer: audio, images, videos, shaders, fonts used by Text and Shape effects, meshes, Glediator files, and face and state images. Files inside the show folder keep their relative paths; files from elsewhere are placed in typed folders (`Images/`, `Videos/`, `Shaders/`, `Glediators/`, `Meshes/`, `Faces/`) in the package. If you plan to share a sequence, this is the best way to make sure the other person gets everything.
+
+- If the sequence has unsaved changes you are warned that they won't be packaged (save first).
+- If the sequence uses [Effect Symbols](Changing-An-Effect#effect-symbols) you are asked whether to convert them to regular effects in the packaged copy, for people on older versions. Your own sequence is not changed.
+- **Exclude Videos** and **Exclude Audio** in the **Packaging Sequences** section of **Preferences › Other** leave those files out of the package.
 
 ### Download Sequences/Lyrics
 
-The Download Sequences/Lyrics Dialog provides a list of free sequences available on the Google Drive. You can select a Sequence to download and xLights will open the download link in your default web browser.
-
-This Dialog also contains links to the Singing Faces Project Lyric tracks. You must be a member of the singing faces project to access these files.
-
-![](images/manual/image-1030.png)
+Opens a browser of sequence vendors and their songs. Pick a vendor or song to see its website, Facebook page, music link and video, use **Search** to find a song, and click **Download** to fetch it into the `Downloads` folder of your show folder. The vendor and music lists come from GitHub and are cached; use **Purge Download Cache** to refresh them.
 
 ### Batch Render
 
-![](images/manual/image-1196.png)
+Batch Render re-renders many sequences in one go. Use it after a layout change so all your `.fseq` files are brought up to date.
 
-Batch Render allows the user to re-render multiple sequence files. This is useful if a Layout change was made and all the FSEQ files need to be updated. The "Filter" drop-down allows the user to select which folders to search for the sequence XSQ/XML files in.
+| Setting | Meaning |
+|---|---|
+| **Filter** | **Recursive Search** looks in the show folder and its subfolders (backup folders are skipped); **Only Show Directory** looks only in the show folder itself |
+| **Folder** | With Recursive Search, limits the search to one subfolder |
+| Sequence list | Tick the sequences to render. Columns show the **Sequence** and its **Last Render Date**; click a heading to sort |
+| **Force High Definition** | Renders at full definition even if low-definition rendering is turned on |
 
-* Recursive Search - No Backups
-  * Search the show folders and sub-folder **not** including backup folders.
-* Recursive Search
-  * Search the show folder and sub-folder **including** backups folders.
-* Only Show Directory
-  * Search Only the root show folder.
+Right-click the list for **Select All**, **Select None**, **Select Highlighted**, **Deselect Highlighted** and **Select From FPP Playlist**, which asks for an FPP device and one of its playlists and ticks the sequences in that playlist.
 
-If "Recursive Search" or "Recursive Search - No Backups" is selected the "Folder" drop-down allows the user to select a sub-folder to limit the search too.
+Click **Ok** to start. A **Batch Render** window lists each sequence with its status (**Waiting**, **Rendering...**, **Rendered** with the time taken, or **Failed** with the reason), the overall progress, elapsed time and time left. **Stop** abandons the sequence being rendered (its fseq isn't saved) and skips the rest; **Copy Results** copies the list to the clipboard. The main window stays usable during the batch; choosing Batch Render again brings the window back.
 
-Place a check-mark next to the sequence XSQ/XML file name you plan to batch render. There is a right click menu to Select All or Select None.
+> [!TIP]
+> Tick **Bell on render completion or error** in **Preferences › Effects Grid** to hear a bell when the batch finishes or a render fails. The log also records how long the batch took and whether it finished or was cancelled.
 
-![](images/manual/image-982.png)
-
-Click OK to render all the Sequence XML file.
-
-> [!WARNING]
-> If a Error is found during batch rendering, xLights will display a popup and will stop rendering. Monitor batch rendering to verify all the FSEQ files are created correctly.
+<!-- SCREENSHOT: images/menus/batch-render-progress.png — the Batch Render progress window part-way through a batch (Tools > Batch Render, tick 3-4 sequences, Ok), showing per-sequence status/time, time left, Stop and Copy Results -->
 
 ### FPP Connect
 
-![](images/manual/image-568.png)
-
-FPP Connect is used to upload to a Falcon Pi Player that is playing the role as a show player the channel and model configurations and one or more sequences (including associated audio).
-
-See [FPP Connect](Tools-FPP-Connect).
+Uploads sequences (with their audio), models and controller configuration to one or more Falcon Player (FPP) instances. See [FPP Connect](Tools-FPP-Connect).
 
 ### Bulk Controller Upload
 
-Bulk Controller Upload allows the user to upload the E1.31 Universe Inputs, and Controller String port Settings. Check the controllers you would like to upload and click upload.
+Uploads the input (universe) and output (string port) configuration to several controllers at once. Tick the controllers and click **Upload**; progress is written to the log pane at the bottom.
 
-![](images/manual/image-665.png)
-
-Right Click to enable options to Select Controllers based on Active, Auto Config or FPP Proxy
-
-![](images/manual/image-1198.png)
+- The **Select All** box selects or clears every controller shown, and **Filter** narrows the list by name, IP address or description.
+- Right-click the list for **Check Selected** / **Uncheck Selected** (for highlighted rows), **Select All**, **Select None**, **Invert Selection**, **Select Active**, **Select Auto Config**, **Deselect Inactive** and **Select with Proxy** (the controllers behind a given proxy).
 
 ### HinksPix Export
 
-HinksPix Export dialog is used to generate the required SD card files to use the HinksPix controllers in standalone mode. The selected sequences files will be generated for the selected controllers.
-
-![](images/manual/image-331.png)
+Writes the files a HinksPix controller needs to play in standalone mode. Choose the controllers (**Master** or **Remote**), the sequences for each **PlayList**, and the **Schedule** (playlist, start and end times), then **Export to SD Card** (use **Refresh USB Drives** to find the card) or **Upload to Controller**.
 
 ### Run Scripts
 
-This dialog allows the user to run Lua scripts to automate xLights functions.
-
-See [Lua Scripting](Lua-Scripting).
-
-![](images/manual/image-36.png)
+Opens the script runner, which lists the Lua scripts in your show folder's `scripts` folder and those that come with xLights. See [Lua Scripting](Lua-Scripting).
 
 ### Export Models
 
-The Export Models functionality creates a Spreadsheet (.xlsx) file with the details of all your models. Click on the Export Models menu item. You will be prompted for a filename and location to create the file in. Specify the filename and click OK.
-
-![](images/manual/image-745.png)
-
-The Spreadsheet file will be created with a row for each model defined listing all the key attributes. Additional sheets are added with group attributes and global Channel/pixel counts. Spreadsheet programs such as Microsoft Excel or [LibreOffice ](https://www.libreoffice.org/)are used to view the .xlsx files.
-
-![](images/manual/2022-08-02-20h26-52.png)
+Writes a spreadsheet (`.xlsx`) with a row for each model and its key settings (type, start channel, controller and port, node and channel counts and so on). Further sheets (**Groups**, **Controllers** and **Totals**) list the groups, the controllers and the overall channel and pixel counts. Open it in Microsoft Excel, [LibreOffice](https://www.libreoffice.org/) or similar.
 
 ### Export Effects
 
-The Export Effects functionality creates a CSV file with the details of all the effects in the open sequence. Click on the Export Effects menu item. You will be prompted for a filename and location to create the file in. Specify the filename and click OK.
-
-A CSV file will be created with a row for each effect defined listing all the key attributes. In addition summary rows are created showing the number of times each sequence is used as well as the total duration of each effect.
-
-![](images/manual/image-98.png)
+Writes a CSV file with a row for each effect in the open sequence and its main attributes, followed by summary rows showing how many times each effect type is used and its total duration.
 
 ### Export Controller Connections
 
-The Export Controller Connections option creates a Spreadsheet with all the controller to model wiring information. This is meant to be used as a prop "hookup" list.
-
-![](images/manual/image-66.png)
+Writes a spreadsheet (`.xlsx`) of the models connected to each port of each controller - a prop "hookup" list to take outside while wiring.
 
 ### View Log
 
-The View Log option, enables a user to view the information / debug log that xLights maintains, if required to troubleshoot any problems and provide information when posting questions. Selecting the option will open up a text file using the default text file editor on your computer. Scroll to the bottom to view the latest messages that have been written to the log.
-
-![](images/manual/image-387.png)
-
-![](images/manual/2022-08-02-20h28-46.png)
+Opens the xLights log in your default text editor. Scroll to the bottom for the newest messages. The log is useful when troubleshooting and when asking for help.
 
 ### Package Log Files
 
-The Package Log Files option, provides functionality to package the required xLights XML/XSQ and log files into a ZIP file which can then be provided for analysis. It is similar in content to the ZIP file created when a system crash occurs.
+Collects your configuration (`xlights_networks.xml`, `xlights_rgbeffects.xml`), the open sequence if there is one, and the log files into a zip (by default `xLightsProblem.zip` in the show folder) that you can send to the xLights team. Open the sequence that has the problem first. You can change the file name and location before saving.
 
-![](images/manual/image-741.png)
-
-From the Tools menu, with the sequence that needs to be investigated open, select the Package Log Files option. The required files will be zipped into a file ‘xLightsProblem.zip’ and you will be prompted to save it in the show directory.
-
-You can change either the ZIP file name and/or the location before saving the file.
-
-![](images/manual/2022-08-02-20h29-42.png)
-
-The zip file will contain the xLights network, rgbeffects, the sequence XSQ (if open is open) and a log file. The zip file can then be provided to the xLights team for analysis.
+The contents are similar to what is sent automatically when xLights crashes. Crash reports also include a trace of the last few hundred actions, a backtrace taken at the moment of the fault, and a `machine_config.txt` describing the CPU, displays and graphics adapters, so problems can be reproduced without debug logging turned on.
 
 ### Purge Download Cache
 
-To speed up loading, xLights caches(saves) the download items(Vender Model List, Free Sequence List) for up to 5 days. Purge Download Cache deletes the cached files and forces xLights to downloaded the newest version. This is needed when there are updated to the files available for download, but xLights is not seeing the newest list.
+To speed things up, xLights caches downloaded lists (the vendor model list, the sequence/music list) for a few days. **Purge Download Cache** deletes them so the newest versions are downloaded next time. Use it when you know a list has been updated but xLights still shows the old one.
 
 ### Purge Render Cache
 
-The Render Cache is used to save rendered effects data to speed up render times. This option deletes the cache and forces xLights to re-render all the effects.
+The render cache stores rendered effect data to make re-rendering faster. **Purge Render Cache** deletes it, so every effect is rendered from scratch next time.
 
 ### Generate 2D Path
 
-This 2D Path Generate Tool allows you to create X and Y value curve "paths" that can then be used by effects like the shape effect.
+The **2D Path Generator** draws a path and saves it as a pair of X and Y value curve files, which you can then load into effect settings (for example a Shape or Pictures effect's position).
 
-![](images/manual/image-593.png)
+Drag the end points to move them and double-click to add a segment. **Flip X**, **Flip Y** and **Rotate** change the whole path. You can load an image to trace over, **Load** a path you saved earlier, and **Generate** saves the two value curve files.
 
-Click and Drag the endpoint Dots, to move them. Double Click to add a new Line Segment. The Browse button allows the user to load a image to trace if needed. The slider will adjust the image brightness. Load will allow you to edit previously generated files. The Generate Button will save the path to two value curves files (X & Y Direction) to be loaded by an effect.
-
-![Value curve Files](images/manual/image-1100.png)
+![Value curve files](images/manual/image-1100.png)
 
 ### Generate Custom Model
 
-The Generate Custom Model function enables you to generate an xLights custom model using a picture or video of the physical item. You should have defined your controller and need to know which channel the model will start on and how many channels.
+Builds a custom model from a video of the prop running a test pattern, from an automatic camera scan, or with a webcam. See [Generate Custom Model](Generate-Custom-Model).
 
-![](images/manual/image-842.png)
+### Remap Custom Model
 
-<https://youtu.be/PrvqctYHC7I?si=-B5vEklLsqp1y6Av>
+Takes a custom model that has useful faces, states and submodels and copies them onto a model with a different wiring order. Choose the xmodel file with the faces/states/submodels and the xmodel file with the correct wiring, then **Generate xModel**. The two models must be the same size with pixels in the same positions.
 
-See [Generate Custom Model](Generate-Custom-Model).
+### Generate AI Image
 
-### Remap Custom Models
-
-This tool is used to take a model with valid/useful face definitions, state definitions and submodels and remap them onto a model with a reordered wiring layout. The two models must be identically dimensioned custom model with pixels in all the same positions.
-
-![](images/manual/image-45.png)
+Creates an image from a text prompt using an AI service that supports images (set up on **Preferences › Services**; if more than one is enabled you choose which to use). Enter the prompt, set the service's options, click **Generate**, then **Crop** or **Resize** the result and **Save Image**. See [Preferences › Services](Preferences-Services).
 
 ### Generate Lyrics From Data
 
-The Generate Lyrics From Data allows xLights to generate Lyric Timing Tracks with Phonemes from channel data. This data can be a LOR LMS or LAS file, that has been imported as a data layer first. Select the start channel of the channel data and the offset for each mouth movement channel. xLights will then generate the Phonemes Track from this data.
+Builds a lyric phoneme timing track from channel data, typically an old LOR sequence with 7 or 8 channel singing faces that you have imported as a data layer. Enter the **First Channel (absolute)**, the node offsets for each mouth (**Mouth - AI**, **Mouth - E**, **Mouth - etc**, **Mouth - FV**, **Mouth - L**, **Mouth - MBP**, **Mouth - O**, **Mouth - U**, **Mouth - WQ**, **Mouth - rest**) and a **Timing Name**. **Save Mapping** and **Load Mapping** keep the setup for next time. If several phonemes light the same nodes only the first is used.
 
-![](images/manual/image-1060.png)
+> [!WARNING]
+> The sequence must be rendered for this tool to work correctly.
 
 <https://www.youtube.com/watch?v=iYFGEfJiCB4>
 
+### Generate Moving Head Effects
+
+Adds sparse white [Moving Head](Effect-MovingHead) effects to your moving head models, driven by two timing tracks: sweeps when a section changes, ping-pong flashes on the chorus beats, flash bursts in peak sections, an outro, and dark moves into position before each beam. Existing effects on the selected heads are removed. A sequence must be open and the heads must be in the sequence (Master View). The whole change is one Undo step.
+
+| Setting | Meaning |
+|---|---|
+| **Bars timing track** | One mark per bar, for example from the QM Bar and Beat Tracker (Bars output). Beats are assumed to be 4 per bar |
+| **Sections timing track** | Optional section boundaries with labels, for example from the QM Segmenter. Without it every bar is treated as a verse bar |
+| **Move-into-position time (ms)** | Dark time before each beam for the head to reach its position (0-5000, default 1000). If the gap is shorter, the end of the previous beam is trimmed, never below 40% of its length |
+| **Size the move time from each head's tilt slew limit** | Uses the model's tilt motor degrees-per-second instead; heads with no limit use the time above |
+| **Chorus flash pattern** | **Alternate odd / even heads** or **Left half, then right half** |
+| **Peak burst every N bars** | In Peak sections, the all-heads burst plays on the bar after the section starts and then every N bars |
+| **Chorus flash rhythm** | **Every beat (busy)**, **Every 2 beats** or **Every bar (sparse)** |
+| Section labels | One row per label in the sections track: tick **Chorus** for the chorus sections and **Peak** for the ones that get a flash burst. Labels containing "chorus" or "hook" are ticked as Chorus for you |
+| Moving head models | The heads to use, listed left to right by layout position |
+
+> [!TIP]
+> Create the timing tracks first with the audio analysis (Vamp) plugins. The QM Segmenter only groups similar-sounding sections (1, 2, 3...), so listen to the song and tick Chorus on the label that repeats as the chorus. Lowering its number of segment types (for example 4-5) gives fewer labels to choose from. If the bars track is very short per bar you are warned that it may be a beats track.
+
+<!-- SCREENSHOT: images/menus/generate-moving-head-effects.png — the Generate Moving Head Effects dialog (Tools > Generate Moving Head Effects, with a sequence containing MH models plus bars and sections timing tracks), showing the settings and the Chorus/Peak label rows -->
+
 ### Convert
 
-The Convert function is commonly used to convert a sequence file from one sequencer format to the format of another sequencer or to the format (.fseq) required to run via Falcon Player on a Raspberry Pi or BeagleBone Black controller.
-
-![](images/manual/image-313.png)
-
-See [Convert](Tools-Convert).
+Converts channel data between sequencer formats, or to the `.fseq` format used by Falcon Player. See [Convert](Tools-Convert).
 
 > [!WARNING]
-> This is not to be used to convert files into an xLights sequence – use the Data Layer or Import, Import Effects options to achieve that.
+> This is not for bringing sequences into xLights as effects. Use [Import › Import Effects](Menus-Import), or add the file as a data layer in Sequence Settings.
 
 ### Prepare Audio
 
-Prepare Audio allows xLights to load an audio "Cut List" file and edit an audio file to remove sections of a song or combine multiple songs. Reaper project files(.rpp) and xAudio Files (.xAudio) Files are supported.
+Loads an audio "cut list" and builds a new audio file from it, to remove sections of a song or join several songs. Reaper project files (`.rpp`) and xAudio files (`.xaudio`) are supported.
 
 ### User Lyric Dictionary
 
-![](images/manual/image-598.png)
+Opens **Edit User Lyric Dictionary**, where you add your own words and their phoneme breakdowns to the user dictionary in the show folder. It is used together with the standard and extended dictionaries when lyrics are broken into phonemes. Use **Add Word**, **Edit Word** and **Delete Row**; **Copy From** fills in the phonemes of a similar existing word to start from. See [Adding Word to User Dictionary](Adding-Word-to-User-Dictionary).
 
-The User Lyric Dictionary Dialog allows the user to manually add word phonemes breakdowns to the user dictionary file in the current show folder. This list will be used in addition to the standard and extended library, to breakdown works when creating lyric tracks. Enter your new work into the first text box. The second text box will auto search the current word list and find similar words and display their phonemes. The second box supports multiple words separated by a space. Once you are happy with the phonemes breakdown you can add it to the library.
+### Search for Show Folders
 
-![](images/manual/image-635.png)
+Reads the xLights log files to find the show folders you have opened before and how many times each was opened. Select one and click **Change Temporary** (for this session) or **Change Permanently**, or **Open in Explorer** to look at it. Useful if you have lost track of where your show is.
 
-### xSchedule
-
-**Windows and Linux** - This menu option will launch the xLights scheduler/player xSchedule.
-
-### xCapture
-
-**Windows and Linux** - This menu option will launch the xCapture E131 Recording Tool.
-
-### xScanner
-
-**Windows and Linux** - This menu option will launch the xScanner, which can be used to discover controllers located on the network.
-
-### 2nd xLights
-
-**MacOS** - This menu option will launch the second instance of xLights that can be used for mapping sequences.
+> [!NOTE]
+> **Crash xLights** and **Log Render State** appear at the bottom of the diagnostic group only when the `EnableCrash` special option is set. They are for developers.
 
 ## In This Section
 
@@ -234,4 +233,4 @@ The User Lyric Dictionary Dialog allows the user to manually add word phonemes b
 - [FPP Connect](Tools-FPP-Connect)
 - [Lua Scripting](Lua-Scripting)
 
-<!-- manual-source: chapters/chapter-five-menus/tools/README.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/sequencer/MovingHeadSongDialog.cpp, src-core/diagnostics/CheckSequenceReport.cpp, src-ui-wx/setup/MultiControllerUploadDialog.cpp, src-ui-wx/diagnostics/ShowFolderSearchDialog.cpp, src-ui-wx/import_export/VendorMusicDialog.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/tools/README.md -->

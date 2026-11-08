@@ -2,88 +2,45 @@
 
 [Menus](Menus) › [File](Menus-File) › [Preferences](File-Preferences) › **Effects Grid**
 
-## Effects Grid
+The **Effects Grid** page controls how the sequencer grid looks and behaves.
 
-![](images/manual/image-203.png)
+| Setting | Meaning |
+|---|---|
+| **Spacing** | Height of each row in the grid: **Extra Small**, **Small**, **Medium**, **Large** or **Extra Large** |
+| **Effect Backgrounds** | Draw a picture of what the effect looks like behind most effects on the grid, instead of only the effect icon (see below) |
+| **Node Values** | Show the rendered colours on node rows when a model is expanded down to its nodes (see below) |
+| **Group Effect Indicator** | Row headings of models with effects have a bar at their right-hand edge. With this ticked, a model group's heading also gets the bar when one of its models that isn't shown in the current view has effects |
+| **Snap to Timing Marks** | When you move or resize an effect, snap its start and end to a nearby timing mark |
+| **Double Click Mode** | What double-clicking a timing mark does: **Edit Text** or **Play Timing** (see below) |
+| **Small Waveform** | Reduce the height of the waveform, for smaller screens |
+| **Display Transition Marks** | Draw bars on effects that have fade in / fade out or other transitions |
+| **Hide Color Update Warning** | Don't ask "Are you sure you want to change the colours on all selected effects?" when you change the palette with several effects selected |
+| **Show Alternate Timing Format** | Show sequencer times in seconds and milliseconds |
+| **Bell on render completion or error** | Play a bell sound when a render finishes or fails |
+| **Paste As** | How copied effects are pasted: **Relative** or **Layers** (see below) |
 
-### Spacing
+## Effect Backgrounds
 
-This function enables you to change the size (i.e. width of each band) of the sequencer grid.
+When an effect such as Morph or Color Wash spans a few seconds, the grid can show how its colours change over time, rather than just the generic effect icon. Untick **Effect Backgrounds** to show only the icons. Not every effect draws a background.
 
-Five options are available: Extra Small, Small, Medium, Large, Extra Large.
+## Node Values
 
-![](images/manual/image-708.png)
+When you expand a model down to its strands and nodes, **Node Values** fills each node's row with the colours it is actually lit. Turning it off makes the grid faster to draw, which helps on large shows where you sequence mostly at the model level. You can turn it back on whenever you need it.
 
-![Grid Spacing Small](images/manual/image-788.png)
+## Double Click Mode
 
-![Grid Spacing Extra Large](images/manual/image-1184.png)
+| Choice | Meaning |
+|---|---|
+| **Edit Text** | Double-clicking a timing mark opens the label editor, for entering lyrics for singing faces or the states for a State effect |
+| **Play Timing** | Double-clicking a timing mark plays the sequence for just that mark's interval |
 
-### Icon Backgrounds
+Hold **Shift** while you double-click to get the other behaviour.
 
-![](images/manual/image-326.png)
+## Paste As
 
-When an effect such as the Morph effect is placed between timing marks (as an example over several seconds long), a representation of the color changes over time for that effect.
+| Choice | Meaning |
+|---|---|
+| **Relative** | Paste the copied effects at the selected position |
+| **Layers** | Paste keeping the layer structure of the copied effects |
 
-If unchecked, then the effect on the sequencer grid will only show the generic effect icon and not the colors. Not all effects have this difference.
-
-![Grid Icon Backgrounds On](images/manual/image-340.png)
-
-![Grid Icon Backgrounds Off](images/manual/image-429.png)
-
-### Node Values
-
-![](images/manual/image-308.png)
-
-This function provides the ability to turn off the effect displaying colors at the node level.
-
-Turning it off improves rendering performance and is recommended where effects are only being dropped at the model level. The value can be turned back on as required.
-
-![Grid Node Values On](images/manual/image-1157.png)
-
-![Grid Node Values Off](images/manual/image-186.png)
-
-### Snap to Timing Marks
-
-![](images/manual/image-1161.png)
-
-If checked, When moving or resizing an effect this will snap the effect beginning and/or endpoint to the closest timing make if you drag it close enough (approx 10 pixels on your monitor).
-
-### Double Click Mode
-
-![](images/manual/image-449.png)
-
-When "Play Timing" is selected, if you Double Click a timing mark, xLights will play the sequence for that timing mark interval. If "Edit Text" is selected, the Edit Label Dialog will appear. This Dialog allows you to input lyrics for singing faces or states for the state effect. The opposite option's functionality will works if you hold down shirt key then double click.
-
-![Edit Label Dialog](images/manual/image-1089.png)
-
-### Small Waveform
-
-![](images/manual/image-1042.png)
-
-When Enabled, the audio waveform will appear smaller on the screen. This is designed for screens with lower resolutions.
-
-![Small Waveform](images/manual/image-541.png)
-
-![Normal Waveform](images/manual/image-214.png)
-
-### Display Transition Marks
-
-![](images/manual/image-346.png)
-
-If checked, color bars are display to represent transitions, like fade in or fade out.
-
-![](images/manual/image-224.png)
-
-### Hide Color Update Warning
-
-Disable Color Update all Warning Popup Box
-
-### Show Alternate Timing Format
-
-Sequencer timing will be displayed in seconds and milliseconds.
-
-### Bell on render completion
-
-Play an Annoying Bell sound on Render Completion
-
-<!-- manual-source: chapters/chapter-five-menus/file/settings/effects-grid.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/EffectsGridSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/effects-grid.md -->

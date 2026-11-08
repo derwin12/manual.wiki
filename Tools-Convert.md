@@ -4,31 +4,64 @@
 
 ## Convert
 
-The Convert function is commonly used to convert a sequence file from one sequencer format to the format of another sequencer or to the format (.fseq) required to run via Falcon Player on a Raspberry Pi or BeagleBone Black controller.
+**Tools › Convert** opens the **xLights File Conversion** window. It converts channel data from one sequencer format to another, most often to the `.fseq` format that Falcon Player (FPP) plays on a Raspberry Pi or BeagleBone.
 
-![](images/manual/base642a07cd1a187865a2.png)
+It works on raw channel data, not effects, and it is **not** the way to bring a sequence into xLights:
 
-It is not to be used to convert into an xLights sequence – use the Data Layer or Import, Import Effects options to achieve that.
+> [!WARNING]
+> To use another sequencer's work in an xLights sequence, use [Import › Import Effects](Menus-Import), or add the file as a data layer in [Sequence Settings](Sequence-Settings).
 
-Supported input/output formats are:
+> [!NOTE]
+> The channel numbers in the files are matched against the controllers you have defined, so make sure your controllers and networks are set up accurately before you convert. For LMS files, LOR networks should come first, followed by DMX starting at universe 1.
 
-![](images/manual/image-198.png)
+<!-- SCREENSHOT: images/menus/convert.png — the xLights File Conversion window (Tools > Convert), with a file chosen and the Output Format list open -->
 
-![Convert Dialog](images/manual/image-717.png)
+### Formats
 
-1.  Click on Choose Files, and on the subsequent window, change the file type to the type of file that you wish to convert and navigate to where your input file (i.e. LOR LMS file etc) is located. Select the file and Click Open or Double click to select the file.
+Files you can convert (**Choose Files**):
 
-    ![](images/manual/2-g2fsfoefwgporrrahpk-kchzmxufwcecgziaataryhthrog8iwa3afiugh35dwl1b2n1yhqhld8ndykw6dupsdanvrbxvln7d2mi7djqdqcaoa-uglqzzlhg0rqoglqfkkva-m.png)
-2. Select the output Format to convert to. Supported output formats are:
-3. Specify whether all channels should be turned off at the end of the sequence. (Tick if unsure)
-4. Select the Show Verbose Channel Map.  This option will display messages pertaining to the input sequencer channel mapping  for some inputs and is useful to identify missing or misaligned channel information.
-5. Select the options specific to LOR conversion.
-6. Specify the time resolution i.e. (25ms, 50ms, 100ms). These correspond to (40 fps, 20 fps, and 10 fps respectively).  Select 50ms if not sure.
-7. Click on Start Conversion.
-8. Conversion messages are displayed. If successfully converted, a file of the same name but with a different extension (i.e. as specified for the Output Format) will be created in your show directory.
+- xLights/FPP sequences (`.fseq`)
+- LOR music sequences (`.lms`) and LOR animation sequences (`.las`)
+- Vixen 2 sequences (`.vix`)
+- Glediator record files (`.gled`)
+- Lynx Conductor sequences (`.seq`)
+- HLS sequences (`.hlsIdata`)
 
-![](images/manual/kg-dhncmcdngjsrfrfpvgojye5edws5hphni-l6vc8synbvorunxh3jfrhzwejoflyojwmvviyovaskhjkq12rhso1-ktiyx42ur2gukgxf-fhgetzjaekmat9nsjiku45pz6cyx.png)
+Formats you can write (**Output Format**):
 
-With the ‘Show Verbose Channel Map’ selected, the conversion messages display which channels have been converted to equivalent xLights channels. This information can then be used to amend the channel mapping and/or define additional LOR controllers as required.
+| Output Format | Writes |
+|---|---|
+| **xLights/FPP, \*.fseq** | An FPP / xLights sequence data file |
+| **Lynx Conductor, \*.seq** | A Lynx Conductor sequence |
+| **Vix,Vixen 2.1 \*.vix sequence file** | A Vixen 2.1 sequence |
+| **Vir, Vixen 2.1 \*.vir routine file** | A Vixen 2.1 routine |
+| **LOR Sequence \*.las or \*.lms** | A LOR sequence (`.lms` if the input has audio, otherwise `.las`) |
+| **Lcb, LOR clipboard \*.lcb** | A LOR clipboard file |
+| **HLS \*.hlsnc** | An HLS file |
+| **LedBlinky Animation \*.lwax** | A LedBlinky animation |
 
-<!-- manual-source: chapters/chapter-five-menus/tools/convert.md @ 72771a0 -->
+> [!NOTE]
+> **Glediator Record File \*.gled** is in the Output Format list but xLights 2026.20 does not write it: the conversion reports "Nothing to write - invalid output format".
+
+### Converting a File
+
+1. Click **Choose Files**. In the file window, change the file type to the kind of file you want to convert, go to the folder it is in, and select it (you can select several).
+2. Choose the **Output Format**.
+3. Tick **All channels off at end** to turn every channel off at the end of the sequence (tick it if unsure).
+4. Tick **Show Verbose Channel Map** to list how the input's channels were mapped. This is useful for finding missing or misaligned channels.
+5. For LOR files, set the **LOR Import Options**:
+   - **Map Empty LMS Channels** - also map channels that have no data.
+   - **Map LMS Channels with no network** - also map channels that aren't on a network.
+   - **Time Resolution** - **25 ms**, **50 ms** or **100 ms** (40, 20 or 10 frames per second). Choose 50 ms if unsure.
+6. Click **Start Conversion**.
+
+Progress and any problems are shown under **Conversion Messages**. The converted file has the same name as the input, with the new extension, and is written to your show folder.
+
+With **Show Verbose Channel Map** ticked, the messages show which input channels became which xLights channels. Use this to correct the channel mapping or to add missing LOR controllers on the Controllers tab, then convert again.
+
+## See Also
+
+- [Coming from LOR](Coming-from-LOR)
+- [Menus › Import](Menus-Import)
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/import_export/ConvertDialog.cpp, src-ui-wx/xLightsMain.cpp); originally from manual chapters/chapter-five-menus/tools/convert.md -->

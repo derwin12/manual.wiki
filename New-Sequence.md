@@ -2,100 +2,105 @@
 
 [Menus](Menus) › [File](Menus-File) › **New Sequence**
 
-To create a new sequence, either use the New Sequence icon, select New Sequence from the File menu or press Ctrl N. The following screen is displayed:
+To create a new sequence, click the New Sequence button on the toolbar, choose **File › New Sequence**, or press **Ctrl+N** (**Cmd+N** on macOS). Any open sequence is closed first (you are offered the chance to save it). The new sequence wizard then opens in the **Sequence Settings** dialog, on a **Wizard** tab.
 
-![](images/manual/pasted-image-0-5.png)
+<!-- SCREENSHOT: images/menus/new-sequence-wizard.png — File > New Sequence, first wizard page showing the Musical / Animation / Effect sequence buttons -->
+
+The wizard steps are:
+
+1. **Sequence type**: musical, animation or effect.
+2. **Frame timing**: 25 ms (40 fps), 50 ms (20 fps) or custom.
+3. **View**: which models to start with, then **Quick Start** or **More Options >>**.
+4. *(More Options only)* **Import Data (Optional):** import another sequencer's file as a data layer, or **Skip >>**.
+5. *(More Options only)* **Other Optional Tasks:** **Edit Metadata**, **Import Timings**, then **Done >>**.
 
 > [!NOTE]
-> If you do change your mind about creating a sequence, click on the Don’t Create Sequence button.
+> If you change your mind, click **Don't Create Sequence** to close the wizard without creating anything.
+
+## Step 1: Sequence Type
 
 ### Musical Sequence
 
-If creating a music sequence, click on Musical Sequence. A ‘Choose Audio File’ window will open, defaulting to your media directory.
+A sequence timed to an audio file. Click the musical sequence button and the **Choose Audio file** window opens at your first media folder. The file type filter offers:
 
-![](images/manual/base64c280805619ce1406.png)
+| Filter | File types |
+|---|---|
+| **FPP Audio Files** | \*.mp3, \*.ogg, \*.m4p, \*.mp4, \*.m4a, \*.aac, \*.wav, \*.flac, \*.wma, \*.au, \*.mkv, \*.mov |
+| **xLights Audio Files** | \*.mp3, \*.ogg, \*.m4p, \*.mp4, \*.avi, \*.wma, \*.au, \*.wav, \*.m4a, \*.mid, \*.mkv, \*.mov, \*.mpg, \*.asf, \*.flv, \*.mpeg, \*.wmv, \*.flac |
+| **xLights Sequence Package (\*.zip;\*.piz;\*.xsqz)** | A packaged sequence: xLights extracts the audio into `ImportedMedia/<package name>` in the show folder and uses it, along with any alternate audio tracks in the package |
 
-You can select ‘FPP Audio files’ or ‘xLights Audio files’ to filter which file types can then be selected.
-
-FPP Audio files: \*.mp3;\*.ogg;\*.m4p;\*.mp4
-
-xLights Audio files: \*.mp3;\*.ogg;\*.m4p;\*.mp4;\*.avi; \*.wma;\*.au;\*.wav;\*.m4a;\*.mid;\*. mkv;\*.mov;\*.mpg; \*.asf; \*.flv;\*.mpeg.
-
-If in doubt, select FPP Audio files.
+If in doubt, use the FPP Audio Files filter.
 
 > [!CAUTION]
-> The most common supported files on the FFP are .mp3 and .ogg. There is limited support for .mp4 and .m4p files for audio. Constant Bit Rate (CBR) audio works well. Variable Bit Rate(VBR) is quite uncommon.
+> If you play your show from Falcon Player (FPP), stick to formats FPP plays well; `.mp3` and `.ogg` are the safest. Constant bit rate (CBR) audio works best.
 
-Select the frames per second (fps) for your sequence.
-
-![](images/manual/pasted-image-0-36.png)
-
-The most common one used is 20fps (50ms).
-
-On the Timing tab you can select one or more of a number of timing bar options, which will generate timing marks automatically (similar to those that can be done via Audacity).
-
-If intending to create an xLights sequence, on the next screen, select the View that you wish to use on the sequencer screen (use the Drop down if the View displayed is not what you require) and then press Quick Start.
-
-![](images/manual/base64ba39807d3fe0c7f9.png)
-
-The next screen displayed will be the sequencer grid and all the models from the selected View, will be displayed.
-
-![](images/manual/base641d1cbe887d36d1da.png)
-
-If you selected More options from the previous screen, then you are presented with this screen.
-
-If creating an xLights sequence, at this stage you can select ‘Done’ and import timing marks later (either via the Timings menu or by Right Clicking on the Sequencer menu). Alternatively, you can click on the Timings tab now – this will lead to the Timings menu.
-
-Press either Skip or click on Done. If you pressed Skip then the following screen is displayed:
-
-![](images/manual/base64e12ed32c8c26bcb8.png)
-
-If you click on the Edit Metadata tab, this will lead to the Sequence Settings dialog box. You can Import a Timing Track or click on any of the tabs for the corresponding functionality.
-
-Click on Done when complete.
-
-At this stage a new empty sequence has been created. You can...
-
-* Select Save to save the sequence in your show directory – you will be prompted for a sequence name.
-* Click on the Sequencer tab and continue with
-  * Adding models for this sequence to the sequencer view,
-  * Creating/adding timing marks
-  * Dropping effects on the sequencer grid
-  * Playing the sequence
-
-> [!TIP]
-> Ensure that you save the sequence prior to exiting to save the work that has been done so far. By default though, the layout and sequencer changes are saved every 3 mins to a backup file i.e. ‘xxx.xbkp’ file in your show directory (where xxx is the name of the sequence).
+The sequence length is taken from the audio file, and the media's tags (song, artist, album) are copied into the sequence's metadata.
 
 ### Animation Sequence
 
-If creating an animation sequence, click on Animation Sequence. No media/audio file is required or requested for.
-
-The new sequence wizard adds a default timing track for you so the sequence has somewhere to place timing marks from the start.
+A sequence with no audio. No media file is asked for. The length is the default sequence duration (30 seconds unless you have changed it with **Set Default** in [Sequence Settings](Sequence-Settings#info--media)); change it afterwards in **File › Sequence Settings › Info / Media › Sequence Duration**.
 
 ### Effect Sequence
 
-An Effect Sequence is a special sequence type designed for reusable effect overlays that won't interfere with other models on your controllers. Effect sequences are saved as sparse V2 FSEQ files containing only the exact channel ranges used, with no default timing tracks and no view selection. This makes them well suited to short, reusable effects that can be layered on top of other sequences.
+An Effect Sequence is a special sequence type for reusable effect overlays that won't interfere with other models on your controllers. Effect sequences are saved as sparse V2 FSEQ files containing only the channel ranges actually used, which makes them well suited to short effects layered on top of other sequences (for example by FPP).
 
-### Metronome Timing Track
+For an effect sequence the wizard finishes as soon as you pick the frame timing: there is no view step, and the sequence starts with an empty Master View for you to add models to.
 
-This option enables you to create a timing track with marks at fixed intervals of your choice e.g every 1 second or every 5 secs. This is especially useful for animation sequences so that you don’t then have to go through and create timing marks manually.
+## Step 2: Frame Timing
 
-![](images/manual/base64d9d1301cdc77f1f5.png)
+| Choice | Meaning |
+|---|---|
+| **25 ms** | 40 frames per second |
+| **50 ms** | 20 frames per second. The most common choice, and the one to pick if you're not sure |
+| **Custom** | Enter any frame time in milliseconds |
 
-Click on Timing and then from the drop down window , select the Metronome option.
+This sets the smallest division in the sequence. Higher frame rates give smoother effects but larger files and longer renders.
 
-In the popup window select the timing interval between each mark in milli secs ie 1000 for every 1 sec, 5000 for 5 every secs etc.
+> [!TIP]
+> If you always use the same duration or frame timing, open **File › Sequence Settings** on any sequence and click **Set Default** beside **Sequence Duration:** or **Sequence Timing:**. New sequences then start with those values.
 
-![](images/manual/base64aa7ee647e09995e0.png)
+## Step 3: Select a View
 
-It must be a multiple of the base timing selected (ie 50 millisecs if 20fps was selected on the previous screen).
+Choose which models are added to the sequence's Master View:
 
-Click on Done when complete. xLights will create a Timing track with timing marks at the specified intervals.
+| Choice | Meaning |
+|---|---|
+| **All Models** | Every model in the layout |
+| **Empty** | No models; add them yourself in the Display Elements window |
+| *A saved view* | The models in that view |
 
-The subsequent process is the same as in the Musical Sequence. By default, xLights will create an animated sequence that is 30 seconds in length. To change this , click on File, Sequence Settings and you can change the Sequence Duration.
+The view picked here starts at **Default View for New Sequences** from [Preferences › Sequences](Preferences-Sequences).
 
-![](images/manual/image-739.png)
+Click **Quick Start** to create the sequence and go straight to the Sequencer tab, or **More Options >>** for the optional steps below.
 
-![](images/manual/image-816.png)
+## Step 4: Import Data (Optional)
 
-<!-- manual-source: chapters/chapter-five-menus/file/new-sequence.md @ 72771a0 -->
+Import a sequence from another program as a data layer: Light-O-Rama, HLS, xLights/FSEQ, Vixen, Glediator or Lynx. The imported data plays underneath your xLights effects; see [Data Layers](Sequence-Settings#data-layers). Click **Skip >>** to move on without importing.
+
+## Step 5: Other Optional Tasks
+
+| Button | What it does |
+|---|---|
+| **Edit Metadata** | Opens the **Meta Data** tab so you can fill in author, song, artist and so on |
+| **Import Timings** | Opens the **Timings** tab so you can create timing tracks (beats, bars, notes, metronome and others) or import them |
+| **Done >>** | Creates the sequence |
+
+## After the Wizard
+
+The new, empty sequence opens on the Sequencer tab. If you added no timing tracks, xLights adds an empty one called **New Timing** so you have somewhere to put timing marks. You can now:
+
+* add models to the sequence in the Display Elements window,
+* create or import timing tracks,
+* drop effects on the grid, and
+* play the sequence.
+
+> [!TIP]
+> Save the sequence (Ctrl+S) as soon as you have created it, so it has a name. xLights also autosaves changes every few minutes (3 by default) to a `.xbkp` file: `<sequence name>.xbkp` beside the sequence, or `__.xbkp` in the show folder for a sequence that has never been saved. See [Preferences › Sequences](Preferences-Sequences) and [Backup and Recovery](Backup-and-Recovery#autosave).
+
+## Metronome Timing Track
+
+A metronome timing track has marks at a fixed interval, for example every second. It is especially useful in animation sequences, where there is no music to time against.
+
+In the **Timings** tab (wizard step 5, or later in **File › Sequence Settings**), click **New** and choose **Metronome**. Enter the interval in milliseconds, for example 1000 for every second. It should be a multiple of the frame timing (50 ms at 20 fps); if it isn't, xLights adjusts it and tells you. **Metronome w/ Tags** also labels the marks with a repeating set of tags. Click **Done** and xLights creates the timing track.
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/SeqSettingsDialog.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp, src-ui-wx/settings/XLightsConfigAdapter.cpp); originally from manual chapters/chapter-five-menus/file/new-sequence.md -->

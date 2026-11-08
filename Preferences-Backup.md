@@ -2,44 +2,33 @@
 
 [Menus](Menus) › [File](Menus-File) › [Preferences](File-Preferences) › **Backup**
 
-## Backup
+The **Backup** page controls automatic backups of the show folder, how long they are kept, and where backups (F10) and alternate backups (F11) are written. What a backup contains, and how to restore one, is described in [Backup and Recovery](Backup-and-Recovery).
 
-![](images/manual/image-1006.png)
+| Setting | Meaning |
+|---|---|
+| **Backup On Save** | Take a backup each time you save a sequence (Save or Save As), as if you had pressed F10 |
+| **Backup On Launch** | Take a backup when xLights opens a show folder, before anything in it is changed. These backup folders have `_OnStart` at the end of their name |
+| **Backup Subfolders** | Also back up files in subfolders of the show folder (a subfolder named `Backup` is skipped) |
+| **Purge Backups** | Delete old backup folders automatically: **Never** (the default), **Older than 360 days**, **Older than 90 days**, **Older than 30 days** or **Older than 7 days** |
+| **Backup Directory** | Where F10, Backup On Save and Backup On Launch backups go (see below) |
+| **Alternative Backup Directory** | Where F11 (**File › Alternate Backup**) backups go (see below) |
 
-### Backup On Save
+## Backup Directory
 
-With this setting activated, xLights will perform an backup (similar to a user pressing F10 to manually backup) each time the sequence is saved - when the user clicks on Save or Save As.
+With **Use Show Folder** ticked (the default), backups go into a `Backup` folder inside the show folder. Untick it and choose another folder to keep backups somewhere else; a `Backup` folder is created there. If the chosen folder no longer exists when the show folder is opened (for example after moving to another computer or removing a drive), xLights switches back to the show folder.
 
-The existing files, including the saved sequence XSQ, will be backed up to the Backup folder in your show directory prior to the render executing and FSEQ file being created.
+> [!NOTE]
+> The Backup Directory is saved with the show folder (in `xlights_rgbeffects.xml`), so each show folder can back up to a different place. The other settings on this page, including the Alternative Backup Directory, apply to every show folder.
 
-### Backup On Launch
+## Alternative Backup Directory
 
-With this setting activated, xLights will perform an backup (similar to a user pressing F10 to manually backup) each time xLights is launched. The existing files will be backed up to the Backup folder in your show directory, prior to the application launching and updating any xLights files when it is launched. The Backup sub directory created will have a suffix of ‘\_OnStart’ added to the folder name.
+The folder used by **File › Alternate Backup** (F11). It is meant as a second copy somewhere safe, such as an external drive or a NAS. It is empty by default, and F11 reports an error until you set it.
 
-![](images/manual/base64740e22b7264dec50.png)
+## Purging Old Backups
 
-### Backup Subfolders
+Purging runs when xLights starts and when you change the setting. It looks at the date in each backup folder's name (`YYYY-MM-DD-hhmmss`) and deletes folders older than the chosen age. Folders whose names don't start with a valid date are left alone. Only the main backup directory is purged, never the alternative backup directory.
 
-When selected, backups are made of all relevant files both in the show directory as well as any sub-directories (excluding the backup folder itself).
+> [!TIP]
+> Backups are small: they contain only sequences and configuration files, not media. Purging every 90 or 360 days is usually plenty to keep the folder tidy.
 
-### Purge Backups Older Than
-
-This drop-down sets how long xLights will keep backup. With "Never" selected xLights will not delete any backups. 365, 90, 31, and 7 days will delete backup folder older than the selected length. This helps to clear out older files and free up space.
-
-![](images/manual/image-292.png)
-
-### Backup Directory
-
-![](images/manual/image-474.png)
-
-This defines the location where the backup folder(Backup on Save/Launch or F10) will be saved. If the 'Use Show Folder' Checkbox is selected (the default) the backup files will be saved in the current show folder. If this is unchecked and a folder path is specified all the backup files will be saved to that location. If this folder doesn't exist (move computers or remove a harddrive) the backup directory will default back to the show directory.
-
-![](images/manual/image-1035.png)
-
-### Alternative Backup Directory
-
-![](images/manual/image-790.png)
-
-This is the location where the Alternative backups will be saved. This is manually triggered with F11 or the File Menu option. This Backup function is intended as a secondary backup location, like a external hardrive or NAS device. By default the location is not set and will prompt you if you attempt to do a Alternative Backup and no folder is set. To enable, set the desired folder or drive location.
-
-<!-- manual-source: chapters/chapter-five-menus/file/settings/backup.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/BackupSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/TabSetup.cpp, src-ui-wx/app-shell/TabSequence.cpp); originally from manual chapters/chapter-five-menus/file/settings/backup.md -->

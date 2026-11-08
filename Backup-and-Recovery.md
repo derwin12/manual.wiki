@@ -2,72 +2,106 @@
 
 [Menus](Menus) › [File](Menus-File) › **Backup and Recovery**
 
-## Backup
+Backing up your show regularly is good practice. xLights helps in three ways: **backups** (copies of the show folder's sequences and configuration files in a time-stamped folder), **autosave** (a running copy of your unsaved work), and **Restore Backup** to bring files back.
 
-Backing up your critical files and sequences should be done regularly – as good practice.
+## What to Back Up
 
-What should be backed up ? Anything you require to run your show, but in particular your XML sequences, your media files and your user specific xLights configuration files.
+Anything you need to run your show, in particular:
 
-![](images/manual/image-658.png)
+* your sequences (`.xsq`),
+* the show folder's configuration files:
 
-The xLights configuration files are located in your show directory and are: xlights\_keybindings.xml, xlights\_networks.xml and xlights\_rgbeffects.xml
+| File | Contains |
+|---|---|
+| `xlights_rgbeffects.xml` | The layout: models, groups, views, previews and other show settings |
+| `xlights_networks.xml` | Controllers |
+| `xlights_keybindings.xml` | Keyboard shortcuts |
+| `xlights_effectpresets.json` | Effect presets |
+
+* your media: audio, images and videos.
 
 > [!TIP]
-> By default xlights backs up the key files at the start of a session when xLights is launched.
+> xLights backups don't include media files, or the files you imported into sequences (LOR, LSP or Papagayo files, audio you edited in Audacity, GIFs and JPEGs and so on). Back those up separately. FSEQ files can be recreated by saving the sequence again.
 
-The files are saved in a subfolder with a timestamp and ‘\_onstart’ suffix.
+Copying the whole show folder (and any media folders outside it) to another drive or a cloud service is the simplest way to be sure you have everything.
 
-![](images/manual/base64cb1936fe71100ffd.png)
+## Backups
 
-It will also create a backup when the show directory is changed. If you have enabled Backup on Save, it will also take a snapshot after every Save operation.
+A backup copies these files from the show folder into a new folder named with the date and time, for example `Backup/2026-11-08-193012`:
+
+* `*.xsq` sequences and `*.xml` files (including the configuration files above),
+* `*.json` files (including effect presets),
+* `*.xmap` mapping files and `*.xschedule` files,
+* autosave files (`*.xbkp`, `*.jbkp`),
+* your key bindings (from whichever copy is in use; see below).
+
+Files larger than 30 MB are normally skipped (the backup taken before an autosave is used includes them). With **Backup Subfolders** ticked in [Preferences › Backup](Preferences-Backup), subfolders of the show folder are copied too.
+
+Backups are taken:
+
+| When | How |
+|---|---|
+| **On demand** | **File › Backup** or **F10**. You are shown where the backup will go and asked to confirm |
+| **When a show folder is opened** | If **Backup On Launch** is ticked (the default). The folder name ends in `_OnStart` |
+| **Each time you save** | If **Backup On Save** is ticked |
+| **Before an autosave replaces a file** | When you accept an autosave on opening (see [Autosave](#autosave)), the current files are backed up first |
+| **To a second location** | **File › Alternate Backup** or **F11** writes the same kind of backup to the **Alternative Backup Directory** |
+
+Backups go into a `Backup` folder in the show folder, unless you choose another **Backup Directory** in [Preferences › Backup](Preferences-Backup). The same page can purge old backups automatically.
 
 > [!TIP]
-> Pressing F10 anytime, anywhere will backup your XML files for you and store them in a new folder with the date/time embedded in the name the backup was created. You can press F10 as many times as you like and should do this at least once per sequencing session. Keep in mind that you must have saved at least once in order for an updated XML file to be protected.
-
-Alternatively, from the File menu, select Backup.
-
-You will be presented will a message indicating where a backup will be created. Click Yes to proceed.\
-Every time this step is executed, a copy will be created of all the ‘\*xml’ files from your show directory into the Backup subdirectory of your show directory. A new subfolder is created each time a backup is executed.
+> Press **F10** at any time to take a backup, and do it at least once per sequencing session. A backup copies the files as they are on disk, so save first if you want your latest changes included.
 
 > [!NOTE]
-> The F11 function does not do an auto (in memory) backup of the current sequence if you have one open. It will backup the open sequence XML contents from when it was last saved.
+> F11 (Alternate Backup) doesn't save the open sequence first; it backs up the sequence as it was when last saved.
+
+xLights for iPad writes backups in the same format, so a backup made on either can be restored on the other.
+
+## Autosave
+
+While you work, xLights saves backup copies of unsaved changes every few minutes (3 by default; change it with **Auto Save Interval** in [Preferences › Sequences](Preferences-Sequences)):
+
+| What | Autosaved to |
+|---|---|
+| The open sequence | `<sequence name>.xbkp` next to the sequence, or `__.xbkp` in the show folder for a sequence that has never been saved |
+| The layout (`xlights_rgbeffects.xml`) | `xlights_rgbeffects.xbkp` in the show folder |
+| Effect presets (`xlights_effectpresets.json`) | `xlights_effectpresets.jbkp` in the show folder |
+
+Each is only written if it has changed since the last save or autosave, and nothing is rendered.
+
+### Recovering from an Autosave
+
+If xLights closes unexpectedly, you usually don't need to do anything special:
+
+* When you open a sequence whose `.xbkp` file is newer than the `.xsq`, xLights says **Autosaved file found which seems to be newer than your sequence file ... would you like to open that instead and replace your xsq file?** Choose **Yes** to take a backup of the current files and then replace the `.xsq` with the autosave.
+* When a show folder opens and `xlights_rgbeffects.xbkp` is newer than `xlights_rgbeffects.xml`, xLights shows **Newer Autosave File Found** with both times and offers to use the autosave. Effect presets get the same offer (**Newer Autosave Presets File Found**).
+
+If you choose **No**, the autosave is kept but marked older, so you aren't asked again.
+
+You can also open an autosave directly: in **File › Open Sequence** choose **Sequence Backups (\*.xbkp)**. When you save it, it is saved as the `.xsq`, overwriting the existing sequence.
+
+## Restore Backup
+
+To bring back files from a backup, close any open sequence and choose **File › Restore Backup**.
+
+<!-- SCREENSHOT: images/menus/restore-backup.png — File > Restore Backup with a backup folder selected on the left, the Controllers/Layout tab showing the ticked files and the controller/model summary tree -->
+
+The **Restore Dialog** shows the backup folder location at the top and the list of **Backups:** on the left, newest first. Select one to see what it contains:
+
+| Tab | What it shows |
+|---|---|
+| **Controllers/Layout** | The configuration files in the backup (`xlights_networks.xml`, `xlights_rgbeffects.xml`, `xlights_keybindings.xml`, `xlights_effectpresets.json`), all ticked, beside a summary of the controllers (IP/COM port, type, protocol) and models (type, start channel, preview) they contain |
+| **Sequences** | The sequences in the backup, for you to tick the ones to restore |
+
+Tick the files you want, untick the ones you don't, and click **Restore Files**. The ticked files are copied back into the show folder, replacing the current ones, and the show folder is reloaded.
 
 > [!TIP]
-> It is a good practice to also separately backup any files that you may have used as inputs to your sequences such as LSP, LOR, Papagayo files that you imported, media files that may have amended with audacity, GIF or JPEGs etc. You may also wish to backup any FSEQ files, though this can be recreated by saving the sequence again.
+> Restoring replaces your current files. If you aren't sure which backup you want, press F10 first so you can get back to where you are now.
 
-Backing up the show directory (and media directory if it is different) to an alternate location is the simplest way to ensure that you have the files required.
+Key bindings are restored to both the show folder and your user settings folder, so both copies stay in step.
 
-![](images/manual/base64eb106f42d3570ef4.png)
+## Key Bindings and Backups
 
-## Recovery
+xLights keeps your key bindings in both the show folder and your user settings folder, and keeps them in step on every save, backup and restore. **Use keybindings from** in [Preferences › Other](Preferences-Other) chooses which copy is used; a backup takes that copy.
 
-To summarise the backup functionality:
-
-* When xlIghts starts up - a folder timestamp\_OnStart is created and the XML and XBKP files in the show directory are backed up there.
-* When F10 / F11 is pressed , a folder (timestamp) is created in the show/alt location and the above files are backed up there (referred to as an on demand save).
-* Every x (3,10,15,30) minutes , the current open XML file (i.e xxx.xml) is backed up (overwrite) to xxx.xbkp or \_\_.xbkp (for a new unnamed sequence) in the show directory. This will occur if there have been any changes since the last auto save or on demand (F10/F11) save.
-* Every x minutes (same value as set above), the xlights\_rgbeffects.xml is backed up to xlights\_rgbeffects.xbkp in the show directory. This includes the layout as well. This will occur if there have been any changes since the last auto save or on demand (F10/F11) save.
-
-### Restore Backup
-
-If you need to recover, File -> Restore Backup
-
-![](images/manual/image-39.png)
-
-![](images/manual/2022-08-02-00h53-10.png)
-
-Select the backup folder from the left list and "check" which files to restore. The right list display basic data about the files found in the selected backup folder.
-
-* **xlights\_networks.xml** file contains the controller tab data.
-* **xlights\_rgbeffects.xml** file contains the layout, model, preview and preset data .
-* **xlights\_keybindings.xml** files contains the keyboard shortcut settings.
-
-The Sequence Tab can be used to backup sequence files.
-
-![](images/manual/image-40.png)
-
-Click the "Restore Files" button to start the restore process.
-
-![](images/manual/image-22.png)
-
-<!-- manual-source: chapters/chapter-five-menus/file/backup-and-recovery.md @ 72771a0 -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/RestoreBackupDialog.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/app-shell/TabSetup.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp, include/globals.h); originally from manual chapters/chapter-five-menus/file/backup-and-recovery.md -->
