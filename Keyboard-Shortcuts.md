@@ -18,7 +18,7 @@ This page lists the keys that work in xLights out of the box. Most of them are *
 | **File › Key bindings** | Opens the **Edit Keybindings** dialog to change keys, add effect keys (**Add Effect**), preset keys (**Add Preset**) and setting keys (**Add Apply Setting**). See [Seeing and Changing Key Bindings](Sequencer-Tab-Shortcuts#seeing-and-changing-key-bindings) |
 | **Ctrl+Shift+K** | Opens the [Command Palette](Command-Palette): type a few letters to find and run any menu command or add any effect, without needing to remember a key |
 
-<!-- SCREENSHOT: images/reference/help-key-bindings.png — the Help › Key Bindings window listing the bindings in three blocks (everywhere, Layout, Sequencer) -->
+![The Help › Key Bindings window](images/reference/help-key-bindings.png)
 
 ### Where Key Bindings Are Stored
 

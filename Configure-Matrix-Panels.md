@@ -24,7 +24,7 @@ The steps are:
 On the **Layout** tab pick the **Controllers** page and choose **Add > Add E1.31/ArtNET/DDP**
 (see [Ethernet Controller](Ethernet-Controller)). DDP is recommended for FPP; E1.31 also works.
 
-<!-- SCREENSHOT: images/reference/matrix-panels-add-controller.png — Layout > Controllers page with the Add menu open on "Add E1.31/ArtNET/DDP" -->
+![The Add menu on the Controllers page](images/reference/matrix-panels-add-controller.png)
 
 Set the controller properties (see [Controller Settings](Controllers-Settings)):
 
@@ -163,7 +163,7 @@ models and turns it on. A panel matrix port with models but no matching matrix o
 *"Models are assigned to LED Panel Matrix port N but ... has no panel matrix N configured. Add it on the
 controller's LED Panels page first."*
 
-<!-- SCREENSHOT: images/reference/matrix-panels-upload-output.png — Controllers page with FPPBB selected and the Upload Output button highlighted -->
+![An FPP Pi Hat controller selected, with the Upload Output button above its properties](images/reference/matrix-panels-upload-output.png)
 
 Check that FPP's **Start Channel** and **Channel Count** now match the model in xLights.
 
