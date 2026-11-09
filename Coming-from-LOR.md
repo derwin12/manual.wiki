@@ -87,7 +87,7 @@ or BeagleBone string cape - or a USB serial adapter plugged into it - with the *
 
 Each LOR unit ID takes 170 pixels (510 channels) of the serial port's channels.
 
-<!-- SCREENSHOT: images/reference/lor-enhanced-model-properties.png — model Controller Connection on an FPP serial port with Protocol "LOR Enhanced", showing Unit ID, Start Pixel, 340 Pixels Per Port and Speed -->
+![A model on an FPP Pi Hat's Serial Port 1 with Protocol LOR Enhanced, showing Unit ID, Start Pixel, 340 Pixels Per Port and Speed](images/reference/lor-enhanced-model-properties.png)
 
 ## Converting a LOR Sequence and Importing it into xLights
 
