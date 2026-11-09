@@ -40,7 +40,7 @@ Set the controller properties (see [Controller Settings](Controllers-Settings)):
 | **Auto Size** | on | The channel count is sized to fit the models |
 | **Auto Upload Configuration** | on (optional) | Uploads when **Output to Lights** is turned on |
 
-<!-- SCREENSHOT: images/reference/matrix-panels-controller-properties.png — Controller Properties of an FPP / Octoscroller DDP controller named FPPBB, IP 192.168.5.200, Auto Layout and Auto Size ticked -->
+![FPPBB, an FPP Octoscroller on DDP at 192.168.5.200, with Auto Layout Models and Auto Size ticked](images/reference/matrix-panels-controller-properties.png)
 
 With **Auto Size** off, set **Channels** by hand: channels per LED (3 for RGB) x LEDs per panel
 (512 for a 32x16 P10) x number of panels. For this example: 3 x 512 x 8 = **12288** channels.
@@ -126,7 +126,7 @@ You can also drag the model onto an **LED Panel** port in the [Controller Visual
 (the **Visualise** button on the Controllers page).
 A model dropped there gets the *LED Panel Matrix* protocol.
 
-<!-- SCREENSHOT: images/reference/matrix-panels-controller-connection.png — Matrix model property grid, Controller = FPPBB, Controller Connection with Port 1 and the Protocol list open showing the three LED Panel Matrix protocols -->
+![The P10Matrix model on FPPBB, Controller Connection Port 1, with the Protocol list showing the three LED Panel Matrix protocols](images/reference/matrix-panels-controller-connection.png)
 
 | Protocol | Use for |
 |---|---|
@@ -153,7 +153,7 @@ channel becomes `!FPPBB:1`.
 
 ![Start Channel dialog](images/manual/image-463.png)
 
-<!-- SCREENSHOT: images/reference/matrix-panels-model-list.png — Layout Models list showing P10Matrix with start channel !FPPBB:1 and end channel !FPPBB:12288 -->
+![P10Matrix in the Models list, from !FPPBB:1 to !FPPBB:12288 on LED Panel Matrix:1](images/reference/matrix-panels-model-list.png)
 
 ## Upload to FPP
 

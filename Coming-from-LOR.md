@@ -121,12 +121,12 @@ The same channels must be defined on the **Controllers** page of the **Layout** 
 You can add a serial controller (**Add > Add DMX/LOR/DLight/Renard**) with protocol **LOR**, choose the COM
 port (from Windows Device Manager or the LOR software) and pick the speed the LOR network runs at.
 
-<!-- SCREENSHOT: images/reference/lor-serial-controller.png — Layout > Controllers with a serial controller selected: Protocol LOR, Port COM3, Speed 115200 -->
+![A LOR serial controller on COM3 at 115200 with 512 channels](images/reference/lor-serial-controller.png)
 
 There can be some lag with this option. If possible it is better to use an E1.31 to DMX bridge controller,
 run the LOR controllers in DMX mode, and define the channels as E1.31.
 
-<!-- SCREENSHOT: images/reference/lor-e131-controller.png — Layout > Controllers with an E1.31 controller (192.168.5.1, universe 1, 64 channels) selected -->
+![An E1.31 controller at 192.168.5.1, universe 1, 64 channels](images/reference/lor-e131-controller.png)
 
 Only 48 channels are needed for the three devices defined in LOR, but to leave room for the future, define
 64 channels (an extra 16 for one more LOR device) in universe 1.
@@ -177,7 +177,7 @@ props and their motion rows) as sources on the right. It works as described in
   model and map each channel to its node row.
 - Click **Save Map** before **Ok** so you can reuse the mapping, and **Load Map** to load it next time.
 
-<!-- SCREENSHOT: images/reference/lor-lms-map-channels.png — Map Channels window for an .lms file with a model expanded to its nodes, each node mapped to a LOR channel -->
+![Map Channels for an .lms file, with the LOR channels Arch 1-4 mapped to the models of the same name](images/reference/lor-lms-map-channels.png)
 
 Click **Ok** to import. Expand the model, then its strand, to see the effects on the nodes.
 
