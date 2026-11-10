@@ -16,7 +16,7 @@ The Tools menu holds the utilities that work on your hardware, your show folder 
 | **Package Sequence** | Zips the open sequence with everything needed to open it on another computer |
 | **Download Sequences/Lyrics** | Browses sequence vendors and their songs |
 | **Batch Render** | Renders many sequences in one go |
-| **FPP Connect** | Uploads sequences, media and configuration to Falcon Player. See [FPP Connect](Tools-FPP-Connect) |
+| **FPP Connect** | Uploads sequences, media and configuration to Falcon Player. See [FPP Connect](FPP-Connect) |
 | **Bulk Controller Upload** | Uploads the configuration to several controllers at once |
 | **HinksPix Export** | Writes sequences and schedules for HinksPix controllers |
 | **Run Scripts** | Runs Lua automation scripts. See [Lua Scripting](Lua-Scripting) |
@@ -108,7 +108,7 @@ Click **Ok** to start. A **Batch Render** window lists each sequence with its st
 
 ### FPP Connect
 
-Uploads sequences (with their audio), models and controller configuration to one or more Falcon Player (FPP) instances. See [FPP Connect](Tools-FPP-Connect).
+Uploads sequences (with their audio), models and controller configuration to one or more Falcon Player (FPP) instances. See [FPP Connect](FPP-Connect).
 
 ### Bulk Controller Upload
 
@@ -232,7 +232,7 @@ Reads the xLights log files to find the show folders you have opened before and 
 - [Test](Tools-Test)
 - [Convert](Tools-Convert)
 - [Generate Custom Model](Generate-Custom-Model)
-- [FPP Connect](Tools-FPP-Connect)
+- [FPP Connect](FPP-Connect)
 - [Lua Scripting](Lua-Scripting)
 
 <!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/sequencer/MovingHeadSongDialog.cpp, src-core/diagnostics/CheckSequenceReport.cpp, src-ui-wx/setup/MultiControllerUploadDialog.cpp, src-ui-wx/diagnostics/ShowFolderSearchDialog.cpp, src-ui-wx/import_export/VendorMusicDialog.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/tools/README.md -->

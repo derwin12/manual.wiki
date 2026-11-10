@@ -36,6 +36,6 @@ If your controller isn't one xLights can configure, set its ports and universes 
 See [Test](Tools-Test) for every test function, how to check the colour order, and saving test selections; and [Controller Settings › Uploading](Controllers-Settings#uploading) for more on uploading.
 
 > [!TIP]
-> When your show is ready, use [FPP Connect](Tools-FPP-Connect) to copy your sequences to Falcon Player so the show can run without the computer.
+> When your show is ready, use [FPP Connect](FPP-Connect) to copy your sequences to Falcon Player so the show can run without the computer.
 
 <!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/app-shell/TabSetup.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/setup/PixelTestDialog.cpp) and the Controllers-Tab, Controllers-Settings and Tools-Test pages; originally from manual chapters/chapter-two-quick-start-guide/testing.md -->

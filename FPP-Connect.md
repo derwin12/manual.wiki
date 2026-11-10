@@ -1,271 +1,162 @@
 # FPP Connect
 
-**FPP Connect** is xLights' tool for uploading sequences, media, models, and
-controller/network configuration to one or more **Falcon Player (FPP)**
-instances — and to a handful of "FPP-like" pixel controllers (Falcon
-F16V4/F48V4/F16V5, Genius, PowerDMX, ESPixelStick).
+[Menus](Menus) › [Tools](Menus-Tools) › **FPP Connect**
+
+**FPP Connect** uploads files to Falcon Player (FPP) instances used as a show player, a remote or a bridge, and to some FPP-compatible controllers (Falcon V4/V5, Genius, Illuminous, PowerDMX, ESPixelStick). In one go it can upload one or more sequences (with their audio), the controller inputs and outputs, proxy and UDP output settings, and model data, to one or more devices.
 
 ## Opening FPP Connect
 
-- **Tools > FPP Connect** menu item, or
-- The **FPP Connect** button on the Layout/Setup screen, next to the
-  Discover / Add USB / Add Ethernet / Add Null controller buttons.
+- **Tools › FPP Connect**;
+- the **FPP Connect** button on the Tools toolbar;
+- the **FPP Connect** button in the controller properties on the Layout tab's Controllers panel;
+- **FPP Connect** on the right-click menu of a single controller in the Layout tab's Controllers panel, which opens the window for just that controller.
 
-Before the dialog opens, xLights recalculates your layout/models and, if the
-currently open sequence has unsaved changes, prompts you to save it first.
+You can also give it a key in **File › Key bindings** (`FPP_CONNECT`).
 
-> Make sure your computer and the FPP instance(s) are on the same network
-> subnet, or that you've configured an FPP proxy, or upload/discovery may fail.
+Before the window opens, xLights recalculates the models. If the open sequence has unsaved changes it asks whether to save it, because FPP Connect uploads the `.fseq` on disk, not what is on screen.
 
-## Dialog Layout
+> [!NOTE]
+> FPP Connect needs **FPP 7.1 or newer** (FPP 6.3.3 or newer is accepted on hardware with a verified cape/hat). Older instances are listed as **Unsupported**, and instances xLights can't read the version from as **Unavailable**; neither can be ticked.
 
-![FPP Upload dialog](images/fpp-connect-dialog.png)
+When the window opens, xLights searches the network for FPP instances. Controllers in your layout set to **xLights Only** are added to the list even if they don't answer. If a device still isn't listed, click **Add FPP** and type its IP address or host name; it is remembered for next time. **Re-Discover** searches again and keeps the settings of rows already listed. Your computer and the FPP instances should be on the same subnet, or reachable through an FPP proxy.
 
-The **FPP Upload** window is split into two resizable panes.
+If an FPP has a password set, xLights asks for the user name and password, and can save the password in your computer's secure credential store.
 
-### Top pane — FPP Instance list
+![FPP Upload window](images/menus/fpp-upload.png)
 
-One row per discovered (or manually added) device, with these columns:
+## FPP instances
 
-| Column | Purpose |
+The top half has one row per device. Hover over a column heading for a description of it.
+
+| Column | What it does |
 |---|---|
-| **Upload** | Check to include this device as an upload target. Disabled and shown as "Unsupported" or "Unavailable" if the device can't be used (see [Version Requirements](#version-requirements)). |
-| **HostName** / **IP Address** | Clickable links that open the device's web UI in your browser (routed through an FPP proxy automatically if one is configured). |
-| **Description** | Device description reported by FPP. |
-| **Mode** | The FPP mode — `player`, `master`, `remote`, `bridge`, etc. See [Mode](#mode). |
-| **Version** | Full FPP version string. |
-| **FSEQ Type** | Sequence format to generate for this device — see [FSEQ Type](#fseq-type). |
-| **Media** | Upload the paired audio/video file along with the sequence. |
-| **Models** | `None` / `All` / `Local` — upload model/display-map data for FPP's virtual display feature. See [Models](#models). |
-| **UDP Out** | `None` / `All` / `Proxied` — configure pixel-output UDP forwarding from this instance. See [UDP Out](#udp-out). |
-| **Add Proxies** | Push proxy IP mappings so this FPP relays pixel data for other controllers. |
-| **Playlist** | Pick (or type) an FPP playlist name to append uploaded sequences to. Only shown for `player`/`master` mode instances. |
-| **Pixel Hat/Cape** | Upload full controller I/O configuration (pixel/panel/virtual-matrix/serial outputs and bridge inputs) for the detected controller hardware. |
+| **Upload** | Tick to upload to this device. Unticked devices are left alone |
+| **HostName/IP Address** | The device's name and address; click either to open its web page (through the proxy, if the device is behind one) |
+| **Mode** | The FPP mode the device reports, such as `player`, `remote` or `bridge`. See [Mode](#mode) |
+| **Media** | Upload the audio (MP3, MP4 or WAV) with each sequence. Tick it only on the device that plays your show audio. Video files can also be sent for a Virtual Matrix |
+| **UDP Out** | **None**, **All** or **Proxied**: whether this FPP sends pixel data on to other controllers. See [UDP Out](#udp-out) |
+| **Add Proxies** | Adds proxy settings on this FPP for the controllers behind it. Ticked for you when a controller in your layout uses this FPP as its proxy |
+| **Upload Outputs** | Uploads the latest inputs and outputs from xLights to the controller hardware shown (pixel hat/cape, panels, serial and virtual matrix outputs, and the E1.31/DDP inputs). The check box is labelled with the hat/cape name. This may restart FPPD and interrupt a running show |
+| **FSEQ Type** | The sequence file format to generate for this device. See [FSEQ Type](#fseq-type) |
+| **Models** | **None**, **All** or **Local**: uploads model data for FPP's Display Testing page and pixel overlays. See [Models](#models) |
+| **Playlist** | An FPP playlist to add the uploaded sequences to. Only shown for `player` and `master` devices; pick one or type a new name |
+| **Description** | The device's description from its FPP network settings |
+| **Version** | The FPP version |
 
-Right-clicking most column headers opens a context menu:
+Right-click a heading for more:
 
-- **Upload** header — Select All, Deselect All, Sort by upload state, and
-  **Select Subnet** (pick a `/24` subnet from a list and check only instances in it).
-- **HostName** header — Sort instances alphabetically by hostname.
-- **IP Address** header — Sort instances numerically by IP.
-- **Media** header — Deselect All.
-- **Pixel Hat/Cape** header — Select All / Deselect All.
-
-### Bottom pane — Sequences to upload
-
-| Control | Purpose |
+| Heading | Menu |
 |---|---|
-| **Filter** | `Recursive Search` scans subfolders of the sequence directory (skipping Backup); `Only Current Directory` scans just the top level. |
-| **Folder** | Choose a subfolder of the show directory to scan instead of the default sequence folder. |
-| **Selected: n/n** | Running count of checked vs. total sequences. |
-| **Sequence list** | A checkbox tree of `.fseq`/`.eseq` files found, with **Sequence**, **Modified Date**, **Media**, and **Channel Count** columns. The currently open sequence is auto-checked, as are sequences you had selected the last time you used FPP Connect. |
+| **Upload** | **Select All**, **Deselect All**, **Sort** (ticked devices first), **Select Subnet** (tick only the devices in one subnet) |
+| **HostName/IP Address** | **Sort by HostName**, **Sort by IP Address** |
+| **Media** | **Deselect All** |
+| **Upload Outputs** | **Select All**, **Deselect All** |
 
-Right-clicking the sequence list gives you: Select All, Clear Selections,
-Select Highlighted, Deselect Highlighted, **Select Batch Render** (re-check
-whatever you last queued in Batch Render), and **Select Failed Uploads**
-(re-check sequences that failed to upload last time).
+Your choices on each row (and the sort order, filter, folder and window size) are remembered for the show folder.
 
-### Bottom button bar
+### Mode
 
-| Button | Purpose |
+xLights doesn't set the mode; it shows what the device reports and adjusts some defaults to it.
+
+| Mode | What it means |
 |---|---|
-| **Add FPP** | Manually add an instance by IP/hostname if it wasn't discovered automatically. It's probed, authenticated, and remembered for next time. |
-| **Re-Discover** | Re-runs network discovery and merges any newly found instances without disturbing rows you've already configured. |
-| **Keep Open** | Keep the dialog open after a successful upload instead of closing automatically. |
-| **Upload** | Starts the upload (see [Upload Process](#upload-process) below). |
-| **Cancel** | Closes the dialog without uploading. |
+| **player** (or **master**) | Runs its own playlist and schedule. With MultiSync on, it also tells remotes what to play |
+| **remote** | Plays what a player tells it to over MultiSync. It doesn't need the audio |
+| **bridge** | Plays nothing itself; it passes E1.31/Art-Net/DDP data it receives straight to its outputs |
 
-## FSEQ Type
+How the mode changes FPP Connect:
 
-Choose the compression/format used when generating the `.fseq` file for a
-given device:
+- The **Playlist** column is only offered for `player` and `master` devices.
+- The default **FSEQ Type** is **V2 zstd** for a `master` and **V2 Sparse/zstd** for everything else.
+- On Falcon controllers, **Media** starts ticked except in `remote` mode, and a remote Falcon is never sent the audio.
+- Falcon, Genius and Illuminous controllers in `bridge` mode aren't listed, since there is nothing to upload to them. ESPixelStick controllers are only listed in `remote` mode.
+- **UDP Out** starts at **All** when this device is the only player on the network. See [UDP Out](#udp-out).
 
-- **FPP targets**: `V1`, `V2 zstd`, `V2 Sparse/zstd`, `V2 Sparse/Uncompressed`
-  (defaults to sparse/zstd, or `V2 zstd` if the instance is in `master` mode).
-- **Falcon V4/V5 and PowerDMX targets**: `V1`, `V2 zlib`, `V2 Sparse/zlib`,
-  `V2 Sparse/Uncompressed`, `V2 Uncompressed`.
-- **ESPixelStick / Genius**: fixed to `V2 Sparse/Uncompressed`.
+A typical multi-FPP show has one player that owns the schedule and plays the audio (tick **Media** only there), and remotes around the yard that follow it.
 
-V2 formats require **FPP 2.6 or later**.
+### FSEQ Type
 
-## Mode
+| Device | Choices |
+|---|---|
+| FPP | **V1**, **V2 zstd**, **V2 Sparse/zstd** (recommended), **V2 Sparse/Uncompressed** |
+| Falcon V4/V5, PowerDMX | **V1**, **V2 zlib**, **V2 Sparse/zlib** (default), **V2 Sparse/Uncompressed**, **V2 Uncompressed** |
+| Genius | **V2 Sparse/zlib** (default), **V2 Sparse/Uncompressed**, **V2 zlib**, **V2 Uncompressed**; Genius firmware 1.x only takes **V2 Sparse/Uncompressed** |
+| ESPixelStick | **V2 Sparse/Uncompressed** (fixed) |
 
-The **Mode** column simply reports the role each FPP instance told xLights it
-is playing (via discovery) — xLights doesn't set it, but it does change its
-own behavior based on what it sees:
+A sparse file holds only the channels a remote actually outputs, so it is smaller and faster to send. If the remote already has an identical copy of the sequence it isn't sent again.
 
-| Mode | What it means | In a home multi-Pi show |
-|---|---|---|
-| **player** (sometimes shown as **player w/multisync**) | This Pi plays its own playlist/schedule and pushes pixel data to its own controllers. | Typically your single show Pi, or the "conductor" if it's also broadcasting multi-sync packets. |
-| **master** | Same as player, but explicitly the multi-sync master — it owns the schedule and sends sync packets that other Pis follow. | The "brain" of a multi-Pi show — the unit wired to the show computer/schedule that your other Pis slave off of. |
-| **remote** | Doesn't run its own playlist — it waits for sync commands from a master/player and plays back what it's told. | A satellite Pi (mailbox display, roofline, detached prop) kept in lockstep with the main show. |
-| **bridge** | Not running a sequence at all — it just receives E1.31/Artnet/DDP data over the network and pushes it straight to its local pixel outputs. | A Pi (or Falcon/Genius-class device) used purely as a pixel converter, with xLights or another master doing all real playback. |
+> [!NOTE]
+> FPP older than 10.4 can only read 255 sparse ranges. If a sequence needs more, xLights merges the ranges down to 255 for those devices.
 
-Why this matters — Mode changes FPP Connect's behavior in several concrete ways:
+### Models
 
-- **Playlist picker** only appears for `player`/`master` rows. Remotes and
-  bridges have no playlist of their own, so that column is blank for them.
-- **FSEQ Type default** is `V2 zstd` for a `master`, and `V2 Sparse/zstd` for
-  everything else — sparse formats are generally smaller/faster for remotes
-  that only need a subset of channels.
-- **Media checkbox defaults unchecked for `remote`** (it's checked by
-  default for other modes). A satellite Pi shouldn't independently start
-  playing its own copy of the audio — only the master/player driving timing
-  should, to avoid audio drifting out of sync across the property. When
-  uploading to a Falcon-class device in `remote` mode, xLights forces the
-  media filename blank regardless of the checkbox.
-- **Bridge-mode Falcon/Genius/Illuminous devices are hidden from FPP Connect
-  entirely** — in bridge mode those units are just pixel repeaters with no
-  FPPD-style config to manage through this dialog.
-- **UDP Out auto-defaults to "All"** when xLights detects there is exactly
-  one `player`-mode instance on the whole network (a "sole player") — see
-  [UDP Out](#udp-out) below.
+**Models** uploads a list of your models (name, start channel, channel count, strings and, for custom models, the node layout) to the FPP. FPP uses it on its **Display Testing** page, so you can light one model from the FPP web page, and for pixel overlay effects. On FPP 10 or newer the upload also includes submodels and model groups, so FPP can run overlay effects on them, and the 3D objects used by its virtual display.
 
-**Guidance:** in a typical multi-Pi setup, set up one Pi as **master** (or
-**player w/multisync**) that owns the schedule, and one or more **remote**
-Pis elsewhere on the property that just play back what the master syncs to
-them. Only enable Media on the master. **Bridge** mode is mainly relevant to
-pixel-converter hardware, not full FPP show Pis.
+| Choice | What it uploads |
+|---|---|
+| **None** | Nothing (default). Right for most devices |
+| **All** | Every model in the show, on every controller, plus the virtual display layout. Use it on the main FPP if you want to test the whole show from its web page |
+| **Local** | Only the models on this FPP's own channels, without the virtual display layout. Only works when the FPP's IP address matches exactly one controller in your layout. Good for a remote on a small Pi |
 
-## Models
+> [!WARNING]
+> Uploading models restarts FPPD, which interrupts a running show.
 
-Checking **Models** uploads a JSON "model memory map" (name, start channel,
-channel count, string/strand layout, and for custom models the pixel-shape
-data) to FPP's `/api/models` endpoint. This is what powers FPP's own
-**Display Testing / virtual display** web page — the browser tool on the Pi
-that lets you click a model and light it up, or overlay a live preview of a
-running sequence, without xLights open. Choosing `All` or `Local` also
-uploads the 2D virtual layout used to draw that preview canvas.
+Before uploading, xLights checks the models that it uploaded to each FPP earlier. If they no longer match your layout, it warns that FPP would light the wrong pixels for Display Testing and pixel overlays, lists the devices, and offers **Upload Models** or **Leave As Is**.
 
-> **FPP 7+ builds its own model overlays from the channel data you already
-> upload**, so this is largely a legacy/optional feature now — mainly useful
-> for pre-7.0 FPP builds, or when you specifically want named models (rather
-> than raw channel ranges) in the Display Testing page.
+### UDP Out
 
-- **None** (default) — nothing is uploaded. This is the right choice for
-  most rows most of the time; re-uploading models on every push forces an
-  unnecessary FPPD restart and uses extra RAM/flash on lower-power Pis.
-- **All** — uploads **every model in the entire show**, across the whole
-  channel range (all controllers, all universes), plus the full virtual
-  layout. Use this on your master/primary Pi if you want its web UI to let
-  you click-test the *entire* show, not just what it directly drives.
-- **Local** — only uploads models whose start channel falls within *this
-  specific controller's* own channel range (only available when the FPP's
-  IP maps to exactly one controller in your show), and skips the virtual
-  layout upload. Use this on a remote/satellite Pi so its web UI only shows
-  the handful of models actually wired to it — much lighter on RAM/CPU than
-  holding the whole show's model list, which matters on a Pi Zero/Pi 3 with
-  a large show.
+**UDP Out** sets up this FPP's own E1.31/DDP outputs, so that when it plays a sequence it sends the pixel data on to other controllers over the network.
 
-Both `All` and `Local` always force an FPPD restart, since FPP needs to
-reload to pick up a new model list — don't check this casually on a running
-show.
+| Choice | What it does |
+|---|---|
+| **None** | No change; this FPP doesn't send pixel data to other controllers |
+| **All** | Sends pixel data to every controller in your layout marked **Active** |
+| **Proxied** | Sends pixel data only to the controllers whose **FPP Proxy** (set in the controller's properties) is this FPP. Use it for controllers your show computer can't reach directly |
 
-## UDP Out
+UDP Out starts at **All** when this is the only player on the network, and at **Proxied** when it is a proxy for other controllers. On FPP 10 or newer, any UDP pacing or bandwidth limits already set on FPP are kept when the outputs are rewritten.
 
-**UDP Out** doesn't affect anything xLights sends — it configures *this FPP
-instance's own outgoing* channel/universe config
-(`/api/channel/output/universeOutputs`) so **FPPD itself re-broadcasts pixel
-data it receives out to other controllers**, effectively turning that Pi
-into a network bridge/repeater, the same way xLights would if it were
-plugged directly into your show network.
+## Sequences
 
-- **None** (default) — no change is made; the device doesn't forward pixel
-  data to anyone else.
-- **All** — the FPP instance is configured to output/forward data for
-  **every controller in your show marked ACTIVE**. Use this when a single
-  Pi is meant to be the hub that relays the whole show's universe data
-  onward to other controllers on its local network segment (e.g., a Pi
-  wired into the same switch as several older Falcon controllers that you'd
-  rather address as one hop instead of individually over a flaky WiFi link).
-- **Proxied** — only controllers whose **"FPP Proxy" IP** field (set on the
-  controller in the Controllers tab) matches this FPP instance's IP are
-  forwarded. Use this for a specific controller that can't be reached
-  directly from your show computer — e.g., a WiFi-only or otherwise
-  network-isolated controller — by pointing its Proxy IP at a nearby FPP Pi
-  that *can* reach it, then setting that Pi's UDP Out to `Proxied`.
+The bottom half lists the sequences (`.fseq` files) with their **Sequence** name, **Modified Date**, **Media** file and **Channel Count**.
 
-xLights automatically defaults UDP Out to **All** when it detects there is
-only one `player`-mode instance across the whole discovered network (a "sole
-player") — in a single-Pi show, "forward to all active controllers" and
-"drive the whole show" are effectively the same thing. There's also a
-related, separate **Add Proxies** checkbox that uploads the list of proxy IP
-addresses FPPD itself should be aware of — distinct from, but complementary
-to, the UDP Out universe configuration above.
+| Control | What it does |
+|---|---|
+| **Filter** | **Recursive Search** also lists sequences in subfolders (except Backup); **Only Current Directory** lists just the chosen folder |
+| **Folder** | The folder to list sequences from |
+| **Selected** | How many sequences are ticked |
 
-## Upload Process
+The open sequence, and the sequences you picked last time, are ticked for you. If a sequence has audio, the audio is uploaded too on devices with **Media** ticked.
 
-Clicking **Upload** runs through these steps for every checked instance and
-checked sequence, shown in a progress dialog with a gauge per device:
+Right-click the list for **Select All**, **Clear Selections**, **Select Highlighted**, **Deselect Highlighted**, **Select Batch Render** (the sequences you last batch rendered) and **Select Failed Uploads** (the ones that failed last time).
 
-1. Any previously recorded failed-upload list is cleared.
-2. For each checked device: upload the playlist assignment, upload proxy
-   mappings (if **Add Proxies** is checked), upload UDP-out universe
-   configuration (if **UDP Out** isn't `None`), and — if **Pixel Hat/Cape**
-   is checked — upload the full pixel/panel/serial output and bridge input
-   configuration.
-3. If **Models** is `All` or `Local`, model memory maps and the display map
-   are uploaded (this always forces a restart).
-4. FPPD is restarted on the device if any configuration change required it.
-5. Each checked sequence is prepared (validated, re-encoded to the selected
-   FSEQ type if needed, media file located) and uploaded to every checked
-   device — sequence data is streamed in batches, in parallel, across all
-   target devices at once.
-6. Playlists are uploaded/updated again and devices restarted a final time
-   if needed.
-7. The dialog reports success, cancellation, or a **Problems Uploading**
-   message box listing any errors or warnings.
+## Uploading
 
-> **Warning:** Checking **Pixel Hat/Cape** uploads I/O configuration before
-> sequence data and **will restart FPPD**, which can interrupt a currently
-> running show. Only check it when you intend to push controller config
-> changes.
+Click **Upload** to send everything to the ticked devices. **Close** closes the window without uploading. Tick **Keep Open** to keep the window open after the upload, for example to upload again after fixing a failed device; xLights remembers this setting.
 
-## Credentials and Errors
+The upload runs in steps:
 
-- If a device returns an authentication error, xLights prompts for a
-  username/password (default username `admin`), with an option to save the
-  password to your OS's secure credential store for future sessions.
-- Devices that can't be reached, or whose FPP version is too old to support
-  FPP Connect, show **Unavailable** or **Unsupported** in the FSEQ Type
-  column and can't be checked for upload.
+1. **Models**: checks the models already on each FPP (see [Models](#models)).
+2. **Controller settings**: for each device, sends the playlist, proxies, UDP outputs, controller outputs (**Upload Outputs**) and models that are ticked, and restarts FPPD if a change needs it.
+3. **Sequences**: for each sequence, builds the file each device needs (for example a sparse file for a remote) and sends it with its audio, to all devices at once. Devices that already have an up-to-date copy are skipped.
+4. **Playlists**: adds the sequences to the chosen playlists.
 
-## Version Requirements
+An **Upload Progress** window shows:
 
-FPP Connect only allows uploading to an FPP build that is:
+- the current step and sequence, the overall progress, the elapsed time and the time left;
+- a list of each finished step with a result for each device: **Uploaded** (with the time taken), **Already up to date**, or **Failed** with the reason;
+- a summary at the end, such as "3 uploaded, 1 already up to date, 0 failed", with the total time.
 
-- **FPP 7.1 or later**, or
-- **FPP 6.3.3 or later** with a verified cape/hat identified.
+**Cancel** stops the upload. Upload and discovery problems are written to the log with extra detail, which helps when asking for help.
 
-Older FPP builds are excluded entirely. A few other notes:
+![FPP Connect Upload Progress window](images/menus/fpp-upload-progress.png)
 
-- **FPP 7+** generates its own model overlays from the uploaded channel data,
-  so the **Models** dropdown is generally unnecessary — it's mainly useful
-  for pre-7.0 FPP builds or specific virtual-display setups.
-- **FPP 9.0+** doesn't need the legacy restart-flag API call in most cases
-  (model uploads still force it regardless of version).
-- File uploads to **FPP 7+** use a chunked upload API; older builds use a
-  simpler single-request upload.
-
-## Persisted Settings
-
-FPP Connect remembers, per show directory:
-
-- Window size/position and splitter position.
-- Sequence list sort order, filter, and folder selection.
-- The last set of checked sequences and any that failed to upload.
-- Manually added (forced) IP addresses/hostnames.
-- Per-device settings (upload checkbox, media, FSEQ type, models, UDP out,
-  pixel outputs, proxy) so your choices carry over between sessions.
-- Saved credentials (if you opt to save a password), via your OS credential
-  store.
-
----
+> [!TIP]
+> If a device failed, fix it and use **Select Failed Uploads** on the sequence list to send just the sequences that didn't make it.
 
 ## See Also
-- [[Controllers-Tab]]
-- [[Menus]]
-- [[Quick-Start-Guide]]
 
----
-*Last updated: 2026-07-06*
+- [Controllers Tab](Controllers-Tab)
+- [Batch Render](Menus-Tools#batch-render)
+- [Configure Matrix Panels](Configure-Matrix-Panels)
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/controllers/FPPConnectDialog.cpp, src-ui-wx/controllers/FPPUploadProgressDialog.cpp, src-core/controllers/FPP.cpp, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/xLightsMain.cpp); originally from manual chapters/chapter-five-menus/tools/fpp-connect.md -->

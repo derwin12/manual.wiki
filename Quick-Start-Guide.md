@@ -38,6 +38,6 @@ The example builds a very small show: one controller, one arch model, two model 
 - [Sequencer Tab](Sequencer-Tab)
 - [Menus](Menus)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
-- [FPP Connect](Tools-FPP-Connect): upload your sequences to Falcon Player to run the show without a computer
+- [FPP Connect](FPP-Connect): upload your sequences to Falcon Player to run the show without a computer
 
 <!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/layout/LayoutPanel.cpp) and the rewritten Controllers-Tab, Layout-Tab, Sequencer-Tab and Menus-File pages; originally from manual chapters/chapter-two-quick-start-guide/README.md -->
