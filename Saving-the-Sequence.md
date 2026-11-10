@@ -4,7 +4,7 @@
 
 1. Click the **Save** button on the toolbar, choose **File › Save**, or press **Ctrl+S** (**Cmd+S** on macOS).
 
-   ![Main toolbar: Save and Save As are the two disk buttons, Render All is outlined](images/sequencer/render-all-toolbar.png)
+   ![Main toolbar with the Save button outlined; Save As is the orange disk next to it](images/sequencer/save-toolbar.png)
 
 2. The first time a new sequence is saved, the **Choose filename to Save Sequence:** window opens. For a musical sequence the name of the audio file is filled in for you.
 3. Keep the name or type a new one, and click **Save**. The sequence must be saved inside your show folder (or a subfolder of it); the window opens there.
