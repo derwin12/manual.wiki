@@ -1,6 +1,6 @@
 # xLights Manual
 
-- [[Home|xLights-Manual]]
+- [[Home|Home]]
 
 ## Chapters
 - [[Welcome|Welcome]]
