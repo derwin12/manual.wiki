@@ -151,11 +151,21 @@ With several models selected, **Bulk Edit** sets one value on all of them:
 | **Controller Name** | The controller (only controllers with *Auto Layout Models* on are offered) |
 | **Tag Color**, **Pixel Size**, **Pixel Style**, **Transparency**, **Black Transparency** | Appearance settings |
 | **Shadow Model For** | The shadow model setting |
+| **Edit Properties...** | The settings of the model type itself (for example **# Arches** and **Nodes Per Arch**). Only offered when two or more models of the same type are selected. See [Edit Properties](#edit-properties) |
 | **Rotate X** / **Rotate Y** / **Rotate Z** | Rotation around one axis. Models that cannot rotate on that axis are skipped and listed |
 | **Controller Port**, **Controller Port and Increment**, **Controller Protocol** | Controller connection |
 | **Controller Smart Remote**, **Controller Smart Remote Type**, **Controller Direction**, **Controller Brightness**, **Controller Gamma**, **Controller Colour Order**, **Controller Start Null Nodes**, **Controller End Null Nodes**, **Controller Group Count** | Only when every selected model uses a pixel protocol |
 | **Preview** | Which preview the models are in |
 | **Dimming Curves** | Dimming curve |
+
+### Edit Properties
+
+Select two or more models of the same type (all Arches, or all Matrices, say), right-click and choose **Bulk Edit › Edit Properties...**. The **Edit Properties - *N* *type* Models** window lists the settings of that model type, filled in from one of the selected models.
+
+Change the settings you want and click **OK**: each setting you changed is copied to every selected model. Settings you didn't touch keep each model's own value, so the models don't all become copies of one another. While the window is open, the layout shows the change on one model only. **Cancel** puts that model back.
+
+> [!TIP]
+> To change a common setting such as **Pixel Size** or **Controller Port** on models of different types, use the matching **Bulk Edit** item instead. **Edit Properties** only appears when every selected model is the same type.
 
 ## In This Section
 
@@ -180,4 +190,4 @@ With several models selected, **Bulk Edit** sets one value on all of them:
 - [Window Frame Model](Window-Frame-Model)
 - [Wreath Model](Wreath-Model)
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/model/WiringDialog.cpp); originally from manual chapters/chapter-four-tabs/models/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/model/WiringDialog.cpp, src-ui-wx/modelproperties/BulkEditModelPropertiesDialog.cpp); originally from manual chapters/chapter-four-tabs/models/README.md -->
