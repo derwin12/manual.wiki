@@ -43,6 +43,8 @@ this show. It has **Change**, **Open**, **Clear**, **Auto Update On Load** and *
 Items from the base folder are marked with a link icon, and **Promote to Base Show Folder** /
 **Unlink from Base Show Folder** on the right-click menus move items between the two.
 
+With **Auto Update On Load** ticked, the base folder's controllers, models and objects are merged in each time the show opens, but only if the base folder has changed since the last saved sync, so opening the show doesn't mark it as needing a save for no reason. **Update** merges straight away whether or not anything changed.
+
 ## Organising Show Folders
 
 > [!TIP]

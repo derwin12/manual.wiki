@@ -168,6 +168,9 @@ The String Type sets the kind of lights and their color order.
 | WRGB, WRBG, WGBR, WGRB, WBRG, WBGR Nodes and RGBW, RBGW, GBRW, GRBW, BRGW, BGRW Nodes | RGB + white pixels in that order | 4 per node |
 | RGBWW Nodes | RGB, cool white and warm white pixels | 5 per node |
 
+> [!TIP]
+> If the controller can reorder colours itself, leave the String Type at **RGB Nodes** and use **Set Color Order** under **Controller Connection** instead. The sequence data then stays in standard RGB, and the controller does the reordering. xLights shows a reminder when you pick another colour order here on such a controller.
+
 ### Color
 
 For the single color types, the color the string responds to. If it is set to White, it only lights when white is on in the sequence. If it is set to Red, it lights when red is on (255,0,0) or when white is on (because white is 255,255,255).

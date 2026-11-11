@@ -119,7 +119,7 @@ Uploads the input (universe) and output (string port) configuration to several c
 
 ### HinksPix Export
 
-Writes the files a HinksPix controller needs to play in standalone mode. Choose the controllers (**Master** or **Remote**), the sequences for each **PlayList**, and the **Schedule** (playlist, start and end times), then **Export to SD Card** (use **Refresh USB Drives** to find the card) or **Upload to Controller**.
+Writes the files a HinksPix controller needs to play in standalone mode. Choose the controllers (**Master** or **Remote**), the sequences for each **PlayList**, and the **Schedule** (playlist, start and end times), then **Export to SD Card** (use **Refresh USB Drives** to find the card) or **Upload to Controller**. Untick **Enabled** on a schedule line to leave it out. If no schedule line with a playlist is ticked, xLights reports an error, because the controller would have nothing to play.
 
 ### Run Scripts
 
