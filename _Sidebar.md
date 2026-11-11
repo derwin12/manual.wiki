@@ -1,6 +1,7 @@
 # xLights Manual
 
 - [[Home|Home]]
+- [[Index (A–Z)|Index]]
 
 ## Chapters
 - [[Welcome|Welcome]]

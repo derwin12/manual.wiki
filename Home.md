@@ -38,12 +38,12 @@ This wiki is the xLights manual. It is written by the community and kept up to d
 | [Menus](Menus) | Every menu item, including Tools and Preferences |
 | [Advanced Features](Advanced-Features) | Backup and restore, searching effects |
 | [Built-in Effects](Built-in-Effects) | One page per effect, with every setting |
-| Reference | [Glossary](Glossary) · [Keyboard Shortcuts](Keyboard-Shortcuts) · [Editing xlights_rgbeffects.xml](Editing-xLights-rgb-xml) |
+| Reference | [Index (A–Z)](Index) · [Glossary](Glossary) · [Keyboard Shortcuts](Keyboard-Shortcuts) · [Editing xlights_rgbeffects.xml](Editing-xLights-rgb-xml) |
 
 The sidebar on the right lists every page.
 
 > [!TIP]
-> **Looking for something?** GitHub can't search inside wiki pages. Type part of a page name in the **Find a page…** box above the sidebar, or search Google for `site:github.com/xLightsSequencer/xLights/wiki` followed by your words.
+> **Looking for something?** GitHub can't search inside wiki pages. Open the [Index](Index), which lists every page, section, setting and menu item A to Z, and use your browser's find on it. Or type part of a page name in the **Find a page…** box above the sidebar, or search Google for `site:github.com/xLightsSequencer/xLights/wiki` followed by your words.
 
 ## Getting help
 
