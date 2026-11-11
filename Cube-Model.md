@@ -12,6 +12,8 @@ The Cube model is a 3D grid of nodes: width x height x depth. Use it for pixel c
 
 These are the Cube-specific settings. Name, start channel, controller connection, string type, dimming and the other settings shared by all models are described in [Model Settings](Model-Settings).
 
+With a single-node string type (for example a dumb RGB string, where the whole cube is one set of channels) the preview still draws a light at every position of the cube, all in the same colour.
+
 | Setting | Meaning |
 | --- | --- |
 | **Shape** | **Cube** lays the nodes out as a rectangular box. **Cylinder** wraps each layer into a ring and stacks the rings into a round tube. See [Shape](#shape). |
