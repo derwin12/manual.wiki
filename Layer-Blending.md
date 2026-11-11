@@ -137,8 +137,8 @@ Normally each layer is drawn on its own blank buffer. With **Canvas** ticked, th
 
 ### Canvas Layers
 
-With Canvas ticked, click **Layers ...** to open **Choose canvas layers ...** and tick which layers (and, on a sequence with model blending, the **Model Blending** entry) are used as the canvas. Right-click the list for **Select All**, **Deselect All** and **Select Layers With Effects**.
+With Canvas ticked, click **Layers ...** to open **Choose canvas layers ...** and tick which layers (and, on a sequence with model blending, the **Model Blending** entry) are used as the canvas. Right-click the list for **Select All**, **Deselect All** and **Select Layers With Effects**. The first time you open it for an effect, every layer below is ticked.
 
-<!-- SCREENSHOT: images/sequencer/canvas-layers-dialog.png — the Choose canvas layers ... dialog opened from Layers ... on a Warp effect on layer 1 of a four-layer model, with Layer 2 and Layer 3 ticked -->
+![The Choose canvas layers ... dialog for a Warp effect on a six-layer group, with Layer 2 and Layer 3 ticked](images/sequencer/canvas-layers-dialog.png)
 
 <!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/BlendingPanel.cpp, resources/effectmetadata/shared/Blending.json, src-ui-wx/sequencer/LayerSelectDialog.cpp, src-core/render/PixelBuffer.cpp); originally from manual chapters/chapter-four-sequencer/layers/layer-blending.md -->

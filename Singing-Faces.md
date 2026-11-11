@@ -20,7 +20,7 @@ xLights uses the ten Preston Blair mouth shapes: **AI**, **E**, **etc**, **FV**,
 
 Face definitions belong to the model. On the [Layout tab](Layout-Tab), select the model and click the **Faces** property (it shows the number of faces, e.g. *Faces (1)*) in the model's properties, or double-click the model in the layout preview. The **Model Definitions** dialog opens on its **Faces** tab.
 
-<!-- SCREENSHOT: images/sequencer/face-definition-dialog.png — the Model Definitions dialog on the Faces tab for a pixel singing-face model, Name drop-down showing a face, type set to Node Ranges, the grid of Face Outline / Mouth - AI ... / Eyes rows with node ranges filled in, and the model preview on the right -->
+![Model Definitions on the Faces tab for Singing Tree Female: face Female Face, Node Ranges, the Face Outline, Mouth and Eyes rows with their node ranges, and the model preview](images/sequencer/face-definition-dialog.png)
 
 | Control | What it does |
 |---|---|

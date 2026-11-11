@@ -97,7 +97,7 @@ The **Select Effects** window (**View › Windows › Select Effect**) finds eff
 
 With several effects selected, right-click a setting in the Effect Settings, Color, Layer Blending or Layer Settings window and choose **Bulk Edit**. Enter the new value and click OK; every selected effect gets it.
 
-<!-- SCREENSHOT: images/sequencer/bulk-edit.png — three Bars effects selected in the grid and the Bulk Edit dialog open for a Bars slider, after right-clicking the slider and choosing Bulk Edit -->
+![Three Bars effects selected in the grid and the Bulk Edit dialog for the Cycles slider](images/sequencer/bulk-edit.png)
 
 > [!NOTE]
 > If effects of different types are selected, Bulk Edit only changes effects of the type shown in Effect Settings.

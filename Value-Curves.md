@@ -8,7 +8,7 @@ A value curve makes a setting change over the length of an effect instead of sta
 
 Consider the Bars effect. Its **Palette Rep** and **Cycles** sliders might be set to 5 and 3: the palette repeats 5 times across the effect and the bars cycle 3 times, both at a steady rate. Click the value curve button beside **Cycles** and you can, for example, make the bars start slowly and speed up, or speed up and slow down again.
 
-<!-- SCREENSHOT: images/sequencer/value-curve-buttons.png — Effect Settings panel for a Bars effect, with the value curve button next to Cycles active (highlighted) and its slider greyed out, and the button next to Palette Rep inactive -->
+![Bars settings with the Cycles value curve on (curve icon on the button, slider greyed out) and Palette Rep off](images/sequencer/value-curve-buttons.png)
 
 ### Turning a Value Curve On and Off
 
@@ -18,7 +18,7 @@ Consider the Bars effect. Its **Palette Rep** and **Cycles** sliders might be se
 
 ### The Value Curve Dialog
 
-<!-- SCREENSHOT: images/sequencer/value-curve-dialog.png — the Value Curve dialog opened from a Bars Cycles slider with type Sine selected, showing the curve graph, the four parameter sliders (Start, Amplitude, Cycles, Vertical Offset), Wrap Values, Reverse/Flip, Time Offset, the disabled Timing Track/Filter Label row, the preset thumbnails and Load/Export buttons -->
+![The Value Curve dialog for the Bars Cycles slider with type Sine: graph, Start, Amplitude, Cycles and Vertical Offset, Wrap Values, Reverse/Flip, Time Offset, Timing Track and Filter Label, Load and Export](images/sequencer/value-curve-dialog.png)
 
 The graph at the top shows the curve across the effect, from the start (left) to the end (right). The numbers on the left are the slider's range.
 
@@ -44,7 +44,7 @@ The graph at the top shows the curve across the effect, from the start (left) to
 | **Ramp** | Start Level, End Level | A straight line from one level to another |
 | **Ramp Up/Down** | Start Level, Mid Level, End Level | Ramps to the mid level halfway through, then to the end level |
 | **Ramp Up/Down Hold** | Start/End Level, Mid Level, Mid Level Time | Ramps to the mid level, holds it, and ramps back. Mid Level Time sets how long it holds |
-| **Saw Tooth** | Start Level, End Level, Cycles | Repeated ramps from start to end |
+| **Saw Tooth** | Start Level, End Level, Cycles | Rises from the start level to the end level and back down, **Cycles** times (a triangle wave) |
 | **Parabolic Down** / **Parabolic Up** | Slope, Vertical Offset, Start Level, End Level | A curved dip or peak |
 | **Logarithmic Up** / **Logarithmic Down** | Rate, Vertical Offset, Start Level, End Level | Changes quickly at first, then levels off |
 | **Exponential Up** / **Exponential Down** | Rate, Vertical Offset, Start Level, End Level | Changes slowly at first, then quickly |
@@ -65,11 +65,11 @@ The Exponential, Logarithmic and Parabolic types have **Start Level** and **End 
 
 The Timing Track types need a timing track to be chosen before **Ok** is enabled. The Music types use the sequence audio, or the alternate audio track you pick.
 
-The examples below show a **Ramp** from 20 to 100 and a **Saw Tooth** that rises from the start level to the end level twice.
+The examples below are on the Bars **Cycles** slider (range 0 to 30): a **Ramp** from 6 to 30, and a **Saw Tooth** that goes from 0 up to 30 and back twice.
 
-<!-- SCREENSHOT: images/sequencer/value-curve-ramp.png — Value Curve dialog with type Ramp, Start Level 20 and End Level 100, cropped to the graph and the parameter sliders -->
+![A Ramp value curve on Cycles from 6 to 30](images/sequencer/value-curve-ramp.png)
 
-<!-- SCREENSHOT: images/sequencer/value-curve-sawtooth.png — Value Curve dialog with type Saw Tooth, Start Level 0, End Level 100, Cycles 2, cropped to the graph and the parameter sliders -->
+![A Saw Tooth value curve on Cycles: 0 to 30 and back, twice](images/sequencer/value-curve-sawtooth.png)
 
 ### Custom Curves
 
@@ -94,7 +94,7 @@ Click **Export** to save the current curve as an `.xvc` file, and **Load** to re
 
 The thumbnails at the bottom of the dialog are the `.xvc` files xLights finds in your show folder, in the show folder's **valuecurves** folder, and in the **valuecurves** folder that comes with xLights. Click a thumbnail to load it. If you have changed the curve, you are asked before it is replaced.
 
-<!-- SCREENSHOT: images/sequencer/value-curve-presets.png — bottom part of the Value Curve dialog showing a row of preset thumbnails and the Load and Export buttons, with the mouse hovering over one thumbnail -->
+![A saved value curve shown as a thumbnail at the bottom of the dialog, its file name in the tooltip, with Load and Export](images/sequencer/value-curve-presets.png)
 
 ### The Value Curves Window
 

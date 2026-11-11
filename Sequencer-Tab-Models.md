@@ -6,7 +6,7 @@
 
 Each model or model group in the current [view](Sequencer-Tab-Views) has a row in the sequencer, with its name in the row headings on the left. This page covers what you can do from a model's row heading. For layers, see [Layers](Sequencer-Tab-Layers).
 
-<!-- SCREENSHOT: images/sequencer/model-row-headings.png — the left-hand row headings of the sequencer showing a model group (with its group symbol) expanded to show its models, one model expanded to show its submodels and strands, and one strand expanded to show nodes -->
+![Row headings with the House Outline group expanded to its models, 21 Garage Left expanded to Strand 1, and the strand expanded to its nodes](images/sequencer/model-row-headings.png)
 
 ### Groups, Submodels, Strands and Nodes
 

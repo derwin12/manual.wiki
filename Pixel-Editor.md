@@ -8,9 +8,11 @@ The Pixel Editor lets you touch up a picture, or draw your own, one pixel at a t
 
 Select a Pictures effect in the grid and open the **Effect Assist** window if it is not showing (**View › Windows › Effect Assist**, default key **Ctrl+F8**). The effect's picture is shown as a grid, one cell per pixel of the model.
 
-<!-- SCREENSHOT: images/sequencer/pixel-editor.png — the Effect Assist window for a Pictures effect on a small matrix (e.g. 32x16): the pixel grid on the left with a simple drawing, and on the right the color picker (H/S/B and R/G/B fields), the palette drop-down with save/delete buttons, the pencil/eraser/eyedropper/select tools, the New/Load/Save/Save As/Resize Image buttons, and the Current Image / Image Size / Model Size text -->
+![The Pixel Editor in the Effect Assist window for a Pictures effect on a 40 x 30 matrix after New Image: the pixel grid, the color area and swatches, the pencil, eraser, eyedropper and select tools, New/Load/Save Image, and the image and model sizes](images/sequencer/pixel-editor.png)
 
 The right-hand side shows **Current Image:**, **Image Size:** and **Model Size:**.
+
+To start from a blank picture, click **New Image**. The first time, xLights asks for a folder to store the sequence's image files (**Select Directory for storing image files for this sequence**); the new picture is the size of the model.
 
 > [!NOTE]
 > You can only draw on a single picture that fits the model. If the image is bigger than the model, or is an animated picture with several frames, use **Resize Image** first (or pick a smaller picture).
