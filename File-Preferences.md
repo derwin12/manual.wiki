@@ -6,6 +6,9 @@ The **Preferences** dialog holds the global xLights settings. Most are stored in
 
 On Windows and Linux the dialog lists its pages down the left side, each with an icon; click a page to show its settings on the right, then click **OK** to keep your changes or **Cancel** to discard them. On macOS it is a native settings window with the pages as icons along the top, and changes take effect straight away.
 
+> [!NOTE]
+> Your user settings are kept in `settings.json` in the xLights application data folder: `%APPDATA%\xLights` on Windows, `Library/Application Support/xLights` in your home folder on macOS, and `~/.config/xLights` on Linux. Settings from older versions are moved into it automatically the first time a newer version runs.
+
 ![Preferences dialog](images/menus/preferences-dialog.png)
 
 > [!NOTE]
@@ -70,4 +73,4 @@ The **Effects Toolbar** section chooses which effects appear on the always-visib
 - [Other](Preferences-Other)
 - [Services](Preferences-Services)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/xLightsPreferences.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-ui-wx/preferences/RandomEffectsSettingsPanel.cpp, src-ui-wx/preferences/ToolbarsSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/settings/XLightsConfigAdapter.cpp, src-ui-wx/preferences/xLightsPreferences.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-ui-wx/preferences/RandomEffectsSettingsPanel.cpp, src-ui-wx/preferences/ToolbarsSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/README.md -->

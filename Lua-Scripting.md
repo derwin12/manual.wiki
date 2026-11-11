@@ -92,7 +92,7 @@ The standard Lua `base`, `package`, `table`, `os`, `io`, `string` and `math` lib
 
 Some useful groups of commands:
 
-- **Importing** - `importXLightsSequence` (with `mapmethod` `file`, `auto` or `both`) and `importS5Sequence` import effects into the open sequence using a mapping file and/or Auto Map, so the same donor sequence can be applied to many songs.
+- **Importing** - `importXLightsSequence` (with `mapmethod` `file`, `auto` or `both`) and `importS5Sequence` import effects into the open sequence using a mapping file and/or Auto Map, so the same donor sequence can be applied to many songs. `importSuperStar` imports a SuperStar `.sup` file onto a model with the same options as the SuperStar import dialog; with `replace` it first clears the model's effects. `clearModelEffects` (optionally including submodels) and `removeUnusedMedia` help when re-importing after a model's size changes.
 - **Exporting models** - `exportModel` and `exportModelWithRender` take a `format`, including the video formats `mp4highquality` (High Quality MP4), `losslessrgb` (Lossless RGB), `prores4444` (ProRes 4444) and `hdprores` (HD ProRes).
 - **Media** - `getMedia` lists the media a sequence uses, `embedMedia` and `extractMedia` embed it in or extract it from the sequence in bulk, and `getMediaIssues` / `convertMedia` find and convert media that won't play on every platform.
 

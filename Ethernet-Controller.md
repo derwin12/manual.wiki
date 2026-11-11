@@ -36,7 +36,7 @@ With a **Vendor** chosen, the list only offers protocols that hardware supports.
 | **OPC** | Open Pixel Control, used by some DIY Arduino/Raspberry Pi controllers |
 | **KiNet** | Philips Color Kinetics controllers |
 | **Twinkly** | Twinkly smart lights (found by **Discover**) |
-| **Player Only** | A show player with no lights of its own (for example the *FPP Player Only* model). xLights sends it no channel data |
+| **Player Only** | A show player with no lights of its own (for example the *FPP Player Only* model). xLights sends it no channel data. When you pick a player-only controller model such as *FPP Player Only*, **Active** is switched to **xLights Only**; an **Active** setting on such a controller is shown in red |
 | **ZCPP** | **Deprecated.** Only offered when the controller's vendor declares it or a controller already uses it; choosing it shows a warning that it will be removed |
 
 ## Protocol Settings
@@ -83,4 +83,4 @@ With a **Vendor** chosen, the list only offers protocols that hardware supports.
 - [Controller Settings](Controllers-Settings): settings common to every controller, Show on Layout, uploading
 - [Controller Visualizer](Controller-Visualizer): wiring models to ports
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/controllerproperties/ControllerEthernetPropertyAdapter.cpp, OutputPropertyAdapters.cpp); originally from manual chapters/chapter-four-set-up/lighting-networks/ethernet-controller.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, src-ui-wx/controllerproperties/ControllerEthernetPropertyAdapter.cpp, OutputPropertyAdapters.cpp); originally from manual chapters/chapter-four-set-up/lighting-networks/ethernet-controller.md -->

@@ -104,7 +104,20 @@ The **Media** tab lists every image, SVG, shader, video, audio and other file th
 | **Remove** | Remove the selected embedded file from the sequence |
 | **Check Media...** | Check the sequence's audio and video files for formats that won't play on upcoming xLights versions, and offer to convert them |
 
-Right-click the list for more options, such as bulk-finding missing images and copying external files into the show folder.
+Right-click a file in the list for more:
+
+| Item | What it does |
+|---|---|
+| **Reload from Disk** | External files: reads the file again after you have changed it on disk |
+| **Re-embed from Disk** | Embedded text, SVG, shader or other files: replaces the embedded copy with the current file on disk |
+| **Re-select Image...** / **Re-select *type*...** | Shown for a file that can't be found: pick its new location. Every effect that used it is updated |
+| **Bulk Find Images...** / **Bulk Find *type*...** | Pick a folder and xLights points all the external files of that type at the files of the same name in it. It works for files that are missing and for files that still work, so you can move a whole set to a new folder (for example a show copied to a new year). If the folder is outside your show and media folders you are asked whether to embed the files, copy them into the sequence's imported media folder, or copy them elsewhere |
+| **Bulk Copy External Images...** / **Bulk Copy External *type*...** | Copies the files that are outside your show and media folders into one of them and updates the references |
+
+### Media Compatibility Warning
+
+After a sequence opens, xLights checks its audio and video files. If any use a format that won't render in upcoming xLights versions, a **Media Compatibility Warning** lists them with the reason, and suggests re-encoding them (for example with Handbrake to H.264/H.265 video or AAC/MP3 audio). For videos it offers **Convert Video Now...** (or **Convert *n* Videos Now...**): each file is converted to a `.mov` next to the original (`*_converted.mov` if the original is already a `.mov`), high-quality sources are kept lossless or near-lossless, and the Video effects in the sequence are switched to the new files. Animated GIFs used in Video effects are not converted; those effects are changed to Pictures effects instead. Tick **Don't show this warning again for xLights *version*** to skip the automatic check until the next release; **Check Media...** always runs it.
+
 
 ## Faces
 
@@ -185,4 +198,4 @@ Stems split from the main audio with the waveform's stem separation (drums, bass
 
 When you use a sequence package as the media, any alternate tracks in the package are added here too. Tracks that the sequence refers to but that are missing appear with no file, so you can point them at the right file with **Change File**.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/SeqSettingsDialog.cpp, src-ui-wx/sequencer/SequenceFacesPanel.cpp, src-ui-wx/media/ManageMediaPanel.cpp); originally from manual chapters/chapter-five-menus/file/sequence-settings.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/import_export/SeqFileUtilities.cpp, src-core/render/SeqMediaMigration.cpp, src-ui-wx/sequencer/SeqSettingsDialog.cpp, src-ui-wx/sequencer/SequenceFacesPanel.cpp, src-ui-wx/media/ManageMediaPanel.cpp); originally from manual chapters/chapter-five-menus/file/sequence-settings.md -->

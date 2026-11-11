@@ -108,7 +108,7 @@ Right-clicking a timing mark gives these extra items:
 | **Divide Timings** | Splits the selected marks into a number of equal parts (2 to 100). Not available on fixed tracks |
 | **Auto Label Timings** | On the first row: numbers the selected marks from a **Start Label** to an **End Label**. Tick **Overwrite Existing Labels** to replace labels already there |
 | **Add "-shimmer"** / **Remove "-shimmer"** | On the phoneme row: marks phonemes so the Faces effect shimmers them |
-| **Duplicate Selection to Timing Track...** | Copies the selected marks onto another timing track. Shown when the sequence has more than one timing track |
+| **Duplicate Selection to Timing Track...** | Copies the selected marks onto another timing track. On a lyric track, highlighted phrases, words and phonemes are copied together. Marks that would overlap marks already on the destination track are skipped, and you are told how many. Shown when the sequence has more than one timing track |
 | **Lock** / **Unlock**, **Cut** / **Copy** / **Paste** / **Delete** | As for effects |
 | **Find...**, **Find Next**, **Find Previous**, **Replace All...** | Searches the labels on the row, and replaces text across them |
 
@@ -192,4 +192,4 @@ Several effects and tools read timing tracks directly:
 - **Tools › Generate Moving Head Effects** adds sparse white moving head effects (sweeps on section changes, chorus ping-pong, an outro, and dark move-into-position time) from a **Bars timing track** and an optional **Sections timing track**, such as those made by the Vamp bar and segmenter plugins ([Moving Head effect](Effect-MovingHead)).
 - **Fill Region from Timing Marks** copies an effect onto each mark of the active track inside a [Song Structure Region](Song-Structure-Regions#filling-a-region-from-timing-marks).
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/RowHeading.cpp, NewTimingDialog.cpp, MetronomeLabelDialog.cpp, NoteImportDialog.cpp, LRCLIBSearchDialog.cpp, AutoLabelDialog.cpp, EffectsGrid.cpp, MainSequencer.cpp, tabSequencer.cpp, MovingHeadSongDialog.cpp, app-shell/KeyBindings.cpp, import_export/SeqFileUtilities.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/timing-tracks.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, NewTimingDialog.cpp, MetronomeLabelDialog.cpp, NoteImportDialog.cpp, LRCLIBSearchDialog.cpp, AutoLabelDialog.cpp, EffectsGrid.cpp, MainSequencer.cpp, tabSequencer.cpp, MovingHeadSongDialog.cpp, app-shell/KeyBindings.cpp, import_export/SeqFileUtilities.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/timing-tracks.md -->
