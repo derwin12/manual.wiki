@@ -71,6 +71,8 @@ Right-click the waveform for these options:
 
 The waveform and the audio you hear both follow the filter you pick, so choosing the vocal stem lets you listen to just the vocal while you set timing marks. The first time a stem filter is used you are asked to download the model into an `ai-models` folder; later uses are instant. Available options depend on the platform.
 
+Inside the peaks, a lighter band shows the average (RMS) energy of the audio. On heavily compressed songs, where the peaks are flat across whole sections, this band still shows which parts are louder.
+
 ![The waveform right-click menu](images/sequencer/waveform-menu.png)
 
 ### Timeline Tags
