@@ -35,7 +35,7 @@ It reads these formats:
 
 This example imports effects from an xLights sequence or package, from another user or from one of your own older sequences.
 
-First, create or open the sequence you want to import *into*, and make sure the models you want to import onto are in the sequencer (add them in Display Elements, or pick a view). If no models or groups are shown on the Sequencer tab, there is nothing to map to.
+First, create or open the sequence you want to import *into*, and make sure the models you want to import onto are in the sequencer (add them in Display Elements, or pick a view; you can also add them during the import with **Edit Display Elements...**). If no models or groups are shown on the Sequencer tab, there is nothing to map to.
 
 #### Step 1 - Study the donor sequence (optional)
 
@@ -76,6 +76,8 @@ Click **Ok** to import.
 | **Show Timeline** | Shows the timing tracks |
 
 Right-click your models for **Select All**, **Select None**, **Collapse All**, **Expand All**, **Show All Mapped Models**, **Auto Map Selected**, **Sort by Name** / **Sort by Master View**, **Sort Submodels By Name**, **Clear All**, **Clear Selected**, **Add Empty Group** and **Edit Display Elements...**.
+
+**Edit Display Elements...** opens the sequencer's Display Elements window over the import, so you can add models or views to the sequence without leaving it. Click **Update** to bring newly added models into the list, ready to map, and **Done** to close the window.
 
 Right-click the sources for **Auto Map Selected** and **Sort by Name** / **Sort by Master View** (**Sort in File Order** for non-xLights files). Right-click a **group** in the sources and choose **Add Group to Layout and Map** to add that group to your layout and map it in one step. Groups added this way are only kept if you click Ok; **Cancel** removes them again.
 
