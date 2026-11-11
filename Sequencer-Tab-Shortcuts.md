@@ -26,7 +26,7 @@ In the **Edit Keybindings** dialog:
 | Control | What it does |
 |---|---|
 | **Scope:** | Shows the bindings for **Layout**, **Sequencer** or **All tabs** |
-| Bindings list | Each binding's type, key and modifiers (**Control**, **Alt**, **Shift**; on macOS **Command**, **Option**, **Shift** and **Control**) |
+| Bindings list | Each binding's type, key and modifiers (**Control**, **Alt**, **Shift**; on macOS **Command**, **Option**, **Shift** and **Control**). Click the **Type** or **Key** column heading to sort by it; click again to reverse the order |
 | Property grid | Change the selected binding's **Key**, **Control**, **Alt** and **Shift**. For an effect, choose the **Effect** and its **Effect Setting**; for a preset, choose the **Preset** |
 | **Add Effect** | Adds a key that drops an effect |
 | **Add Preset** | Adds a key that drops one of your [effect presets](Effect-Presets) |
