@@ -36,9 +36,9 @@ Under each colour is a padlock: a locked colour is not changed by randomizing or
 
 Select the effect and click the colour button you want to change. The colour picker opens. While it is open the button and the effect preview follow the colour you are choosing; **Cancel** puts the original colour back.
 
-<!-- SCREENSHOT: images/sequencer/colour-picker-custom.png — the custom colour picker (Preferences > Other > Use custom color picker ticked) opened from a palette button, showing the HSV disc, brightness slider, named colour swatches, recent colours and hex entry -->
+By default this is the system colour dialog. Tick **Use custom color picker** in **Preferences › Other** for xLights' own **Color Picker**: an HSV colour disc with a **Value** (brightness) bar, **H:**/**S:**/**V:** and **R:**/**G:**/**B:** boxes, **Hex:** entry, **Old:** and **New:** swatches, a grid of **Common Colors** (CSS named colours) and **Recent Colors** (no duplicates). **Randomize** picks a random colour, **Reset to Default** restores the default, and **System Picker...** opens the system dialog instead.
 
-By default this is the system colour dialog. Tick **Use custom color picker** in **Preferences › Other** for xLights' own picker, with an HSV colour disc, a brightness slider, CSS named-colour swatches, recent colours (no duplicates) and hex entry. Its **System Picker...** button opens the system dialog instead, and **Reset to Default** and **Randomize** are also available.
+![The custom Color Picker: HSV disc and Value bar, H/S/V, R/G/B and Hex boxes, Old and New swatches, Randomize, Common Colors, Recent Colors, Reset to Default and System Picker...](images/sequencer/colour-picker-custom.png)
 
 You can also drag a colour from the **Color Dropper** window (**View › Windows › Color Dropper**) onto a palette button.
 
