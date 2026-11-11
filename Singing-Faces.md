@@ -26,7 +26,7 @@ Face definitions belong to the model. On the [Layout tab](Layout-Tab), select th
 |---|---|
 | **Name:** | The face definition being edited. Empty if the model has none |
 | **Add** | Creates a new face definition |
-| **...** | **Copy**, **Rename** or **Delete** the current face; **Import From Model** or **Import From File**; **Export Faces To Other Model(s)**; **Shift Nodes** and **Reverse Nodes** |
+| **...** | **Copy**, **Rename** or **Delete** the current face; **Import From Model** (the model picker has a filter box) or **Import From File**; **Export Faces To Other Model(s)**; **Shift Nodes** and **Reverse Nodes** |
 | Type | **Single Nodes**, **Node Ranges** or **Matrix** (see below) |
 
 | Type | Use for |
@@ -52,13 +52,13 @@ As well as the single-node rows, Node Ranges faces have **Face Outline 2**, **Ey
 | **Force Custom Colors** | Lets each row have its own color (double-click the **Color** cell) |
 | **Output to Lights** | Lights the selected nodes on your display while you edit |
 | **Use States as Outline:** | Uses a state definition from the model as the outline |
-| **Outline:** / **Eyes:** / **Mouth:** | Filters the rows shown in the grid |
+| **Outline:** / **Eyes:** / **Mouth:** | Quick preview: pick an outline (**All**, **Outline**, **Outline2**), eyes (for example **Open** or **Closed**) and a mouth shape, and that combination of rows lights on the model preview so you can see the whole face. Leave them blank to preview just the selected row |
 
 Right-click the grid to **Import SubModel** node ranges into a row, or for **Bulk Color Change...**.
 
 ### Matrix
 
-For each mouth row, double-click the **Eyes Open** cell and pick the picture for that mouth shape. You can pick different pictures for **Eyes Closed**; otherwise the eyes-open picture is copied across.
+For each mouth row, double-click the **Eyes Open** cell and pick the picture for that mouth shape. You can pick different pictures for **Eyes Closed**; otherwise the eyes-open picture is copied across. Click a cell to show its picture on the model preview.
 
 | Option | What it does |
 |---|---|
@@ -166,4 +166,4 @@ When you import a Light-O-Rama S5/S6 sequence with [Import Effects](Menus-Import
 
 - [Adding Word to User Dictionary](Adding-Word-to-User-Dictionary)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/model/ModelFacesPanel.cpp, ModelDefinitionsDialog.cpp, src-ui-wx/sequencer/SequenceFacesPanel.cpp, RowHeading.cpp, EffectsGrid.cpp, LyricsDialog.cpp, LRCLIBSearchDialog.cpp, GenerateLyricsDialog.cpp, src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, src-ui-wx/import_export/ImportEffects.cpp, src-core/render/SequenceFile.cpp, resources/effectmetadata/Faces.json, README.txt); originally from manual chapters/chapter-four-sequencer/singing-faces/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/model/ModelFacesPanel.cpp, src-ui-wx/shared/dialogs/CheckboxSelectDialog.cpp, ModelDefinitionsDialog.cpp, src-ui-wx/sequencer/SequenceFacesPanel.cpp, RowHeading.cpp, EffectsGrid.cpp, LyricsDialog.cpp, LRCLIBSearchDialog.cpp, GenerateLyricsDialog.cpp, src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, src-ui-wx/import_export/ImportEffects.cpp, src-core/render/SequenceFile.cpp, resources/effectmetadata/Faces.json, README.txt); originally from manual chapters/chapter-four-sequencer/singing-faces/README.md -->
