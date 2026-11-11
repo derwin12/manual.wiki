@@ -162,7 +162,7 @@ Choose **Import > Import Effects** and select the LOR file. The file type list i
 | LOR Animation Sequences | `.las` |
 | LOR S5 | `.loredit` (S5 and S6 sequences) |
 
-![Choose file to import](images/manual/image-628.png)
+![The Choose file to import dialog with Sample-LOR.lms selected](images/reference/lor-choose-file.png)
 
 The **Map Channels** window opens with your models on the left and the LOR channels (or, for S5/S6, the LOR
 props and their motion rows) as sources on the right. It works as described in
@@ -179,13 +179,15 @@ props and their motion rows) as sources on the right. It works as described in
 
 ![Map Channels for an .lms file, with the LOR channels Arch 1-4 mapped to the models of the same name](images/reference/lor-lms-map-channels.png)
 
-Click **Ok** to import. Expand the model, then its strand, to see the effects on the nodes.
+Click **Ok** to import. If you didn't click **Save Map**, xLights asks whether to leave without saving the mapping;
+**Yes** carries on with the import. The effects land on the rows you mapped. For a model you mapped channel by
+channel, expand the model, then its strand, to see the effects on the nodes.
 
-![Imported effects on the nodes](images/manual/image-1002.png)
+![LOR channels imported onto Arch 1-4 and Cane 1-2, one channel each, staggered one second apart](images/reference/lor-imported-effects.png)
 
-Click **Render All** and play the sequence.
+Click **Render All** on the main toolbar and play the sequence.
 
-![Render All](images/manual/image-1016.png)
+![The Render All button on the main toolbar](images/reference/lor-render-all.png)
 
 > [!TIP]
 > [Tools > Convert](Tools-Convert) can convert a LOR `.lms`/`.las` sequence with **Show Verbose Channel Map**

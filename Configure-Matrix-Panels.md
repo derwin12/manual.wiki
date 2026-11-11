@@ -92,9 +92,9 @@ If the controller drives more than one panel matrix, each one has its own number
 On the **Layout** tab pick the **Models** page, click the **Matrix** button in the model toolbar, then
 click and drag in the preview to draw the model (see [Matrix Model](Matrix-Model)).
 
-![Matrix model button](images/manual/image-396.png)
+![The Create new Matrix button in the model toolbar](images/reference/matrix-panels-matrix-button.png)
 
-![Matrix drawn in the preview](images/manual/image-392.png)
+![The P10Matrix model selected in the layout preview](images/reference/matrix-panels-matrix-in-preview.png)
 
 Set the model properties:
 
@@ -107,7 +107,7 @@ Set the model properties:
 | **Strands/String** | `1` | |
 | **Starting Location** | `Top Left` | Must match FPP's **Model Start Corner** |
 
-![Matrix model properties](images/manual/image-112.png)
+![P10Matrix Model Properties: 64 strings of 64 nodes. This example starts Bottom Right; use whatever corner matches FPP](images/reference/matrix-panels-matrix-properties.png)
 
 > [!NOTE]
 > A single 32x16 P10 panel has 16 rows and 32 columns. 2 panels wide x 4 high gives 64 x 64.
@@ -144,14 +144,15 @@ works out the end channel.
 
 #### Setting the Start Channel by Hand
 
-Without Auto Layout, click the **...** button in the **Start Channel** box,
+While the controller has **Auto Layout Models** ticked, the model's **Start Channel** row is greyed out. With it
+unticked, select the **Start Channel** row and click its **...** button,
 
-![Start Channel button](images/manual/image-924.png)
+![The Start Channel row selected, with its ... button at the right](images/reference/matrix-panels-start-channel-button.png)
 
 choose **Controller**, pick the controller from the list and leave **Start Channel** at 1. The start
 channel becomes `!FPPBB:1`.
 
-![Start Channel dialog](images/manual/image-463.png)
+![The Start Channel dialog with Offset From set to Controller and FPPBB picked](images/reference/matrix-panels-start-channel-dialog.png)
 
 ![P10Matrix in the Models list, from !FPPBB:1 to !FPPBB:12288 on LED Panel Matrix:1](images/reference/matrix-panels-model-list.png)
 
