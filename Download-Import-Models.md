@@ -50,7 +50,7 @@ Use **Download** to add a model from a vendor's catalog.
 
 To copy models from another show, right-click the preview and choose **Import Previews/Models/Groups/Viewpoints**, then pick that show's `xlights_rgbeffects.xml` file.
 
-<!-- SCREENSHOT: "Import Previews, Models and Viewpoints" dialog with the tree of previews, models, groups and viewpoints, the filter box and "Include empty model groups" -->
+![The Import Previews, Models and Viewpoints dialog listing another show's previews and groups, with the filter box and Include empty model groups](images/layout/import-previews-models-viewpoints.png)
 
 - Tick the previews, models, groups and viewpoints to import. A filter box helps find them, and right-clicking the tree offers **Select All Model Groups**.
 - **Include empty model groups** also imports groups that are empty in the other show.

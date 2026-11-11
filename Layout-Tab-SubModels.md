@@ -44,7 +44,7 @@ There are two kinds of submodel, chosen with the **Node Ranges** and **SubBuffer
 
 On the **Node Ranges** tab you list the nodes that make up the submodel. The model preview highlights the selected nodes.
 
-<!-- SCREENSHOT: Node Ranges tab with a few rows filled in and the matching nodes highlighted in the preview -->
+![The SubModels tab with a singing tree's Big Mouth submodel selected: its node range is in the Node Ranges grid and those nodes are lit white in the model preview](images/layout/submodels-node-ranges.png)
 
 | Control | What it does |
 |---|---|
@@ -131,7 +131,7 @@ These choices are remembered for next time. xLights may also ask whether to squa
 
 The **SubBuffer** tab selects an area of the model's render buffer instead of a list of nodes. This can be used to divide mega trees or matrices into slices for singing faces or separate effects.
 
-<!-- SCREENSHOT: SubBuffer tab with an area selected on the model -->
+![The SubBuffer tab with an area dragged out over the middle of the model; the nodes inside it are lit in the preview](images/layout/submodels-subbuffer.png)
 
 ## Action Menu
 

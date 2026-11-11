@@ -24,8 +24,6 @@ These are the Custom-specific settings. Name, start channel, controller connecti
 
 ## The Custom Model editor
 
-![](images/manual/custom-candy-cane.jpg)
-
 ![Custom Model editor](images/layout/custom-model-editor.png)
 
 Set **Width** and **Height** (1-1000 each) to size the grid, then type a node number into each cell that has a light. **Depth** adds layers for a 3D custom model; each layer has its own numbered tab.
@@ -55,9 +53,9 @@ Click **Wiring View** to see the nodes and wires as they would be installed. By 
 
 ![](images/manual/custom-candy-cane-wiring.jpg)
 
-The following image is an example of a singing face custom model on a 50 x 50 grid.
+The following image is an example of a singing face custom model: a singing tree on a 76 x 78 grid, with the model drawn in the preview under the grid.
 
-![](images/manual/base64192bd6809edb3235.png)
+![The Custom Model editor open on a singing tree face model, 76 wide by 78 high](images/layout/custom-model-singing-tree.png)
 
 ## Building a model over a picture
 

@@ -4,7 +4,7 @@
 
 ## Layout
 
-<!-- SCREENSHOT: Layout tab in 2D with a show loaded, Models page selected, a model selected so its properties show -->
+![The Layout tab in 2D: the Mega Tree is selected in the Models list and the preview, and its Model Properties show below the list](images/layout/layout-tab-model-selected.png)
 
 The Layout tab displays a full preview of your show and shows how all the models will appear. You can:
 

@@ -4,8 +4,6 @@
 
 DMX models represent fixtures that are controlled channel by channel rather than as strings of pixels: generic DMX devices, floodlights, moving heads, servos and animatronic skulls. Each DMX model has a number of channels, and its settings say which of those channels does what (red, pan, shutter and so on), so effects such as the Moving Head and Servo effects can drive the fixture and the layout can draw it.
 
-![DMX Model Types](images/manual/image-15.png)
-
 ## Adding a DMX model
 
 Click the **DMX** button in the model bar and pick the kind of fixture:
@@ -132,7 +130,7 @@ Each servo group (on Servo, Servo 3D and Skull models) has:
 | **Pivot Offset X** / **Y** / **Z** | Rotate styles only: where the pivot point is (Z only on 3D models). |
 | **Contoller Min Limit**, **Controller Max Limit**, **Controller Reverse**, **Controller Zero Behavior** (**Hold**, **Min**, **Max**, **Center**, **Stop PWM**), **Controller DataType** (**Scaled**, **Absolute**, **1/2 Absolute**, **2x Absolute**) | Shown only when the model is on a PWM port of a controller that supports PWM; these are sent to the controller to set up the servo output. |
 
-<!-- SCREENSHOT: Moving Head model selected on Layout > Models, Model Properties grid with Color Properties expanded -->
+![A Moving Head (DmxMovingHeadAdv) model selected on Layout › Models, with Color Properties expanded: Color Type ColorWheel, the wheel channel and each wheel colour with its DMX value](images/layout/dmx-moving-head-color-properties.png)
 
 ## In this section
 

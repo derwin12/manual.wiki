@@ -16,8 +16,6 @@ The example above is two arches of 25 nodes each (50 nodes in total), built as o
 
 Tick **Layered Arches** to build a multi-layer arch made of concentric rows of nodes. The grid then swaps **# Arches** / **Nodes Per Arch** / **Gap Between Arches** for **Nodes**, **Layers**, **Hollow %** and **Zig-Zag Layers**, and **Starting Location** gains inside/outside choices.
 
-![](images/manual/image-286.png)
-
 When **Layers** is more than 1, a node count appears for each layer: the first is labelled **Inside**, the last **Outside**, and the ones between **Layer 2**, **Layer 3**, and so on. **Nodes** is updated to the total of the layer counts.
 
 ![Layered Arches ticked, Layers expanded to show a node count per layer](images/layout/arches-layered-properties.png)
