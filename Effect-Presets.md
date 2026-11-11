@@ -8,7 +8,7 @@ Presets save an effect - or a whole block of effects across layers and models - 
 
 Open the **Effect Presets** window by right-clicking the grid and choosing **Effect Presets**, from **View › Windows › Effect Presets**, or with **Ctrl+F10** (Cmd+F10 on macOS). The window can float or be docked into the main window like the other panels, so it can stay open beside the grid.
 
-![The Effect Presets window (no presets saved yet)](images/sequencer/effect-presets-window.png)
+![The Effect Presets window: a "Whole House Effects" group holding a Butterfly preset (1 row, saved Relative, 7150 ms), with its animated preview top right](images/sequencer/effect-presets-window.png)
 
 Presets are listed in a tree under **Effect Presets**, organised in groups. After each preset's name is a summary in brackets: the number of rows (layers) it covers and its length, for example `Red and White Spirals [2, 4000ms]`.
 
