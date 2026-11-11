@@ -53,10 +53,27 @@ At the bottom of the page, choose an enabled service from **Select Service** and
 | **Mapping** | Helps auto-map models in **Import › Import Effects** |
 | **Speech to Text** | **AI Speech 2 Lyrics** on a timing track's right-click menu (in a sequence with audio) turns the vocals into lyrics |
 
+When more than one service is enabled for a feature, you choose between them:
+
+- **Generate Color Palette** has an **AI Service** drop-down above the **Song** / **Free Form** description.
+- For images, xLights asks you to **Choose AI Image Generator** before the **Generate Image** dialog opens.
+
+### The Generate Image Dialog
+
+Type a **Prompt**, set any **Options** the service offers (for example the model and size), and click **Generate**. Before using the image you can change it:
+
+| Button | What it does |
+|---|---|
+| **Resize** | Sets a new **Width** and **Height** in pixels, with a **Scaling Type** of **Normal**, **Bilinear**, **Bicubic**, **Box Average** or **Crop/Border** |
+| **Crop** | Drag a rectangle on the image, then click **Crop** to keep only that part |
+| **Reset** | Goes back to the image as generated |
+
+**Size:** shows the current pixel size, so you can match the image to your matrix or model. **Save** writes the image to a file; when the dialog is opened from the Pictures effect or Sequence Settings the button is **Use Image** and puts the image straight into the effect or sequence.
+
 > [!NOTE]
 > Which features are available depends on the services you have enabled and on your platform. If no service is enabled for a feature, its menu items and buttons are hidden or report that no service is configured.
 
 > [!TIP]
 > The **API Port** on the [Output](Preferences-Output) page is a different thing: it lets AI tools outside xLights (through its MCP server) drive xLights, rather than xLights calling an AI service.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/ServicesPanel.cpp, src-core/ai/ServiceManager.cpp, src-core/ai/chatGPT.cpp, src-core/ai/claude.cpp, src-core/ai/gemini.cpp, src-core/ai/ollama.cpp, src-core/ai/GenericClient.cpp, src-core/ai/AppleIntelligence.cpp, src-core/ai/OpenVINOService.cpp, src-core/ai/aiType.h); originally from manual chapters/chapter-five-menus/file/settings/services.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/ServicesPanel.cpp, src-core/ai/ServiceManager.cpp, src-core/ai/chatGPT.cpp, src-core/ai/claude.cpp, src-core/ai/gemini.cpp, src-core/ai/ollama.cpp, src-core/ai/GenericClient.cpp, src-core/ai/AppleIntelligence.cpp, src-core/ai/OpenVINOService.cpp, src-core/ai/aiType.h, src-ui-wx/ai/AIImageDialog.cpp, src-ui-wx/ai/AIColorPaletteDialog.cpp, src-ui-wx/effectpanels/PicturesPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/services.md -->
