@@ -62,6 +62,14 @@ The report is grouped into sections - **Network Configuration**, **Preference Se
 >
 > **Warnings** mean something is unusual but the show will still run. Check that each warning is intended, or fix its cause, before running the show.
 
+A few of the checks that are easy to miss:
+
+| Check | Reported as |
+|---|---|
+| A single line, arch or other two-point model drawn "backwards", with the green start handle to the right of (or above) the blue end handle | Warning: effects render best with the green square on the left, or on the bottom |
+| A DMX model with a shutter channel whose **Shutter On Value** is 0, so the shutter is never held open and Auto Shutter can't work | Warning |
+| Two models on the same pixel of one LOR unit ID, or a model running past the last unit ID, on an FPP serial port using **LOR Enhanced** (see [LOR Enhanced on FPP](Coming-from-LOR#lor-enhanced-on-fpp)) | Error |
+
 Some checks can be turned off on the **Check Sequence** page of [Preferences](File-Preferences) (for example duplicate universes across controllers, non-contiguous channels on a port, custom model size, transition times). Only turn a check off if you understand what it reports.
 
 To check many sequences at once, run the **BatchCheckSequence** script from **Tools › Run Scripts**; it opens a report for each sequence you pick. See [Lua Scripting](Lua-Scripting).
@@ -235,4 +243,4 @@ Reads the xLights log files to find the show folders you have opened before and 
 - [FPP Connect](FPP-Connect)
 - [Lua Scripting](Lua-Scripting)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/sequencer/MovingHeadSongDialog.cpp, src-core/diagnostics/CheckSequenceReport.cpp, src-ui-wx/setup/MultiControllerUploadDialog.cpp, src-ui-wx/diagnostics/ShowFolderSearchDialog.cpp, src-ui-wx/import_export/VendorMusicDialog.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/tools/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/sequencer/MovingHeadSongDialog.cpp, src-core/diagnostics/CheckSequenceReport.cpp, src-ui-wx/setup/MultiControllerUploadDialog.cpp, src-ui-wx/diagnostics/ShowFolderSearchDialog.cpp, src-ui-wx/import_export/VendorMusicDialog.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-core/diagnostics/SequenceChecker.cpp, src-core/models/DMX/DmxModel.cpp, src-core/controllers/ControllerUploadData.cpp); originally from manual chapters/chapter-five-menus/tools/README.md -->
