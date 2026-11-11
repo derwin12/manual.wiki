@@ -45,9 +45,9 @@ By default there are windows on the left of the sequencer grid (such as Model Pr
 
 If you have a single monitor, close the windows you don't use often. If you have more than one display, drag windows onto the other screen and resize them; for example moving the House Preview and Colors windows away gives the sequencer grid much more room.
 
-The next image shows the common windows kept open and moved to the left, and the less common ones closed.
+The next image shows one such arrangement: Layer Blending, Color and Layer Settings docked along the top, the Effect settings on the left beside the grid, and the Model Preview and House Preview windows closed to give the grid more room.
 
-![](images/manual/2022-08-02-20h45-08.png)
+![A sequencer arrangement with Layer Blending, Color and Layer Settings along the top, Effect settings on the left and the preview windows closed](images/sequencer/perspective-example.png)
 
 You can arrange the windows any way you like. When you are happy, save the arrangement with **View › Perspectives › Save Current** (or **Save As New** to keep it alongside your other perspectives). The perspective that was in use when you last saved the show is the one loaded the next time you open xLights.
 

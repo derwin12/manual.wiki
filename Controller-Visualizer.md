@@ -44,8 +44,6 @@ controller configuration.
 
 Drag a model from the list on the right onto a port on the left. Drag models between ports to move them.
 
-![Dragging a model onto a port (older version of the window)](images/manual/visulalizer.gif)
-
 > [!NOTE]
 > If a model takes the wrong number of ports, change its string count in the Layout tab,
 > or use **Change String Count** below.
@@ -53,8 +51,6 @@ Drag a model from the list on the right onto a port on the left. Drag models bet
 ## Removing Models
 
 Drag a model from its port on the left back to the model list on the right.
-
-![Removing a model (older version of the window)](images/manual/visulalizerremove.gif)
 
 ## Right-Click Menu
 
