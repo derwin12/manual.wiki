@@ -89,7 +89,14 @@ Timing tracks are listed in views too. A timing track you create is added to the
 
 ### Filtering the Sequencer Rows
 
-The search button beside the **View:** drop-down (**Show sequencer prop filter**, default key **Ctrl+F**) shows a **Filter props...** box. Typing in it shows only the matching rows, so you can jump to a prop in a large show. The filter is not saved with the sequence.
+The search button beside the **View:** drop-down (**Show sequencer prop filter**, default key **Ctrl+F**) shows a **Filter props...** box. As you type, only the model rows whose names match stay in the grid (timing tracks are not filtered), so you can find a prop in a large show. The box uses the same matching as the [Layout model filter](Layout-Tab-Layout#filter-the-model-list): words in any order, separators optional, `*` and `?` wildcards, and `/pattern/` for a regular expression.
+
+![The prop filter with Arch typed: only the Arches group and Arch 1 to Arch 4 remain under the timing tracks](images/sequencer/prop-filter.png)
+
+> [!IMPORTANT]
+> Don't press **Enter**: the rows are filtered as you type. **Enter**, **Escape**, the box's clear button, or clicking the search button again all hide the box *and* clear the filter, so every row comes back. Leave the box open while you work on the filtered rows.
+
+The filter is not saved with the sequence.
 
 > [!NOTE]
 > Older sequences could save the filter. Rows hidden that way stay hidden until you show them again in the Display Elements window.
