@@ -91,6 +91,5 @@ See [Model Groups](Model-Groups).
 - [Controllers](Controllers-Tab)
 - [Show Directory](Show-Directory)
 - [Sequencer](Sequencer-Tab)
-- [Arches](Arches)
 
 <!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/README.md -->
