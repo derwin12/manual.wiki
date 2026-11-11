@@ -85,7 +85,7 @@ The pencil and drag selection are turned off when they cannot apply (nothing sel
 
 Double-click a row (or its header) to pick that row's nodes on a grid of the model. **Draw Model** opens the same grid for every row of the submodel at once.
 
-<!-- SCREENSHOT: Select Nodes grid dialog with Select All / Select None / Invert / From Model buttons, Ordered Selection, Zoom + / - -->
+![The Select Nodes grid for the Big Mouth submodel, zoomed out to show the whole singing tree; the submodel's nodes are the shaded cells](images/layout/submodels-select-nodes.png)
 
 | Control | What it does |
 |---|---|
@@ -151,7 +151,7 @@ The **SubBuffer** tab selects an area of the model's render buffer instead of a 
 
 Enter a **Base Name**, a **Type** and a **Count**. The types are *Vertical Slices*, *Horizontal Slices*, *Segments 2 Wide*, *Segments 2 High*, *Segments 3 Wide*, *Segments 3 High* and *Nodes*. For example, *Vertical Slices* creates *Count* equal vertical slices.
 
-<!-- SCREENSHOT: Generate Slices dialog -->
+![The Generate Slices dialog: Base Name, Type and Count](images/layout/submodels-generate-slices.png)
 
 ## Import Menu
 
