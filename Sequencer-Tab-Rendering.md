@@ -88,7 +88,7 @@ Click **Ok** to start. A **Batch Render** window lists each sequence with its st
 
 ### Rendering Without the Window
 
-xLights can render from the command line with no window: `--headless -s <show folder> <sequence.xsq>` renders the sequences to `.fseq` and exits. On Windows, the **TestHeadlessRenderOptions** Lua script (**Tools › Run Scripts**) renders the sequences several times with different GPU and hardware-decode settings and recommends the fastest.
+xLights can render from the command line with no window: `--headless -s <show folder> <sequence.xsq>` renders the sequences to `.fseq` and exits. Add `-q` (`--quiet`) to write the startup notices (show folder, files loaded) to the log instead of showing them in a dialog. On Windows, the **TestHeadlessRenderOptions** Lua script (**Tools › Run Scripts**) renders the sequences several times with different GPU and hardware-decode settings and recommends the fastest.
 
 On the iPad, long-press the render button to see per-model render progress, with the status of each model being rendered.
 

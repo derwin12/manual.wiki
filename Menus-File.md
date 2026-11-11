@@ -48,6 +48,25 @@ If the sequence has an autosave (`.xbkp`) file that is newer than the `.xsq`, xL
 > [!NOTE]
 > `xlights_rgbeffects.xml`, `xlights_networks.xml` and `xlights_keybindings.xml` are show configuration files, not sequences, and xLights refuses to open them as one.
 
+### Models Missing From Your Layout
+
+When a sequence has effects on a model that is not in your layout, xLights opens **Sequence Element Mismatch** for each one ("Model '...' does not exist in your list of models"):
+
+| Choice | What happens |
+|---|---|
+| **Delete this element from the sequence** | The model and its effects are dropped from this sequence |
+| **Map effects to other elements** | Once all the questions are answered, the import mapping window opens so you can map these models' effects onto your own, as in [Import Effects](Menus-Import) |
+| **Rename this element to:** | Pick one of your models; the effects move to it. Tick **Also add alias to model (auto-remap future sequences)** to give your model an `oldname:` alias, so later sequences that use the old name are renamed automatically without asking |
+
+If one of your models has an alias matching the missing name, **Rename** is preselected with that model. If it is an `oldname:` alias, the rename happens without the dialog. See [Aliases](Model-Settings#aliases).
+
+A missing **submodel**, a model still missing after mapping, or a model group that has node or strand effects gets a shorter **Warning** prompt: **Rename the model in the sequence**, **Delete the model in the sequence**, **Map the effects to different models** or **Ignore (Handle Later) - Effects will not render**, with an **Also add alias to selected item** tick when renaming.
+
+If more than 7 models are missing, xLights first suggests importing the sequence instead (**File › Import Effects** into a new sequence). **Yes** goes through the models one by one, and **No** skips the questions and sends them all to the mapping window.
+
+> [!CAUTION]
+> **Cancel** in Sequence Element Mismatch deletes that model and every remaining missing model from the sequence without asking. Don't save if that wasn't what you wanted.
+
 ## Open Recent Sequence
 
 Lists the sequences you opened most recently; pick one to open it.

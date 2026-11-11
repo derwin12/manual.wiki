@@ -45,6 +45,8 @@ Items from the base folder are marked with a link icon, and **Promote to Base Sh
 
 With **Auto Update On Load** ticked, the base folder's controllers, models and objects are merged in each time the show opens, but only if the base folder has changed since the last saved sync, so opening the show doesn't mark it as needing a save for no reason. **Update** merges straight away whether or not anything changed.
 
+If a controller, model or group in this show has the same name as one in the base folder but isn't linked to it, xLights asks whether to take the base folder's version. **Yes to All** / **No to All** answer every remaining clash in that merge, across controllers, models and objects.
+
 ## Organising Show Folders
 
 > [!TIP]
