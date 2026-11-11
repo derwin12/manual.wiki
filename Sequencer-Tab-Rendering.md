@@ -54,10 +54,15 @@ Rendering can be cancelled with the **CANCEL_RENDER** key binding (Escape by def
 
 The render engine spreads work across all CPU cores, renders several frames of a row at once where the effects allow it, and prepares renders off the user interface thread, so starting a render on a big sequence does not freeze the window.
 
-Many effects, blurs, Roto-Zoom, transitions and layer blending can also run on the GPU: Metal on macOS, Vulkan on Windows and Linux. Turn this on with **Preferences › Other › GPU Rendering**. GPU output can differ from the CPU by tiny rounding amounts.
+Many effects, blurs, Roto-Zoom, transitions and layer blending can also run on the GPU: Metal on macOS, Vulkan on Windows and Linux. This is on by default and can be turned off with **Preferences › Other › GPU Rendering** (the option is hidden if no usable GPU is found). GPU output can differ from the CPU by tiny rounding amounts.
+
+When memory use gets close to the limit at which the operating system would close xLights, the render engine renders fewer frames at once instead of running out of memory.
 
 > [!NOTE]
-> Some effects have been reworked to render faster and look better, and new effects now default to the new method: Fire, Pinwheel and Twinkle have a **New Render Method** / **Old Render Method** choice. Existing sequences are switched to the old method when opened, so they look the same. The Liquid effect is now frame-rate independent, and Sparkles are placed the same way however a frame is re-rendered (the pattern differs slightly from older versions at the same density).
+> Some effects have been reworked to render faster and look better, and new effects now default to the new method: Fire, Pinwheel and Twinkle have a **New Render Method** / **Old Render Method** choice. Existing sequences are switched to the old method when opened, so they look the same. The Liquid effect is now frame-rate independent, and Sparkles are placed the same way however a frame is re-rendered (the pattern differs slightly from older versions at the same density). The Faces effect's automatic eye blink is now worked out frame by frame, so blink timing can differ slightly from renders made with older versions.
+
+> [!NOTE]
+> Text and Shape effects now draw text with DirectWrite on Windows and FreeType on Linux. If a Text effect uses a font that is not installed on the machine, the substitute font picked may differ from older versions. Install the font to get the same look everywhere.
 
 > [!TIP]
 > Video-heavy sequences render best when their media is in a format every platform decodes well. Use **Check Media...** in the Media Manager to find audio and video files that will not render in upcoming xLights versions, and re-wrap AVI videos as MOV or MP4. On Windows hardware video decoding is on by default.
@@ -77,7 +82,7 @@ Many effects, blurs, Roto-Zoom, transitions and layer blending can also run on t
 
 Click **Ok** to start. A **Batch Render** window lists each sequence with its status (*Waiting*, *Rendering...*, *Rendered*, *Failed*) and time, the overall progress and an estimate of the time left. **Stop** abandons the sequence being rendered (its `.fseq` is not saved), **Copy Results** copies the list to the clipboard, and **Close** closes the window when done. The total time is also written to the log.
 
-<!-- SCREENSHOT: images/sequencer/batch-render-progress.png — the Batch Render progress window part way through a batch of four sequences: one Rendered with a time, one Rendering..., two Waiting, with the progress line showing time left -->
+![Batch Render progress window](images/menus/batch-render-progress.png)
 
 **Bell on render completion or error** in **Preferences › Effects Grid** rings when a render or batch render finishes or fails.
 
@@ -85,4 +90,18 @@ Click **Ok** to start. A **Batch Render** window lists each sequence with its st
 
 xLights can render from the command line with no window: `--headless -s <show folder> <sequence.xsq>` renders the sequences to `.fseq` and exits. On Windows, the **TestHeadlessRenderOptions** Lua script (**Tools › Run Scripts**) renders the sequences several times with different GPU and hardware-decode settings and recommends the fastest.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/rendering.md -->
+On the iPad, long-press the render button to see per-model render progress, with the status of each model being rendered.
+
+### Troubleshooting a Render
+
+If a render or a cancel does not finish, the log names the models still outstanding, the frame each one reached and what it is waiting on. Attach the log when you ask for help ([Tools › Package Log Files](Menus-Tools#package-log-files)).
+
+These environment variables, set before starting xLights, write extra details to the console for diagnosing slow or memory-hungry renders:
+
+| Variable | What it does |
+|---|---|
+| `XL_RENDER_PROFILE=1` | At the end of each render, lists the time spent per model and effect: render, blend, output and waiting on the GPU or on other rows |
+| `XL_RENDER_MEM=1` | Reports what a render is spending memory on, and when the engine cuts back the frames it renders at once to save memory |
+| `XL_NO_NATIVE_SHADER=1` | macOS and iPad: render the Shader effect through the older OpenGL path instead of natively on Metal |
+
+<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-core/render/RenderEngine.cpp, src-core/effects/SPIRVShaderEffect.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/rendering.md -->
