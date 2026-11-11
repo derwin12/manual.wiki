@@ -91,7 +91,7 @@ Select the lyric track (and, for clarity, untick the others). There are several 
 - **Tools › Download Sequences/Lyrics** has links to ready-made lyric tracks from the Singing Faces Project (membership required; see [Tools](Menus-Tools#download-sequenceslyrics)).
 - **Import Timing Track** with an `.xtiming` file that someone else exported brings in phrases, words and phonemes in one go.
 
-<!-- SCREENSHOT: images/sequencer/import-lyrics-dialog.png — the "Type or Paste Lyrics" dialog with four lines of lyrics pasted, Start Time (sec) and End Time (sec) filled in, and the "Caution: All timings/labels on this track will be replaced." message visible -->
+![The Type or Paste Lyrics dialog with four lines typed, Start Time 12.5 and End Time 24.0](images/sequencer/import-lyrics-dialog.png)
 
 #### Timing Phrases by Hand
 

@@ -6,7 +6,7 @@ Song Structure Regions divide the timeline into named, colored sections, such as
 
 Each region is drawn as a colored band on the timeline ruler with its name in the lower part of the band, and as a faint tint down through the effects grid. A vertical line with a small diamond handle marks each boundary between regions.
 
-<!-- SCREENSHOT: images/sequencer/song-structure-regions.png — the sequencer timeline and top of the effects grid for a song split into Intro / Verse / Chorus / Verse / Chorus / Outro regions, each band a different color with its name, boundary lines with diamond handles, and the faint region tints visible behind the effects -->
+![Song structure regions made from a Sections timing track: coloured bands on the ruler with the region names, and the matching tint in the grid](images/sequencer/song-structure-regions.png)
 
 ## Creating Regions
 
@@ -34,7 +34,7 @@ If you have a timing track whose marks cover the sections of the song (for examp
 
 Right-click inside a region on the ruler and choose **Edit Region "*name*"...**. In the **Edit Region** dialog, type a **Region Name:** and click a **Color:** swatch. The color is used for the band and the tint in the grid.
 
-<!-- SCREENSHOT: images/sequencer/edit-region-dialog.png — the Edit Region dialog with "Chorus" typed in Region Name and one of the color swatches selected -->
+![The Edit Region dialog with Chorus typed in Region Name and the orange swatch selected](images/sequencer/edit-region-dialog.png)
 
 ## Region Menu
 

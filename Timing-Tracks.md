@@ -124,7 +124,7 @@ There are three ways to break marks into smaller ones:
 
 Right-click a timing track and choose **Search for Lyrics Online...** to look up lyrics on LRCLIB. The **Search** box is filled in from the song title and artist in the sequence's [meta data](Sequence-Settings#metadata). Results show **Track**, **Artist**, **Album**, **Duration** and whether they are **Synced**, with a **Preview** of the lyrics.
 
-<!-- SCREENSHOT: images/sequencer/search-lyrics-online.png — the "Search for Lyrics Online" dialog after searching for a well-known song, results list showing Track/Artist/Album/Duration/Synced columns and one synced result selected with its lyrics in the Preview box -->
+![Search for Lyrics Online with results for Jingle Bells and a synced result selected, its timed lyrics in the Preview box](images/sequencer/search-lyrics-online.png)
 
 When you click **OK**, everything on the track is replaced. Synced lyrics become one phrase per line at the times in the lyric file; plain lyrics are spread evenly across the song. You can then break the phrases down into words and phonemes for [Singing Faces](Singing-Faces).
 
@@ -146,7 +146,7 @@ Right-click a timing track and choose **Import Timing Track**, or use **Import**
 
 The new track becomes the active timing track.
 
-<!-- SCREENSHOT: images/sequencer/import-timing-select.png — the "Import Timing Tracks" multi-choice dialog ("Select timing tracks to import") shown after picking another .xsq file in the Choose Timing file(s) window, with two of its timing tracks ticked -->
+![The Import Timing Tracks dialog listing the timing tracks of another sequence, with Beats and Bars ticked](images/sequencer/import-timing-select.png)
 
 > [!NOTE]
 > If a LOR timing grid does not come in, open the LOR file in an XML editor and check that the `<timingGrids>` section has a `<timingGrid>` entry with the attribute `type="freeform"`.
@@ -160,7 +160,7 @@ Right-click a timing track and choose **Export Timing Track**.
 - Save as **Timing files (\*.xtiming)** to use the timing in another xLights sequence. A dialog lets you tick several timing tracks to save in one file.
 - **Papagayo files (\*.pgo)** is offered when the track has phrases, words and phonemes, so lyric tracks can be used in other sequencers such as LOR.
 
-<!-- SCREENSHOT: images/sequencer/export-timing-select.png — the select-timings dialog shown after choosing Export Timing Track and an .xtiming file name, with the right-clicked track ticked and a second track ticked as well -->
+![The Select Timings dialog after Export Timing Track on Beats, with Beats and Bars ticked](images/sequencer/export-timing-select.png)
 
 ## Import Notes
 
@@ -173,11 +173,11 @@ Right-click a timing track and choose **Import Notes**, then set:
 | **Timing Name** | Name of the track to create (default *Notes*) |
 | **Notes Source** | **Audacity Timing File**, **Music XML File**, **MIDI File** or **Polyphonic Transcription** |
 | **File** | The file to read. A polyphonic transcription file has three numbers per line: start time and end time in seconds, and the MIDI note number |
-| **Track** | For MIDI and Music XML, which track to import, or **All** |
+| **Track** | For MIDI and Music XML, which track to import, or **All**. MIDI tracks are listed by number |
 | **Start Time Adjust (s)** | Shifts the notes earlier or later |
 | **Speed Adjust %** | Stretches or squeezes the notes in time |
 
-<!-- SCREENSHOT: images/sequencer/import-notes-dialog.png — the Import Notes dialog with Notes Source set to MIDI File, a .mid file chosen and the Track drop-down showing All plus the file's tracks -->
+![The Import Notes dialog with Notes Source MIDI File, a .mid file chosen and the Track list showing All, 2 and 3](images/sequencer/import-notes-dialog.png)
 
 Click **Ok** to create the track. You can edit its marks like any other timing track, then pick it as the notes source in the Piano effect.
 

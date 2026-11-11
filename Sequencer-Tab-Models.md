@@ -94,7 +94,7 @@ In the **Export Sequence** dialog, under **Select export format:**, choose:
 
 Click **Next** and choose where to save the file. Progress is shown in the status bar.
 
-<!-- SCREENSHOT: images/sequencer/export-model-dialog.png — the Export Sequence dialog opened from Model > Render and Export on a matrix model, with the "Select export format:" list showing and "FPP Sub sequence. *.eseq" selected -->
+![The Export Sequence dialog from Model > Render and Export, with FPP Sub sequence. *.eseq selected](images/sequencer/export-model-dialog.png)
 
 An `.eseq` file is an FSEQ file holding only the model's channels, starting at channel 1. You set the real start channel when you run the effect on FPP, or in an FPP command or playlist.
 

@@ -19,7 +19,7 @@ On macOS, **Ctrl** in the tables below means the **Cmd** key.
 - **Help › Key Bindings** lists every key binding that currently has a key, grouped into those that work everywhere, on the Layout tab, and on the Sequencer tab.
 - **File › Key bindings** opens the **Edit Keybindings** dialog, where you can change them (see [File menu](Menus-File#key-bindings)).
 
-<!-- SCREENSHOT: images/sequencer/edit-keybindings-dialog.png — the Edit Keybindings dialog with Scope set to Sequencer, the list showing Type/Key/Control/Alt/Shift columns with the effect bindings (On, Morph, Curtain...) visible, one row selected and its properties shown in the property grid -->
+![The Edit Keybindings dialog, Scope Sequencer, with the Morph effect binding (m) selected and its properties on the right](images/sequencer/edit-keybindings-dialog.png)
 
 In the **Edit Keybindings** dialog:
 
