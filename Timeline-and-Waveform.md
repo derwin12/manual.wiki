@@ -77,7 +77,7 @@ Inside the peaks, a lighter band shows the average (RMS) energy of the audio. On
 
 ### Timeline Tags
 
-![Red Boxes Highlight Timeline Tags](images/manual/image-779.png)
+![Timeline tags 1, 2 and 3 (red boxes)](images/sequencer/timeline-tags.png)
 
 Timeline tags are bookmarks on the timeline, numbered 0 to 9. Press **Ctrl+0** to **Ctrl+9** to scroll to a tag. To add one, right-click the timeline at the place you want and choose a number. Numbers with a check mark are already placed; choosing one again moves it.
 

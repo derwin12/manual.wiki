@@ -4,7 +4,7 @@
 
 ## Layers
 
-![](images/manual/image-1122.png)
+![A model group with six layers of effects](images/sequencer/layers-six-layers.png)
 
 Layering effects lets you create looks that a single effect cannot. Each model can have many layers of effects, and each layer is blended with the layers below it, giving thousands of combinations within a single timing cell.
 
@@ -41,7 +41,7 @@ Layers can also be added to strands, nodes and submodels. A Poly Line model, for
 
 Right-click the model's row heading and choose **Toggle Strands** (or Shift+double-click the heading) to show its strands, then right-click a strand's name and choose **Insert Layer Above** or **Insert Layer Below**.
 
-![](images/manual/image-468.png)
+![Right-click a strand (here Strand 1 of a Mega Tree) to insert layers on it](images/sequencer/layers-strand-menu.png)
 
 Strand, node and submodel effects are drawn on top of the model-level effects.
 

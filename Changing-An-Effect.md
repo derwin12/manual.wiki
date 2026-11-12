@@ -63,18 +63,21 @@ Select several effects, then hold **Shift** and click the effect to use as the r
 
 You can also pick a timing mark as the reference.
 
-![](images/manual/base64e74cce99ecc03fae.png)![](images/manual/base6432f828dde02ca5ab.png)![](images/manual/base647f4ebbc1b3541d5c.png)
+![The Alignment submenu for three selected effects](images/sequencer/effects-alignment-menu.png)
+
+![After Align Start Times: all three start with the reference effect on Arch 4](images/sequencer/effects-aligned-start.png)
 
 ### Copy, Paste and Delete
 
 Select an effect (or a range of cells) and use **Ctrl+C** / **Ctrl+V**, **Ctrl+X** to cut, or **Delete**. These are also on the right-click menu and the **Edit** menu. You can paste the same copy in as many places as you like.
 
-There are two paste modes, chosen on the Paste toolbar:
+There are two paste modes, chosen on the Paste toolbar (clipboard with a clock = **Paste By Time**, clipboard with a grid = **Paste By Cell**):
+
+![The Paste toolbar, with Paste By Time selected](images/sequencer/paste-toolbar.png)
 
 - **Paste By Time** (the usual mode) - effects keep their original durations. No timing track is needed.
 - **Paste By Cell** - uses the active timing track. Effects are fitted to the target cells in the same proportion as the source: a full source cell fills the target cell, a half-filled source cell fills half the target.
 
-![](images/manual/base64869573ca9ad587f1.png) ![](images/manual/base6422de96d6060fb905.png)
 
 When the copy spans several layers, **Paste As** in **Preferences › Effects Grid** decides how it lands: *Relative* pastes at the selected position, *Layers* keeps the copied layer structure and inserts the layers it needs. The **ALTERNATE_PASTE** key binding pastes using the other mode.
 
@@ -89,7 +92,7 @@ When the copy spans several layers, **Paste As** in **Preferences › Effects Gr
 
 Drag across the grid to select a range of effects. **Ctrl**+click adds or removes single effects. Selected effects are highlighted.
 
-![](images/manual/base64fac2f5c2fd584b23.png)
+![Three effects selected with Ctrl+click](images/sequencer/effects-multi-select.png)
 
 The **Select Effects** window (**View › Windows › Select Effect**) finds effects by type, render style, model, time and colour.
 
@@ -131,7 +134,7 @@ Right-click in the grid on a model row:
 
 Select an area of the grid, right-click and choose **Create Random Effects**, or press **Shift+R**. Random effects (with random colours and settings) are created in the area, one between each pair of timing marks; with no active timing track a default length is used. Which effects can be chosen is set on **Preferences › Random Effects**.
 
-![](images/manual/random.gif)
+![Top: an area selected with the Bars timing track active. Bottom: after Create Random Effects, one effect per bar on each row](images/sequencer/create-random-effects.png)
 
 ### Effect Symbols
 
