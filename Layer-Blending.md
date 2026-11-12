@@ -67,7 +67,7 @@ These images show some of the modes:
 
 This is not the Morph effect: it is a blending option that works with any two effects.
 
-![](images/manual/image-553.png)
+![The Morph checkbox on the Layer Blending panel](images/sequencer/layer-blending-morph.png)
 
 With **Morph** ticked, Effect 1 gradually turns into Effect 2 over the length of the effect. At the start you see only Effect 1 and at the end only Effect 2; somewhere around the middle one morphs into the other.
 
@@ -75,7 +75,7 @@ With **Morph** ticked, Effect 1 gradually turns into Effect 2 over the length of
 
 The slider sets how much of each effect is in the combined result. Use it to add just a hint (or more) of one effect to another. Its padlock stops **Create Random Effects** from changing it.
 
-![](images/manual/image-1150.png)
+![The Morph slider](images/sequencer/layer-blending-morph-slider.png)
 
 ## Transitions
 
@@ -131,7 +131,7 @@ An effect with an in transition shows a green bar on the grid, and one with an o
 
 ## Canvas
 
-![](images/manual/image-411.png)
+![Canvas ticked, which enables the Layers... button](images/sequencer/layer-blending-canvas.png)
 
 Normally each layer is drawn on its own blank buffer. With **Canvas** ticked, the effect draws on top of the layers below instead of on a blank buffer, so it can work with what they produced. Effects such as Warp and Kaleidoscope use this to change the layers beneath them.
 

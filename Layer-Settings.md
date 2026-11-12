@@ -26,11 +26,11 @@ It has a **Reset panel when changing effects** checkbox at the top (ticked by de
 
 Every model has a *Default* buffer, which you can see in the model's node layout on the Layout tab. For arches, for example, the default buffer treats each arch as one line and stacks the arches on top of each other; for a star it is a square grid, so effects chase across the face of the star.
 
-![Arch Model Render Styles](images/manual/image-953.png)
+![Render Style choices for an Arch model](images/sequencer/render-style-arch.png)
 
 The styles offered depend on the type of model.
 
-![](images/manual/image-235.png)
+![Render Style choices for a model group](images/sequencer/render-style-group.png)
 
 **Models** offer:
 
@@ -69,9 +69,9 @@ Some models add their own: Stars have *Layer Star*, Poly Lines have *Line Segmen
 
 ### Transformation
 
-Rotates the effect 90 degrees either way or 180 degrees, or flips it horizontally or vertically.
+Rotates the effect 90 degrees either way or 180 degrees, flips it horizontally or vertically, or rotates it 90 degrees either way and flips it horizontally (**Rotate CC 90 Flip Horizontal**, **Rotate CW 90 Flip Horizontal**).
 
-![](images/manual/image-461.png)
+![The Transformation choices](images/sequencer/layer-settings-transformation.png)
 
 > [!NOTE]
 > Some effects have their own settings to do similar things, but this is the standard way to flip or rotate an effect.
@@ -80,7 +80,7 @@ Rotates the effect 90 degrees either way or 180 degrees, or flips it horizontall
 
 Blur makes the colours less distinct, so edges between colours fade into each other. Increase it with the slider, or use a value curve.
 
-![](images/manual/image-1050.png)
+![The Blur slider](images/sequencer/layer-settings-blur.png)
 
 ### Sub-Buffer
 
@@ -108,7 +108,7 @@ For example, drop a Fire effect on a whole-house group and pull the box in to th
 
 With **Persistent** ticked, the buffer is not cleared before each frame, so each frame is drawn on top of the last until overwritten. Drop a Balls or Fan effect on a model, set the blend mode to *Effect 1* and toggle Persistent to see the difference. A Chase looks very different too.
 
-![](images/manual/image-558.png)
+![The Persistent checkbox](images/sequencer/layer-settings-persistent.png)
 
 The name comes from high-persistence oscilloscopes, where each trace stays on top of the earlier ones.
 
