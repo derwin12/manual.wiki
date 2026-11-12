@@ -27,7 +27,7 @@ Click **Save** to save the layout.
 
 3D objects are added with the **Add Object** button at the end of the model buttons. It is only enabled in 3D mode (tick **3D** at the bottom of the preview) on the *Default* preview. The objects are listed on the **3D Objects** page of the left panel, which is only shown in 3D mode.
 
-<!-- SCREENSHOT: Add Object button menu open, showing Image, Gridlines, Terrain, Mesh and Ruler -->
+![The Add Object menu](images/layout/add-object-menu.png)
 
 | Object | Use |
 |---|---|
@@ -67,7 +67,7 @@ Grids help line up models. They can be moved and rotated like any object.
 | **Point To Front** | Draw an arrow in the middle of the grid pointing to the front |
 | **Grid Spacing** | Read-only. The line spacing in real-world units, when the layout has a ruler |
 
-<!-- SCREENSHOT: a Gridlines object selected in the 3D preview with its properties -->
+![A Gridlines object selected in 3D mode, with its properties](images/layout/gridlines-object-3d.png)
 
 ### Image
 

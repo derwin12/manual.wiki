@@ -64,6 +64,6 @@ Click **Zones** to open the **Position Zones** editor. **Add Zone** and **Delete
 
 Zones are applied when the sequence is rendered. They can be switched off with **Enable Position Zones** under **Moving Head Adv - Position Zones** in [Preferences > Other](Preferences-Other), which also has **Show Zone Indicator in Preview**.
 
-<!-- SCREENSHOT: Position Zones editor with two zones defined -->
+![The Position Zones editor with two zones](images/layout/position-zones-editor.png)
 
 <!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/DmxMovingHeadAdvPropertyAdapter.cpp, src-ui-wx/modelproperties/helpers/DmxComponentPropertyHelpers.cpp, src-ui-wx/modelproperties/adapters/PositionZoneDialog.cpp, src-core/models/DMX/DmxMovingHeadAdv.cpp, src-core/render/RenderEngine.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp); originally from manual chapters/chapter-four-tabs/models/dmx-model/dmx-moving-head-advance.md -->

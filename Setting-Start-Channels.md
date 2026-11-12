@@ -22,7 +22,7 @@ The **Controllers** page of the Layout tab and the [Visualizer](Controller-Visua
 1. Set **Controller** to *Use Start Channel*.
 2. Click in the **Start Channel** cell, then click the **...** button to open the **Start Channel** dialog.
 
-<!-- SCREENSHOT: Start Channel dialog with the Offset From options (None (Absolute), Universe Number, End of Model, Start of Model, Controller) -->
+![The Start Channel dialog](images/layout/start-channel-dialog.png)
 
 **Start Channel** is the channel number, counted from the place chosen under **Offset From**.
 

@@ -16,7 +16,7 @@ Use **Import Custom** to add a model from an `.xmodel` file (for example one mad
 2. Click on the preview and drag out a box, then release. This marks where the model goes.
 3. Choose the `.xmodel` file.
 
-<!-- SCREENSHOT: a model just imported with Import Custom, selected in the preview -->
+![A Tree model just imported with Import Custom, selected in the preview](images/layout/import-custom-result.png)
 
 The imported model is the same model type it was exported as. If the `.xmodel` file contains a Custom model, the imported model is also a Custom model.
 
