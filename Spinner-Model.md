@@ -16,7 +16,7 @@ Each option comes in a clockwise and a counter-clockwise version, which sets the
 
 Tick **Zig-Zag Start** if the wiring changes direction from arm to arm: in on one arm, out on the next, and so on.
 
-<!-- SCREENSHOT: Spinner model selected on Layout > Models, Model Properties grid -->
+![Properties of a Spinner model](images/layout/model-properties-spinner.png)
 
 ## Settings
 

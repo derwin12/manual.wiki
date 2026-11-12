@@ -19,7 +19,7 @@ The new preview is created and selected. It starts with the same background imag
 
 With nothing selected, the **Background Properties** pane lets you choose a different **Background Image** for this preview and set its **Fill**, **Brightness** and **Transparency**. **Width** and **Height** are not shown for your own previews; they use the size of the Default layout. Click **Save** to save. See [Objects › 2D Background Image](Layout-Tab-Objects#2d-background-image).
 
-<!-- SCREENSHOT: a user-created preview selected, showing its Background Properties -->
+![A user-created preview with its Background Properties](images/layout/user-preview-background.png)
 
 Models and groups you create while this preview is selected are added to it. To move existing models to it, change their **Preview** setting (see [Model Settings › Preview](Model-Settings#preview)), or select several models and use **Bulk Edit** › **Preview**. For several groups, use **Bulk Edit Preview** on the Groups list right-click menu.
 
@@ -27,7 +27,7 @@ Models and groups you create while this preview is selected are added to it. To 
 
 Right-click the preview and choose **Rename this Preview** or **Delete this Preview**. These only appear for previews you created.
 
-<!-- SCREENSHOT: preview right-click menu on a user preview, showing Delete this Preview and Rename this Preview -->
+![Right-click menu of a user-created preview](images/layout/user-preview-right-click.png)
 
 When a preview is deleted (after you confirm), all models assigned to it become *Unassigned* and need to be assigned to another preview. The Layout tab switches back to *Default*.
 

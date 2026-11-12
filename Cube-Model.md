@@ -72,6 +72,6 @@ Each layer's wiring starts in the same corner, bottom left in this example.
 
 Right-click a Cube on the layout and choose **Wiring View** to see the node order. For Cube models the **3D (drag to rotate)** box is ticked by default, which places each node at its real depth; drag to turn the cube. The **Text Size** slider changes the size of the node numbers.
 
-<!-- SCREENSHOT: Wiring View of a Cube model in 3D (drag to rotate) mode -->
+![Wiring View of a 5x5x5 Cube in 3D mode](images/layout/cube-wiring-view-3d.png)
 
 <!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/CubePropertyAdapter.cpp, src-core/models/CubeModel.cpp, src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/models/cube-model.md -->

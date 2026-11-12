@@ -6,7 +6,7 @@ The Circle model draws one or more concentric rings of nodes. Use it for pixel r
 
 ![](images/manual/base64ce80058f227636b5.png)
 
-<!-- SCREENSHOT: Circle model selected on Layout > Models, Model Properties grid with Layers expanded -->
+![Properties of a Circle model, with Layers expanded](images/layout/model-properties-circle.png)
 
 ## Layers
 

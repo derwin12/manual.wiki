@@ -8,7 +8,7 @@ A new Channel Block is created with 16 channels.
 
 ![](images/manual/image-293.png)
 
-<!-- SCREENSHOT: Channel Block model selected on Layout > Models, Model Properties grid with Indiv Colors expanded -->
+![Properties of a Channel Block model, with Indiv Colors expanded](images/layout/model-properties-channel-block.png)
 
 ## Settings
 

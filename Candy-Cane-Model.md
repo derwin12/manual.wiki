@@ -10,7 +10,7 @@ It is a three-point model: the green handle marks the start, the blue handle the
 
 In this example the model has three canes of 18 nodes each. With RGB pixels that is 54 nodes, or 162 channels.
 
-<!-- SCREENSHOT: Candy Cane model selected on Layout > Models, Model Properties grid -->
+![Properties of a Candy Cane model](images/layout/model-properties-candy-cane.png)
 
 ## Settings
 

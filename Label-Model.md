@@ -4,7 +4,7 @@
 
 The Label model is a line of text placed on the layout. It is not meant to drive lights: use it to annotate your layout, mark areas of the display, or put readable names next to other models. The text is drawn centred in the model's box. A new Label shows the text "Label" in white at font size 14.
 
-<!-- SCREENSHOT: Label model on the layout next to other props, with its Model Properties grid -->
+![A Label model on the layout with its properties](images/layout/label-model-layout.png)
 
 ## Settings
 

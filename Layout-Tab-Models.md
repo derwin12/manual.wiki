@@ -35,7 +35,7 @@ Depending on the type of model, it has four, three or two handles.
 
 In this image the candy canes have three handles. The bottom left (green) marks the start of the model, the bottom right (blue) marks the end, and the top center is used to rotate the model.
 
-<!-- SCREENSHOT: a Candy Canes model just drawn in the 2D preview, showing the green start handle, blue end handle and the rotate handle -->
+![Candy Canes with start, end and rotate handles](images/layout/candy-canes-handles.png)
 
 If you cannot find a model after creating it, click its name in the Models list and it is highlighted in the preview.
 
