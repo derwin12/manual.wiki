@@ -63,11 +63,11 @@ Click a row header (*Top*, *Line 2*... *Bottom*) to highlight only that row's no
 
 The Node Ranges grid is the submodel's render buffer. A grid five rows high with five nodes per row creates a 5x5 render buffer.
 
-![](images/manual/5by5.png)
+![A 5x5 submodel on a 10x10 matrix: five rows of five nodes](images/layout/submodel-5x5-block.png)
 
 Empty entries (commas with nothing between them) create empty spaces in the render buffer. The example below creates a 5x5 outline with a 3x3 "hole" in the middle.
 
-![](images/manual/image-1073.png)
+![A 5x5 outline: empty entries leave a 3x3 hole](images/layout/submodel-5x5-outline.png)
 
 ### Selecting Nodes in the Preview
 

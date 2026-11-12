@@ -61,13 +61,13 @@ The following image is an example of a singing face custom model: a singing tree
 
 Pick an image with **Background Image** in the property grid, or with **Browse** in the editor. The editor shows it behind the grid so you can type the node numbers where the pixels sit.
 
-![](images/manual/base64951e11698c0fd82c.png)
+![The Custom Model editor with a picture of a candy cane as the Background Image](images/layout/custom-model-background-image.png)
 
 The slider under **Background Image** dims the picture so the numbers stay readable, and the magnifier button next to it turns the picture on and off. The arrow buttons beside **Image offset (cells):** nudge the picture by whole cells, and the reset button sets the offset back to zero.
 
 With **Auto Numbering** **Active**, clicking a cell fills it with the number in the **Channel** box. With **Auto Increment** also ticked, the number goes up by one after each click, which suits strings of pixels. You can change the **Channel** number at any time, for example to redo a cell you clicked by mistake.
 
-![](images/manual/base64fcf3694f3580730e.png)
+![Auto Numbering: cells clicked along the cane are numbered 1 to 19](images/layout/custom-model-auto-numbering.png)
 
 > [!TIP]
 > Run **Check Sequence** to find custom models with skipped node numbers.
