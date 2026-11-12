@@ -49,7 +49,7 @@ When a two-point model (such as a Single Line) is level, a red line is drawn bet
 
 When it is exactly vertical, the line is drawn in the handle color.
 
-![](images/manual/base64b3248eca57169d9b.png)
+![A vertical Single Line drawn in the handle color](images/layout/single-line-vertical.png)
 
 In this image the Single Line model has two handles. The left one (green) marks the start of the model, the right one (blue) marks the end. The red line shows it is level.
 

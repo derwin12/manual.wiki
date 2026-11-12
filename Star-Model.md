@@ -2,7 +2,7 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **Star Model**
 
-![](images/manual/base64c02c6a42b803fac0.png)
+![A new Star model: 5 points, 50 nodes](images/layout/star-default.png)
 
 The Star model draws a star outline with any number of points, optionally as several nested stars (layers). A new Star is one string of 50 nodes with 5 points, starting at **Bottom Ctr-CW**.
 

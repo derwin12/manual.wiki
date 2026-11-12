@@ -41,16 +41,16 @@ Right-click a poly line on the layout for these options:
 * **Define Curve** / **Remove Curve**: turn the selected segment into a curve, or back into a straight line.
 * **Swap Start/End**: reverse the whole model so it runs the other way without redrawing it.
 
-![](images/manual/base64a95e00358de6da6f.png)
+![Right-click menu of a selected (red) segment](images/layout/polyline-segment-menu.png)
 
 ### Curved segments
 
 Right-click a segment so it turns red, then choose **Define Curve**. Grab one end of the segment and drag in the direction you want the line to bend, then do the same at the other end. Pink dots mark the end of the curve you are working on.
 
-![](images/manual/base64cabb591cf7fac6c4.png)![](images/manual/base641365dd0fa3d7ef9f.png)![](images/manual/base64788744baf977a3ce.png)![](images/manual/base64f6c2eae759c90478.png)![](images/manual/base646442f5e135df919f.png)
+![A segment right after Define Curve](images/layout/polyline-define-curve.png)
 
 Click the curved line to show two straight red control bars, one from each end. Drag the end of a bar to stretch or move the curve.
 
-![](images/manual/base64b6e434f60c9acaa8.png)![](images/manual/base64872efc1279912f11.png)![](images/manual/base64f697d72a1a59db56.png)
+![A bent curve with its red control bar](images/layout/polyline-curve-control-bar.png)
 
 <!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/PolyLinePropertyAdapter.cpp, src-core/models/PolyLineModel.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/polyline-model.md -->
