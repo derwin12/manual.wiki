@@ -68,20 +68,20 @@ A colour curve lets a colour change during an effect instead of staying the same
 
 Right-click a palette button to open the **Color Curve** dialog.
 
-![](images/manual/base64eacafafa4c161559.png)
+![The Color Curve dialog](images/sequencer/color-curve-dialog.png)
 
 - Click in the curve to add a point, double-click a point to choose its colour, and drag points to move where the colour changes.
 - **Blend Mode** is *None* (sharp change), *Gradient* or *Random*.
 - **Flip Colours** reverses the curve.
 - **Export** saves the curve as an `.xcc` file; **Load** reads one back. Saved curves are shown below the blend mode; click one to use it.
 
-![](images/manual/base64e91d72d6a28f41d0.png)
+![A rainbow color curve picked from the saved curves](images/sequencer/color-curve-points.png)
 
 For example, drop a Bars effect, right-click the first colour, set the first point to white and add a point at the far end set to blue: the colour starts white and turns blue over the effect.
 
 The palette colour must be ticked for the curve to be used.
 
-![](images/manual/base64ad69768227d7616f.png)
+![A palette button with a color curve, ticked so it is used](images/sequencer/color-curve-ticked.png)
 
 ### Types of Color Curves
 
@@ -94,7 +94,7 @@ The small button under a colour-curve palette button sets how the curve is appli
 | Radial In, Radial Out | The colour changes from the centre outwards or inwards |
 | Clockwise, Counter-Clockwise | The colour changes around the centre |
 
-![](images/manual/image-726.png)
+![The direction icon under a color-curve palette button (here: Time)](images/sequencer/color-curve-direction-icon.png)
 
 Colour curves work with most effects but not all - for example DMX, Faces, Fire, Glediator, Pictures, State and Video ignore them.
 
