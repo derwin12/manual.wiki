@@ -24,7 +24,7 @@ The **Colors** page sets the colours xLights uses to draw the sequencer and the 
 | **RowHeader Text** | Row heading text |
 | **Row Header Selected** | The selected row's heading |
 | **Dashed Select** | The selection rectangle you drag with the mouse |
-| **Gridlines** | Lines between rows and columns |
+| **Gridlines** | Lines between rows and columns. Also the colour of the Layout tab's **2D Grid** (see [Objects](Layout-Tab-Objects#2d-background-image)) |
 | **Labels** | Timing mark label background |
 | **Label Outline** | Timing mark label outline |
 | **Phrases** | Singing face phrase background |

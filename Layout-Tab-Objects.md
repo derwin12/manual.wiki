@@ -16,10 +16,12 @@ The background of the layout (a photo of your house and yard, for example) is se
 | **Brightness** | Brightness of the image (0 to 100) |
 | **Transparency** | How see-through the image is (0 to 100) |
 | **2D Bounding Box** | Draw a green outline around the 2D layout canvas (see below) |
-| **2D Grid** / **2D Grid Spacing** | Show a grid in 2D, and its spacing (5 to 200) |
+| **2D Grid** / **2D Grid Spacing** | Show a grid in 2D, and its spacing (5 to 200). See below |
 | **X0 Is Center** | Put X = 0 in the middle of the layout instead of at the left |
 
 The **2D Bounding Box** is a translucent green rectangle the size of the layout canvas (**Width** × **Height**). It starts at X = 0, or is centred on X = 0 when **X0 Is Center** is ticked. Use it to see where the edges of the 2D scene are, for example when lining models up with the background image. It is only a guide: it is drawn only in the Layout tab preview (not the House Preview), and models outside it still render normally.
+
+The **2D Grid** draws evenly spaced lines across the whole preview window, behind the models, to help line them up by eye. Its colour is the **Gridlines** colour in [Preferences › Colors](Preferences-Colors). Models do not snap to it. It is not the same as the **Gridlines** 3D object described below, which has its own size, spacing and colour.
 
 Each preview you create has its own background image, fill, brightness and transparency. See [Editing Layout Preview](Editing-Layout-Preview).
 
