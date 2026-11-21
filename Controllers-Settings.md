@@ -92,6 +92,9 @@ FPP-based controllers (Pi hats, BeagleBone capes, FPP players) also have:
 - LED panel matrices: the *LED Panel Matrix - Hat/Cap/Cape* and *LED Panel Matrix - ColorLight*
   protocols, and several matrices on one controller.
 
+> [!NOTE]
+> Controller changes are saved with the Layout tab's **Save** button. In a shared show folder, xLights asks before replacing controller changes someone else saved, can merge them with yours, and brings their saved changes in while you work; the status bar shows when someone else is editing the controllers. See [Shared Show Folders](Shared-Show-Folders).
+
 ## In This Section
 
 - [USB / Serial Controller](USB-Controller)
@@ -99,4 +102,4 @@ FPP-based controllers (Pi hats, BeagleBone capes, FPP players) also have:
 - [NULL Controller](NULL-Controller)
 - [Controller Visualizer](Controller-Visualizer)
 
-<!-- maintained-in-wiki: rewritten for xLights 2026.19 from source (src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, layout/ControllerListPanel.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/README.md -->
+<!-- maintained-in-wiki: rewritten for xLights 2026.19, updated for 2026.21 from source (src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, layout/ControllerListPanel.cpp, app-shell/TabSetup.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/README.md -->

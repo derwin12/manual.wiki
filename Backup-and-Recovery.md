@@ -32,7 +32,7 @@ A backup copies these files from the show folder into a new folder named with th
 * `*.xsq` sequences and `*.xml` files (including the configuration files above),
 * `*.json` files (including effect presets),
 * `*.xmap` mapping files and `*.xschedule` files,
-* autosave files (`*.xbkp`, `*.jbkp`),
+* autosave files in the show folder (`*.xbkp`, `*.jbkp`); the per-computer layout and preset autosaves in the `.xlights` folder are not included,
 * your key bindings (from whichever copy is in use; see below).
 
 Files larger than 30 MB are normally skipped (the backup taken before an autosave is used includes them). With **Backup Subfolders** ticked in [Preferences › Backup](Preferences-Backup), subfolders of the show folder are copied too.
@@ -64,19 +64,20 @@ While you work, xLights saves backup copies of unsaved changes every few minutes
 | What | Autosaved to |
 |---|---|
 | The open sequence | `<sequence name>.xbkp` next to the sequence, or `__.xbkp` in the show folder for a sequence that has never been saved |
-| The layout (`xlights_rgbeffects.xml`) | `xlights_rgbeffects.xbkp` in the show folder |
-| Effect presets (`xlights_effectpresets.json`) | `xlights_effectpresets.jbkp` in the show folder |
+| The layout (`xlights_rgbeffects.xml`) | `xlights_rgbeffects.xbkp` in a folder of its own for each computer, under `.xlights/autosave` in the show folder |
+| Effect presets (`xlights_effectpresets.json`) | `xlights_effectpresets.jbkp`, in the same per-computer folder |
 
-Each is only written if it has changed since the last save or autosave, and nothing is rendered.
+Each is only written if it has changed since the last save or autosave, and nothing is rendered. Each autosave also records which computer wrote it and which version of the file it was based on, so it is only offered back on the computer that wrote it, and xLights can tell whether someone else saved the file since.
 
 ### Recovering from an Autosave
 
 If xLights closes unexpectedly, you usually don't need to do anything special:
 
-* When you open a sequence whose `.xbkp` file is newer than the `.xsq`, xLights says **Autosaved file found which seems to be newer than your sequence file ... would you like to open that instead and replace your xsq file?** Choose **Yes** to take a backup of the current files and then replace the `.xsq` with the autosave.
-* When a show folder opens and `xlights_rgbeffects.xbkp` is newer than `xlights_rgbeffects.xml`, xLights shows **Newer Autosave File Found** with both times and offers to use the autosave. Effect presets get the same offer (**Newer Autosave Presets File Found**).
+* When you open a sequence, or when a show folder opens, and this computer's autosave of the sequence, the layout or the effect presets holds changes that were never saved, xLights shows **Unsaved Changes Found** with the times of the current file and the autosave, and asks **Would you like to use the autosave instead?** Choose **Yes** to replace the file with the autosave. For a sequence or the layout, a backup of the current files is taken first.
+* If someone else saved the file after the autosave was written (in a [shared show folder](Shared-Show-Folders#autosaves)), **Autosave and Someone Else's Changes** asks instead. For the layout and effect presets, **Merge** keeps their changes and the autosaved ones. **Save Autosave as a Copy** writes the autosave to a new file and leaves the current one alone. **Restore Anyway** replaces their version, keeping it as a copy named `<file>_before_restore_<date>_<time>`.
+* An autosave written by an older version of xLights is offered as **Older Autosave Found** when it is newer than the file. Because it may be someone else's, the current file is kept as a copy if you use it.
 
-If you choose **No**, the autosave is kept but marked older, so you aren't asked again.
+If you choose **No** (or **Ignore**), the autosave is kept but not offered again until a newer autosave replaces it.
 
 You can also open an autosave directly: in **File › Open Sequence** choose **Sequence Backups (\*.xbkp)**. When you save it, it is saved as the `.xsq`, overwriting the existing sequence.
 
@@ -104,4 +105,4 @@ Key bindings are restored to both the show folder and your user settings folder,
 
 xLights keeps your key bindings in both the show folder and your user settings folder, and keeps them in step on every save, backup and restore. **Use keybindings from** in [Preferences › Other](Preferences-Other) chooses which copy is used; a backup takes that copy.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/RestoreBackupDialog.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/app-shell/TabSetup.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp, include/globals.h); originally from manual chapters/chapter-five-menus/file/backup-and-recovery.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/RestoreBackupDialog.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-core/utils/ShowAutosave.h, src-ui-wx/app-shell/TabSetup.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp, include/globals.h); originally from manual chapters/chapter-five-menus/file/backup-and-recovery.md -->

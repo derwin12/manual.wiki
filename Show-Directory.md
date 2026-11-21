@@ -70,10 +70,14 @@ still used if they are still there.
 > Moving the folder to a USB drive or Dropbox this way works. Renaming the last folder (for example to
 > `c:\show_old`) and setting that as the show folder does not: the files won't be found.
 
+## Sharing a Show Folder
+
+Several people, computers or iPads can use one show folder at the same time, on a network share or through a sync client such as Dropbox, iCloud Drive, OneDrive, Google Drive or Syncthing. xLights warns before you overwrite changes someone else saved, merges their layout, controller and effect preset changes with yours, keeps autosaves separate for each computer, and tells you when someone else has your sequence open. When you open a sequence saved before models were renamed in the layout, its rows are renamed to match. See [Shared Show Folders](Shared-Show-Folders).
+
 ## Files Outside the Show Folder
 
 - Sequences must be saved inside the show folder. Opening one stored elsewhere shows a warning first.
 - When you pick a picture, video or other media file outside the show and media folders, xLights offers
   to copy it into the show, including **Copy to sequence's imported media folder** (`ImportedMedia/<sequence name>/`).
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/setup/ShowDirectoriesDialog.cpp, layout/LayoutPanel.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/directories.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/setup/ShowDirectoriesDialog.cpp, layout/LayoutPanel.cpp, app-shell/TabSequence.cpp, sequencer/tabSequencer.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/directories.md -->

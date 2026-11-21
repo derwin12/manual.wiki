@@ -50,6 +50,8 @@ Right-click the name of a timing track in the row headings to open its menu.
 
 The lyric items (Breakdown and Remove) only appear on ordinary timing tracks, not on FPP Commands or FPP Effects tracks.
 
+Adding, deleting, renaming and reordering timing tracks, making one variable, importing timing and lyrics, and Breakdown and Remove can all be undone with **Edit › Undo** (see [What Undo Covers](Menus-Edit#what-undo-covers)).
+
 ### Adding a Timing Track
 
 Right-click in the timing track area and choose **Add Timing Track**, or use **New** on the **Timings** tab of [Sequence Settings](Sequence-Settings#timings). The **New Timing** dialog asks you to **Select New Timing Interval**:
@@ -122,7 +124,7 @@ There are three ways to break marks into smaller ones:
 
 ### Online Lyric Search
 
-Right-click a timing track and choose **Search for Lyrics Online...** to look up lyrics on LRCLIB. The **Search** box is filled in from the song title and artist in the sequence's [meta data](Sequence-Settings#metadata). Results show **Track**, **Artist**, **Album**, **Duration** and whether they are **Synced**, with a **Preview** of the lyrics.
+Right-click a timing track and choose **Search for Lyrics Online...** to look up lyrics on LRCLIB. The **Search** box is filled in from the song title and artist in the sequence's [meta data](Sequence-Settings#meta-data). Results show **Track**, **Artist**, **Album**, **Duration** and whether they are **Synced**, with a **Preview** of the lyrics.
 
 ![Search for Lyrics Online with results for Jingle Bells and a synced result selected, its timed lyrics in the Preview box](images/sequencer/search-lyrics-online.png)
 
@@ -192,4 +194,4 @@ Several effects and tools read timing tracks directly:
 - **Tools › Generate Moving Head Effects** adds sparse white moving head effects (sweeps on section changes, chorus ping-pong, an outro, and dark move-into-position time) from a **Bars timing track** and an optional **Sections timing track**, such as those made by the Vamp bar and segmenter plugins ([Moving Head effect](Effect-MovingHead)).
 - **Fill Region from Timing Marks** copies an effect onto each mark of the active track inside a [Song Structure Region](Song-Structure-Regions#filling-a-region-from-timing-marks).
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, NewTimingDialog.cpp, MetronomeLabelDialog.cpp, NoteImportDialog.cpp, LRCLIBSearchDialog.cpp, AutoLabelDialog.cpp, EffectsGrid.cpp, MainSequencer.cpp, tabSequencer.cpp, MovingHeadSongDialog.cpp, app-shell/KeyBindings.cpp, import_export/SeqFileUtilities.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/timing-tracks.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-core/render/SequenceElementCommands.h, NewTimingDialog.cpp, MetronomeLabelDialog.cpp, NoteImportDialog.cpp, LRCLIBSearchDialog.cpp, AutoLabelDialog.cpp, EffectsGrid.cpp, MainSequencer.cpp, tabSequencer.cpp, MovingHeadSongDialog.cpp, app-shell/KeyBindings.cpp, import_export/SeqFileUtilities.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/timing-tracks.md -->

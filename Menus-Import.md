@@ -15,6 +15,8 @@ Both need an open sequence. **Import Effects** can also be given a key in **File
 
 Import Effects copies effects from another sequence into the open one. Use it to bring purchased vendor sequences into your own layout, to share effects between your own sequences, or to reuse effects from an older sequence.
 
+An import, in any format, can be undone in one step with **Edit › Undo**, including the timing tracks, models, images and faces it added.
+
 It reads these formats:
 
 | Format | Files |
@@ -128,4 +130,4 @@ Importing a Light-O-Rama sequence works the same way, but LOR's channels and you
 
 See [Coming from LOR](Coming-from-LOR).
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/import_export/ImportEffects.cpp, src-ui-wx/import_export/xLightsImportChannelMapDialog.cpp, src-ui-wx/import_export/SuperStarImportDialog.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp); originally from manual chapters/chapter-five-menus/import.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/import_export/ImportEffects.cpp, src-ui-wx/import_export/xLightsImportChannelMapDialog.cpp, src-ui-wx/import_export/SuperStarImportDialog.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp); originally from manual chapters/chapter-five-menus/import.md -->

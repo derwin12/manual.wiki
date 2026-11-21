@@ -50,6 +50,9 @@ The Models and Groups lists have **Start Chan**, **End Chan** and **Ctrlr Conn**
 | **3D** | Switches the preview between 2D and 3D |
 | **Overlap checks enabled** | When ticked, selecting a model colors any model whose channels overlap it (red by default) |
 
+> [!NOTE]
+> In a show folder shared with other people or computers, **Save** asks before replacing layout or controller changes someone else saved, and can merge them with yours; their saved changes are also brought into the open layout while you work. A sequence saved before models were renamed here opens with its rows renamed to match. See [Shared Show Folders](Shared-Show-Folders).
+
 The colors used in the preview (selected, overlap, not on controller, *Model Picked In Visualiser*) are set in [Preferences › Colors](Preferences-Colors).
 
 ## Filter the Model List
@@ -136,4 +139,4 @@ By default, double-clicking a model in the preview opens the **Model Definitions
 
 In 3D mode, **Shift** + scroll wheel, or a two-finger touchpad drag, pans the view.
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp, LayoutPrintPreviewDialog.cpp, ReplaceModelDialog.h, shared/utils/TreeListColumnVisibility.cpp); originally from manual chapters/chapter-four-tabs/layout.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/layout/LayoutPanel.cpp, app-shell/TabSequence.cpp, LayoutPrintPreviewDialog.cpp, ReplaceModelDialog.h, shared/utils/TreeListColumnVisibility.cpp); originally from manual chapters/chapter-four-tabs/layout.md -->

@@ -70,7 +70,7 @@ light, both in the list and next to the **Add** button:
 ![The Add button menu](images/controllers/controller-add-menu.png)
 
 There is no Delete button: use the right-click menu or the Delete key. While **Output to Lights** is on,
-network actions are disabled.
+network actions are disabled, except **Open** and **Open Proxy**, which still open the controller's web page.
 
 ## Right-Click Menu
 
@@ -112,9 +112,13 @@ With no controller selected, the properties pane shows settings that apply to al
 The Layout tab's **Save** button saves both the layout and the controllers (`xlights_networks.xml`).
 It turns red when either has unsaved changes.
 
+> [!NOTE]
+> If someone else sharing the show folder saved the layout or controllers since you opened them, xLights asks before saving and can merge their changes with yours. See [Shared Show Folders](Shared-Show-Folders).
+
 ## In This Section
 
 - [Show Directory](Show-Directory)
+- [Shared Show Folders](Shared-Show-Folders)
 - [Controller Settings](Controllers-Settings)
   - [USB / Serial Controller](USB-Controller)
   - [Ethernet Controller](Ethernet-Controller)
@@ -126,4 +130,4 @@ It turns red when either has unsaved changes.
 - [[Quick-Start-Guide]]
 - [[FPP-Connect]]
 
-<!-- maintained-in-wiki: rewritten for xLights 2026.19 from source (src-ui-wx/layout/ControllerListPanel.cpp) and screenshots; originally from manual chapters/chapter-four-set-up -->
+<!-- maintained-in-wiki: rewritten for xLights 2026.19, updated for 2026.21 from source (src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/app-shell/TabSetup.cpp) and screenshots; originally from manual chapters/chapter-four-set-up -->

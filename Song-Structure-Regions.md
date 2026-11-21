@@ -52,7 +52,7 @@ Right-clicking the ruler shows these items, below the zoom and tag items:
 | **Clear Song Structure** | Removes all regions, after confirmation |
 | **Song Structure Views** › | Switch between, create and manage views (see below) |
 
-Copy and palette changes act on the effects in the region's time span on every model's layers (timing tracks, and submodel and strand rows, are not changed), and can be undone with **Undo**.
+Copy and palette changes act on the effects in the region's time span on every model's layers (timing tracks, and submodel and strand rows, are not changed), and can be undone with **Undo**. So can adding, moving and deleting boundaries, **Edit Region**, **Create Song Regions from Timing Track** and **Clear Song Structure**.
 
 ### Copying Effects to Another Region
 
@@ -98,4 +98,4 @@ A sequence can hold more than one arrangement of regions, for example a coarse v
 > [!NOTE]
 > Song structure is saved with the sequence, so your regions and views are there the next time you open it.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/TimeLine.cpp, RowHeading.cpp, EffectsGrid.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-core/render/SongStructureManager.h, README.txt); originally from manual chapters/chapter-four-sequencer/song-structure-regions.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/sequencer/TimeLine.cpp, RowHeading.cpp, EffectsGrid.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-core/render/SongStructureManager.h, README.txt); originally from manual chapters/chapter-four-sequencer/song-structure-regions.md -->

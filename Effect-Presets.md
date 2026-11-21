@@ -66,8 +66,11 @@ To import, select the group to import into, click **Import**, choose an `.xprese
 
 Presets are kept in `xlights_effectpresets.json` in the show folder. (Older versions stored them inside `xlights_rgbeffects.xml`; they are moved over automatically.) Preset changes are tracked on their own: they are saved along with the layout, and if you quit with unsaved preset changes xLights asks **Save Effect Preset changes?**. Presets are included in show folder backups and can be brought back with **File › Restore Backup**.
 
+> [!NOTE]
+> In a show folder shared with other people or computers, preset changes someone else saves are brought into the open show and merged with yours, and saving asks before replacing them. A conflicted copy of `xlights_effectpresets.json` left by a sync client is offered for merging. See [Shared Show Folders](Shared-Show-Folders).
+
 ### Base Show Folder Presets
 
 If your show folder uses a base show folder, the base folder's presets are listed under a bold **From Base** branch at the top of the tree, and can be applied like your own. When you change them, xLights asks whether to save the changes back to the base show folder.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/EffectTreeDialog.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/tabSequencer.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/app-shell/TabConvert.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/KeyBindings.cpp); originally from manual chapters/chapter-four-sequencer/effect-presets.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/sequencer/EffectTreeDialog.cpp, src-ui-wx/app-shell/ShowFileWatch.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/tabSequencer.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/app-shell/TabConvert.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/app-shell/KeyBindings.cpp); originally from manual chapters/chapter-four-sequencer/effect-presets.md -->

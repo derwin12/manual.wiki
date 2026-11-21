@@ -27,6 +27,7 @@
   - [[Linux|Installation-Linux]]
 - [[Controllers|Controllers-Tab]]
   - [[Show Directory|Show-Directory]]
+  - [[Shared Show Folders|Shared-Show-Folders]]
   - [[Controller Settings|Controllers-Settings]]
 - [[Layout Tab|Layout-Tab]]
   - [[Layout|Layout-Tab-Layout]]
