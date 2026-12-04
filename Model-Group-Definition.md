@@ -26,7 +26,7 @@ You now have one model, *Arch1*, that belongs to both *All Models Group* and *Ar
 > [!TIP]
 > A quicker way: select several models in the Models list (or in the preview), right-click and choose **Create Group from Selections**.
 
-To rename, clone or delete a group later, right-click it in the Groups list and choose **Rename Group**, **Clone Group** or **Delete Group**.
+To rename, clone or delete a group later, right-click it in the Groups list and choose **Rename Group**, **Clone Group** or **Delete Group**. You can also rename the selected group by typing a new name in the **Name** box at the top of its settings and pressing Enter.
 
 ![The Groups page](images/layout/groups-list.png)
 
@@ -34,4 +34,4 @@ See [Model Groups](Model-Groups) for all the group settings, including how the g
 
 Next: [Creating a New Sequence](Creating-a-New-Sequence)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/layout/LayoutPanel.cpp) and the Model-Groups and Layout-Tab pages; originally from manual chapters/chapter-two-quick-start-guide/model-group-definition.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/layout/ModelGroupPanel.cpp) and the Model-Groups and Layout-Tab pages; originally from manual chapters/chapter-two-quick-start-guide/model-group-definition.md -->

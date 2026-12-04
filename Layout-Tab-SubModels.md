@@ -14,6 +14,9 @@ You can also double-click the model in the Layout preview (see [Layout › Doubl
 
 Click **OK** to keep your changes. **Cancel** asks before throwing changes away.
 
+> [!NOTE]
+> In a [live collaboration](Live-Collaboration#editing-the-layout-and-controllers) session, only one person at a time can have a model's submodels, faces or states open. Anyone else is told who is editing them.
+
 ![SubModels tab of the Model Definitions dialog](images/layout/model-definitions-submodels.png)
 
 ## The SubModels Tab
@@ -181,4 +184,4 @@ If imported submodels have the same names as existing ones, xLights asks whether
 - Expand a model in the Layout tab's Models list to see its submodels. Right-click a submodel in a group for **Add/Edit SubModel Alias**.
 - [FPP Connect](FPP-Connect) model upload also sends submodels and model groups, so FPP 10 and later can run overlay effects on them.
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/model/SubModelsPanel.cpp, ModelDefinitionsDialog.cpp, NodeSelectGrid.cpp, SubModelGenerateDialog.cpp, src-core/models/SubModelSymmetrize.cpp); originally from manual chapters/chapter-four-tabs/sub-models.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/model/SubModelsPanel.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/app-shell/Collaboration.cpp, ModelDefinitionsDialog.cpp, NodeSelectGrid.cpp, SubModelGenerateDialog.cpp, src-core/models/SubModelSymmetrize.cpp); originally from manual chapters/chapter-four-tabs/sub-models.md -->

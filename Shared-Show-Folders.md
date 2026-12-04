@@ -16,6 +16,9 @@ xLights makes sure that one person's saved work is never silently replaced by an
 > [!IMPORTANT]
 > Everyone sharing the folder should use xLights 2026.21 or later. Older versions still overwrite each other's changes without asking.
 
+> [!TIP]
+> To edit **one sequence at the same time**, with each change showing up for the others as it is made, use a [live collaboration](Live-Collaboration) session instead (beta, **File › Collaborate**). A shared show folder is for working on the same files at different times, or on different sequences; xLights merges what each person saves. In a live session only the host saves, and the others' show folders are never written to.
+
 ## Before You Overwrite Someone Else's Work
 
 xLights remembers what each file held when you opened (or last saved) it. When you save and the file on disk has changed since then, because someone else saved it or another program changed it, you are asked first.
@@ -165,8 +168,9 @@ xLights for iPad does the same, with these differences:
 
 ## See Also
 
+- [Live Collaboration](Live-Collaboration)
 - [Show Directory](Show-Directory)
 - [Backup and Recovery](Backup-and-Recovery)
 - [Edit menu: what Undo covers](Menus-Edit#what-undo-covers)
 
-<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-core/utils/ShowFileGuard.h, ShowSaveMerge.h, ShowFileMerge.h, ShowPresence.cpp, ShowAutosave.h, ShowConflictedCopies.h, LayoutRenameHints.h, src-core/render/ShowFileLiveMerge.cpp, src-ui-wx/app-shell/ShowFileMergeDialog.cpp, ShowFileWatch.cpp, TabSequence.cpp, TabSetup.cpp, src-ui-wx/sequencer/tabSequencer.cpp, src-iPad/App/ShowFileConflictAlert.swift, FolderConfigView.swift, XLightsApp.swift); originally from manual new page -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/app-shell/Collaboration.cpp, src-core/utils/ShowFileGuard.h, ShowSaveMerge.h, ShowFileMerge.h, ShowPresence.cpp, ShowAutosave.h, ShowConflictedCopies.h, LayoutRenameHints.h, src-core/render/ShowFileLiveMerge.cpp, src-ui-wx/app-shell/ShowFileMergeDialog.cpp, ShowFileWatch.cpp, TabSequence.cpp, TabSetup.cpp, src-ui-wx/sequencer/tabSequencer.cpp, src-iPad/App/ShowFileConflictAlert.swift, FolderConfigView.swift, XLightsApp.swift); originally from manual new page -->

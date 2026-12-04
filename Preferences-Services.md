@@ -49,7 +49,7 @@ At the bottom of the page, choose an enabled service from **Select Service** and
 | Feature | Where you use it |
 |---|---|
 | **Color Palette** | **Generate Palette** on the Colors panel's palette menu creates a palette from a text description |
-| **Images** | **Tools › Generate AI Image**, the **AI Generate...** button on the Pictures effect, and **AI Generate...** on the **Media** tab of [Sequence Settings](Sequence-Settings#media). |
+| **Images** | **Tools › Generate AI Image**, the **AI Generate...** button on the Pictures effect, **AI Generate...** on the **Media** tab of [Sequence Settings](Sequence-Settings#media), and **Generate AI Image for Phrase...** on a lyric phrase's right-click menu (see [Timing Tracks](Timing-Tracks#creating-and-editing-marks)). |
 | **Mapping** | Helps auto-map models in **Import › Import Effects** |
 | **Speech to Text** | **AI Speech 2 Lyrics** on a timing track's right-click menu (in a sequence with audio) turns the vocals into lyrics |
 
@@ -76,4 +76,4 @@ Type a **Prompt**, set any **Options** the service offers (for example the model
 > [!TIP]
 > The **API Port** on the [Output](Preferences-Output) page is a different thing: it lets AI tools outside xLights (through its MCP server) drive xLights, rather than xLights calling an AI service.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/ServicesPanel.cpp, src-core/ai/ServiceManager.cpp, src-core/ai/chatGPT.cpp, src-core/ai/claude.cpp, src-core/ai/gemini.cpp, src-core/ai/ollama.cpp, src-core/ai/GenericClient.cpp, src-core/ai/AppleIntelligence.cpp, src-core/ai/OpenVINOService.cpp, src-core/ai/aiType.h, src-ui-wx/ai/AIImageDialog.cpp, src-ui-wx/ai/AIColorPaletteDialog.cpp, src-ui-wx/effectpanels/PicturesPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/services.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/preferences/ServicesPanel.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-core/ai/ServiceManager.cpp, src-core/ai/chatGPT.cpp, src-core/ai/claude.cpp, src-core/ai/gemini.cpp, src-core/ai/ollama.cpp, src-core/ai/GenericClient.cpp, src-core/ai/AppleIntelligence.cpp, src-core/ai/OpenVINOService.cpp, src-core/ai/aiType.h, src-ui-wx/ai/AIImageDialog.cpp, src-ui-wx/ai/AIColorPaletteDialog.cpp, src-ui-wx/effectpanels/PicturesPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/services.md -->

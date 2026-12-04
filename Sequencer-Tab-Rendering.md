@@ -20,9 +20,11 @@ The effect is drawn onto the buffer, and the buffer is then mapped onto the mode
 
 How the buffer is laid out for an effect is chosen with **Render Style** in [Layer Settings](Layer-Settings#render-style).
 
+DMX models normally have one buffer pixel per channel. The (experimental) [DMX Fountain, Cold Spark, Flame, CO2 Jet and Smoke Machine](DMX-Effect-Models) models also offer a **Per Head** render style: one pixel per head, so pixel effects such as Bars, Shimmer or Single Strand can drive the heads. A pixel's brightness sets the head's height (between the model's **Start Value** and **Max Value**, so pumps that differ can be evened out), its colour sets the lights, and any lit pixel opens the valve or arms the machine. See [Per Head render style](DMX-Effect-Models#per-head-render-style).
+
 ### Group Render Buffer
 
-When an effect is placed on a model group, the group's **Default Layout Mode** decides how the models are arranged on one buffer. *Minimal Grid* draws a 2D grid over the models in the group and tries to give each pixel its own cell, up to the group's **Max Grid Size** (400 by default). *Per Model Default* renders a Default-style effect on each model separately instead. See [Model Groups](Model-Groups#default-layout-mode).
+When an effect is placed on a model group, the group's **Default Layout Mode** decides how the models are arranged on one buffer. *Minimal Grid* draws a 2D grid over the models in the group and tries to give each pixel its own cell, up to the group's **Max Grid Size** (400 by default). *Per Model Default* renders a Default-style effect on each model separately instead. See [Model Groups](Model-Groups#default-layout-mode). In a group, the heads of a DMX Fountain, Cold Spark, Flame, CO2 Jet or Smoke Machine model always work the **Per Head** way, whatever the group's render style.
 
 ![](https://lh7-rt.googleusercontent.com/slidesz/AGV_vUczyTTS52yvM3s0r22roSTXII8KMXFtsIisgK6_JOQvKRAhHiX905wvuGvDP8yBO5Lum-UbjLGl9rzaET-bOR1fW4sGRMmO_x0cFR49xjeBamL-GypUP5QjdRH3qVWEzC578qELX3UeRoeT9cf04FIf8Hrtsg=s2048?key=1gBjmeJmolgwdkZH-qLraA)
 
@@ -104,4 +106,4 @@ These environment variables, set before starting xLights, write extra details to
 | `XL_RENDER_MEM=1` | Reports what a render is spending memory on, and when the engine cuts back the frames it renders at once to save memory |
 | `XL_NO_NATIVE_SHADER=1` | macOS and iPad: render the Shader effect through the older OpenGL path instead of natively on Metal |
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-core/render/RenderEngine.cpp, src-core/effects/SPIRVShaderEffect.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/rendering.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-core/models/DMX/DmxEmitter.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-core/render/RenderEngine.cpp, src-core/effects/SPIRVShaderEffect.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/rendering.md -->

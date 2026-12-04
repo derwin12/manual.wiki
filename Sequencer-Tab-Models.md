@@ -70,7 +70,7 @@ Right-click a model's row heading to open its menu. The first part acts on the r
 | **Create Timing From Effects** | | Creates a timing track with a mark for each effect on the row |
 | **Convert Effects to 'Per Model'** | On a group: changes the effects to a Per Model render style | The same, for the row |
 
-The export items are disabled for model groups.
+On a model group the export items offer only the **xLights/FPP, \*.fseq** format (see below).
 
 ### Exporting a Model
 
@@ -87,6 +87,7 @@ In the **Export Sequence** dialog, under **Select export format:**, choose:
 | **Vir, Vixen Routine file. \*.vir** | Vixen |
 | **LSP, Light Show Pro** | Light Show Pro |
 | **HLS, Hinkle Lighte Sequencer \*.hlsnc** | HLS |
+| **xLights/FPP, \*.fseq** | A sparse `.fseq` holding only the model's (or group's) channels, at their real channel numbers. Exporting the whole sequence also records its audio file. The only format offered for a model group |
 | **Compressed Video, \*.mp4**, **High Quality Compressed Video, \*.mp4**, **HD ProRes Video, \*.mov**, **Uncompressed Video, \*.avi** (not on macOS), **ProRes 4444 Video, \*.mov**, **Lossless RGB Video, \*.mov** | A video of the model, for the Video effect or other software |
 | **Minleon Network Effects Controller, \*.bin** | Minleon NEC |
 | **GIF Image, \*.gif** | An animated GIF of the model |
@@ -101,4 +102,4 @@ An `.eseq` file is an FSEQ file holding only the model's channels, starting at c
 > [!TIP]
 > Effect sequences can play on FPP at any time, alongside the main sequence, and you can run as many as you like on different parts of your display. This is handy for a continuous background effect such as a "Tune to" sign.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/RowHeading.cpp, EffectsGrid.cpp, tabSequencer.cpp, src-ui-wx/import_export/SeqExportDialog.cpp, src-ui-wx/render/RenderUI.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/models.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/sequencer/RowHeading.cpp, EffectsGrid.cpp, tabSequencer.cpp, src-ui-wx/import_export/SeqExportDialog.cpp, src-ui-wx/render/RenderUI.cpp, src-core/render/FSEQFileIO.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/models.md -->

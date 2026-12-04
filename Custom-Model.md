@@ -26,6 +26,9 @@ These are the Custom-specific settings. Name, start channel, controller connecti
 
 ![Custom Model editor](images/layout/custom-model-editor.png)
 
+> [!NOTE]
+> In a [live collaboration](Live-Collaboration#editing-the-layout-and-controllers) session, only one person at a time can have a model's Custom Model editor open. Anyone else is told who is editing it.
+
 Set **Width** and **Height** (1-1000 each) to size the grid, then type a node number into each cell that has a light. **Depth** adds layers for a 3D custom model; each layer has its own numbered tab.
 
 For example, a candy cane of 12 nodes fits a grid 4 columns wide and 10 rows high: nodes 1-9 go up the right-hand column, 10 and 11 in the middle of the top row, and 12 in column A, row 2, as shown above.
@@ -34,7 +37,7 @@ Editing tips:
 
 * Select a cell and press **Delete** to clear it, or drag over several cells and press **Delete** to clear them all.
 * **Ctrl+Z** undoes and **Ctrl+Y** redoes grid edits. **Cancel** closes the editor without saving any changes.
-* Use the zoom buttons to zoom the grid in and out.
+* Use the zoom buttons to zoom the grid in and out. Hold the middle mouse button and drag to pan around a grid larger than the window.
 * To bring in a model laid out in a spreadsheet, copy the cells, select column A, row 1 in the grid, and click the paste button. ![](images/manual/paste-icon.jpg)
 * **Show Duplicate Nodes** highlights cells that use the same node number.
 * **Show wiring in model preview** draws the wiring path over the editor's preview.
@@ -83,4 +86,4 @@ Other models can be converted to a custom model with right-click **Export as Cus
 > [!NOTE]
 > [Generate Custom Model](Generate-Custom-Model) (Tools menu) can build a custom model for you by lighting each node in turn and filming the prop, including from a USB webcam.
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/CustomPropertyAdapter.cpp, src-ui-wx/model/CustomModelDialog.cpp, src-ui-wx/model/WiringDialog.cpp, src-core/models/CustomModel.cpp, src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/models/custom-model.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/modelproperties/adapters/CustomPropertyAdapter.cpp, src-ui-wx/app-shell/Collaboration.cpp, src-ui-wx/model/CustomModelDialog.cpp, src-ui-wx/model/WiringDialog.cpp, src-core/models/CustomModel.cpp, src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/models/custom-model.md -->

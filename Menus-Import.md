@@ -74,7 +74,7 @@ Click **Ok** to import.
 |---|---|
 | **Filter models** / **Filter sources** | Show only the matching rows of your models or of the sources. This only changes what you see: **Ok**, **Save Map**, **Auto Map** and **Clear All** still act on hidden rows |
 | **Hide Unmapped** | Shows only the rows that have a mapping |
-| **Show Compare** | Shows the vendor's model next to yours, so you can see whether they look alike. Hover over or click one of your models and a source to compare them (only for xLights sequences). Drag to resize the previews, double-click to reset |
+| **Show Compare** | Shows the vendor's model next to yours, so you can see whether they look alike. Hover over or click one of your models and a source to compare them (only for xLights sequences). Drag to resize the previews, double-click to reset. The preview colours (background, vendor model, your model and the rest of the model) can be changed in [Preferences › Colors](Preferences-Colors#import-compare), for example to see them better in dark mode |
 | **Show Timeline** | Shows the timing tracks |
 
 Right-click your models for **Select All**, **Select None**, **Collapse All**, **Expand All**, **Show All Mapped Models**, **Auto Map Selected**, **Sort by Name** / **Sort by Master View**, **Sort Submodels By Name**, **Clear All**, **Clear Selected**, **Add Empty Group** and **Edit Display Elements...**.
@@ -130,4 +130,4 @@ Importing a Light-O-Rama sequence works the same way, but LOR's channels and you
 
 See [Coming from LOR](Coming-from-LOR).
 
-<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/import_export/ImportEffects.cpp, src-ui-wx/import_export/xLightsImportChannelMapDialog.cpp, src-ui-wx/import_export/SuperStarImportDialog.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp); originally from manual chapters/chapter-five-menus/import.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/color/ColorManager.h, src-ui-wx/import_export/ImportEffects.cpp, src-ui-wx/import_export/xLightsImportChannelMapDialog.cpp, src-ui-wx/import_export/SuperStarImportDialog.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp); originally from manual chapters/chapter-five-menus/import.md -->

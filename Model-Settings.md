@@ -69,6 +69,10 @@ A shadow model is a stand-in for another model, used for different render styles
 
 When you pick the target model, xLights links the target's start channel to the shadow model (`@ShadowModel:1`) and clears the target's controller, unless the target already uses a model or controller reference.
 
+## Motion Parent
+
+Makes the model follow a moving part of a DMX Servo, Servo 3D or Skull model in the House Preview, for example pixels on a waving arm. Lay the model out over the part at its rest position, pick the servo model in **Motion Parent** (only models with moving parts are listed), then the part in **Motion Part**. See [DMX Model › Motion Parent](DMX-Model#models-that-follow-a-moving-part-motion-parent).
+
 ## Description
 
 Free text for your own notes.
@@ -228,4 +232,4 @@ Two-point models (lines, arches, canes) show **WorldX/Y/Z** and the two end poin
 
 - [Setting Start Channels](Setting-Start-Channels)
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, ScreenLocationPropertyHelper.cpp, PropertyGridHelpers.cpp, src-ui-wx/model/ModelDimmingCurveDialog.cpp, StrandNodeNamesDialog.cpp, ModelDefinitionsDialog.cpp); originally from manual chapters/chapter-four-tabs/models/model-attribute/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-core/models/Model.cpp, src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, ScreenLocationPropertyHelper.cpp, PropertyGridHelpers.cpp, src-ui-wx/model/ModelDimmingCurveDialog.cpp, StrandNodeNamesDialog.cpp, ModelDefinitionsDialog.cpp); originally from manual chapters/chapter-four-tabs/models/model-attribute/README.md -->

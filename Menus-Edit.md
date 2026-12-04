@@ -73,7 +73,7 @@ An Effect Symbol is a reusable effect: define it once, link any number of effect
 | Whole-sequence edits | **Shift Effects And Timing**, **Shift Effects**, **Shift Selected Effects**, **Split Effect**, and **Convert To Effect** and **Promote Node Effects** on the row heading right-click menu |
 | Shared show folders | Deleting a model's effects, or moving them to another model, when merging someone else's layout changes (see [Shared Show Folders](Shared-Show-Folders#a-model-the-open-sequence-uses-was-deleted)) |
 
-Changes made by automation scripts (importing effects, clearing or cloning a model's effects) can be undone the same way.
+Changes made by automation scripts (importing effects, clearing or cloning a model's effects, and removing media no effect uses) can be undone the same way.
 
 The undo history has no size limit and is kept until the sequence is closed; saving doesn't clear it. On iPad the last 50 steps are kept.
 
@@ -86,4 +86,4 @@ The undo history has no size limit and is kept until the sequence is closed; sav
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [Command Palette](Command-Palette)
 
-<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/color/ColourReplaceDialog.cpp, src-ui-wx/EffectSymbolDialog.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-core/render/SequenceElementCommands.h, src-core/render/SequenceMediaCommands.h, src-core/render/UndoManager.h, README.txt); originally from manual chapters/chapter-five-menus/edit.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/automation/xLightsAutomations.cpp, src-core/render/SequenceMediaCommands.cpp, src-ui-wx/color/ColourReplaceDialog.cpp, src-ui-wx/EffectSymbolDialog.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-core/render/SequenceElementCommands.h, src-core/render/SequenceMediaCommands.h, src-core/render/UndoManager.h, README.txt); originally from manual chapters/chapter-five-menus/edit.md -->

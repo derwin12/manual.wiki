@@ -6,7 +6,7 @@
 
 The Single Line model is a straight run of lights between two points: a roof edge, a fence rail, a pole, a strip along a path. A new Single Line is one string of 50 nodes. For a line that turns corners, use a [PolyLine Model](PolyLine-Model).
 
-Drag the green handle (the start) and the blue handle (the end) to place it. On the layout a perfectly horizontal or vertical line is highlighted, so you can line it up exactly.
+Click the **Single Line** button and drag on the layout to draw it; press **Esc** to leave the drawing tool without drawing. Drag the green handle (the start) and the blue handle (the end) to place it. On the layout a perfectly horizontal or vertical line is highlighted, so you can line it up exactly.
 
 **Starting Location** says which end is node 1. Set it to match the end that is connected to the controller (or to the end of the previous model on the same port). Many controllers can also reverse a port's direction.
 
@@ -28,4 +28,4 @@ These are the Single Line-specific settings. Name, start channel, controller con
 | **Lights/Node** | Number of physical lights each node drives. 1-300. Not shown for single-node string types. |
 | **Starting Location** | Which end the wiring starts at: **Green Square** or **Blue Square**. |
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/SingleLinePropertyAdapter.cpp, src-core/models/SingleLineModel.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/single-line-model.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/modelproperties/adapters/SingleLinePropertyAdapter.cpp, src-core/models/SingleLineModel.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-core/models/ModelManager.cpp); originally from manual chapters/chapter-four-tabs/models/single-line-model.md -->

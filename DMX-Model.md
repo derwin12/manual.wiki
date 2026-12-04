@@ -2,7 +2,7 @@
 
 [Layout Tab](Layout-Tab) › [Models](Layout-Tab-Models) › **DMX Model**
 
-DMX models represent fixtures that are controlled channel by channel rather than as strings of pixels: generic DMX devices, floodlights, moving heads, servos and animatronic skulls. Each DMX model has a number of channels, and its settings say which of those channels does what (red, pan, shutter and so on), so effects such as the Moving Head and Servo effects can drive the fixture and the layout can draw it.
+DMX models represent fixtures that are controlled channel by channel rather than as strings of pixels: generic DMX devices, floodlights, moving heads, servos, animatronic skulls and special-effects hardware (fountains, cold sparks, flames, CO2 jets and smoke machines). Each DMX model has a number of channels, and its settings say which of those channels does what (red, pan, shutter and so on), so effects such as the Moving Head and Servo effects can drive the fixture and the layout can draw it.
 
 ## Adding a DMX model
 
@@ -10,9 +10,14 @@ Click the **DMX** button in the model bar and pick the kind of fixture:
 
 | Menu item | Use it for |
 | --- | --- |
-| **General** | Any generic DMX fixture, for example a 3/4-channel RGB(W) light, or a fog or smoke machine. |
+| **General** | Any generic DMX fixture, for example a 3/4-channel RGB(W) light. |
 | **Floodlight** | A multi-channel flood or wash light, drawn as a single light. |
 | **Area Flood** | A floodlight variant with a different layout drawing. Same settings as Floodlight. |
+| **Fountain** | *Experimental.* A line or ring of variable-height water jets with optional valve and RGB/RGBW light channels. See [DMX Fountain, Cold Spark, Flame, CO2 and Smoke Models](DMX-Effect-Models#fountain). |
+| **Cold Spark** | *Experimental.* A line or ring of cold spark machines with an optional arm channel. See [Cold Spark](DMX-Effect-Models#cold-spark). |
+| **Flame** | *Experimental.* A line or ring of flame projectors (or poofers) with an optional safety channel. See [Flame](DMX-Effect-Models#flame). |
+| **CO2 Jet** | *Experimental.* A line or ring of on/off CO2 jets. See [CO2 Jet](DMX-Effect-Models#co2-jet). |
+| **Smoke Machine** | *Experimental.* A line or ring of smoke (fog or low fog) machines. See [Smoke Machine](DMX-Effect-Models#smoke-machine). |
 | **Moving Head Adv** | A moving head drawn with 3D meshes, with detailed pan/tilt motor setup and Position Zones. See [DMX Moving Head Advance](DMX-Moving-Head-Advance). |
 | **Moving Head** | A moving head drawn with a simple 2D or 3D style. |
 | **Servo** | One or more hobby servos (8 or 16 bit), drawn with images. |
@@ -117,6 +122,9 @@ Floodlights and moving heads have these groups.
 | **Jaw Orientation**, **Pan Orientation**, **Tilt Orientation**, **Nod Orientation**, **Eye Up/Down Orientation**, **Eye Left/Right Orientation** | Angle offset for each enabled servo so the model matches the real skull. -360 to 360. |
 | **Eye Brightness Channel** | With Color Channels enabled: the channel for eye brightness, followed by the RGBW eye colour channels. |
 
+> [!NOTE]
+> Fountain, Cold Spark, Flame, CO2 Jet and Smoke Machine models are experimental and subject to change. Their settings, the **Per Head** render style and their Check Sequence limits are described in [DMX Fountain, Cold Spark, Flame, CO2 and Smoke Models](DMX-Effect-Models).
+
 ## Servo settings
 
 Each servo group (on Servo, Servo 3D and Skull models) has:
@@ -132,8 +140,29 @@ Each servo group (on Servo, Servo 3D and Skull models) has:
 
 ![A Moving Head (DmxMovingHeadAdv) model selected on Layout › Models, with Color Properties expanded: Color Type ColorWheel, the wheel channel and each wheel colour with its DMX value](images/layout/dmx-moving-head-color-properties.png)
 
+## Models that follow a moving part (Motion Parent)
+
+Pixels, props or other models can ride on a moving part of a Servo, Servo 3D or Skull model, so in the preview they move with it: pixels on a waving arm, or a pop-up skull's eyes.
+
+1. Lay the model (for example a pixel string or a Custom model) out over the moving part at its **rest position**.
+2. In the model's settings, set **Motion Parent** to the Servo, Servo 3D or Skull model. Only models with moving parts are listed.
+3. Pick the **Motion Part** it follows:
+
+| Motion Parent type | Motion Part choices |
+| --- | --- |
+| Servo | **Servo 1**, **Servo 2**, ... (one per servo) |
+| Servo 3D | **Mesh 1**, **Mesh 2**, ... (one per motion mesh) |
+| Skull | **Head** or **Jaw** |
+
+The model then follows that part's movement in the House Preview as the sequence plays. On the Layout tab it stays where you laid it out, so it can still be placed and edited. A Motion Parent can itself have a Motion Parent (a skull on an arm on a body), up to 8 levels deep.
+
+To share a whole prop, for example a servo plus the pixels that ride on it, select all of its models and use **Export xLights Model** from the right-click menu. They are saved as one multi-model `.xmodel` file; when it is imported (see [Download/Import Models](Download-Import-Models#import-custom)) the models keep their positions relative to one another, and the Motion Parent links between them are kept even when the models are given new names.
+
+<!-- SCREENSHOT: House Preview of a Servo model arm with a pixel line set to Motion Parent = the servo, Motion Part = Servo 1, shown part-way through its swing -->
+
 ## In this section
 
 - [DMX Moving Head Advance](DMX-Moving-Head-Advance)
+- [DMX Fountain, Cold Spark, Flame, CO2 and Smoke Models](DMX-Effect-Models)
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/Dmx*PropertyAdapter.cpp, src-ui-wx/modelproperties/helpers/DmxAbilityPropertyHelpers.cpp, src-ui-wx/modelproperties/helpers/DmxComponentPropertyHelpers.cpp, src-ui-wx/modelproperties/adapters/SkullConfigDialog.cpp, src-ui-wx/modelproperties/adapters/ServoConfigDialog.cpp, src-core/models/DMX/*, src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/models/dmx-model.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/modelproperties/adapters/Dmx*PropertyAdapter.cpp, src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, src-core/models/Model.cpp, src-ui-wx/modelproperties/helpers/DmxAbilityPropertyHelpers.cpp, src-ui-wx/modelproperties/helpers/DmxComponentPropertyHelpers.cpp, src-ui-wx/modelproperties/adapters/SkullConfigDialog.cpp, src-ui-wx/modelproperties/adapters/ServoConfigDialog.cpp, src-core/models/DMX/*, src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/models/dmx-model.md -->

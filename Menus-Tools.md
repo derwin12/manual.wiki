@@ -68,7 +68,22 @@ A few of the checks that are easy to miss:
 |---|---|
 | A single line, arch or other two-point model drawn "backwards", with the green start handle to the right of (or above) the blue end handle | Warning: effects render best with the green square on the left, or on the bottom |
 | A DMX model with a shutter channel whose **Shutter On Value** is 0, so the shutter is never held open and Auto Shutter can't work | Warning |
+| A DMX Fountain, Cold Spark, Flame, CO2 Jet or Smoke Machine whose rendered output breaks one of its hardware limits (see below) | Warning |
 | Two models on the same pixel of one LOR unit ID, or a model running past the last unit ID, on an FPP serial port using **LOR Enhanced** (see [LOR Enhanced on FPP](Coming-from-LOR#lor-enhanced-on-fpp)) | Error |
+
+#### Fountain, Cold Spark, Flame, CO2 and Smoke hardware limits
+
+Check Sequence reads the rendered output of every [DMX Fountain, Cold Spark, Flame, CO2 Jet and Smoke Machine](DMX-Effect-Models) model (experimental) and checks it against limits set on each model, in **Sequence Issues**. Each warning names the model and heads, the number of times and the first time it happens. Render the sequence first: without rendered output these checks are skipped and the report says so.
+
+| Model | Warns when | Limit setting on the model |
+|---|---|---|
+| Fountain | A valve is switched too fast, or (with no valve channel) a pump is restarted too soon after it stopped | **Min Valve Cycle (ms)** / **Min Pump Restart (s)** |
+| Cold Spark | Sparks are fired while the arm channel is outside its window (disarmed), or before the machine has warmed up after arming | **Arm Window Min/Max**, **Warm-Up Time (s)** |
+| Flame | Fire while the safety channel is outside its window, fire from a model with no safety channel, a single burn too long, or burning too much of any minute | **Safety Window Min/Max**, **Require Safety**, **Max Burn (s)**, **Max Duty (%)** |
+| CO2 Jet | A valve opens again too soon, or a single blast is too long | **Min Valve Cycle (ms)**, **Max Blast (s)** |
+| Smoke Machine | A machine runs too long without a break | **Max Run (s)** |
+
+Setting a limit to 0 turns that check off. See [Check Sequence limits](DMX-Effect-Models#check-sequence-limits).
 
 Some checks can be turned off on the **Check Sequence** page of [Preferences](File-Preferences) (for example duplicate universes across controllers, non-contiguous channels on a port, custom model size, transition times). Only turn a check off if you understand what it reports.
 
@@ -144,6 +159,8 @@ Writes a CSV file with a row for each effect in the open sequence and its main a
 ### Export Controller Connections
 
 Writes a spreadsheet (`.xlsx`) of the models connected to each port of each controller - a prop "hookup" list to take outside while wiring.
+
+After you choose the file, you pick the **Fields to Include** (**Port Start Channel**, **Port Universe Start Channel**, **Port Channel Count**, **Port Pixel Count**, **Port Current**, **Model Description**, **Model Start Channel**, **Model Universe Start Channel**, **Model Channel Count**, **Model Pixel Count**, **Model Current** and **Model NULL Pixels**). With **Model NULL Pixels** ticked, a model's start and end null pixels get their own cells ("NULL Pixels:*n*") before and after the model, and the column headings read **Connection 1**, **Connection 2**... instead of **Model 1**, **Model 2**...; serial ports never show null pixels.
 
 ### View Log
 
@@ -243,4 +260,4 @@ Reads the xLights log files to find the show folders you have opened before and 
 - [FPP Connect](FPP-Connect)
 - [Lua Scripting](Lua-Scripting)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/sequencer/MovingHeadSongDialog.cpp, src-core/diagnostics/CheckSequenceReport.cpp, src-ui-wx/setup/MultiControllerUploadDialog.cpp, src-ui-wx/diagnostics/ShowFolderSearchDialog.cpp, src-ui-wx/import_export/VendorMusicDialog.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-core/diagnostics/SequenceChecker.cpp, src-core/models/DMX/DmxModel.cpp, src-core/controllers/ControllerUploadData.cpp); originally from manual chapters/chapter-five-menus/tools/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-core/models/DMX/DmxEmitter.cpp, src-core/models/DMX/DmxFountain.cpp, src-core/models/DMX/DmxColdSpark.cpp, src-core/models/DMX/DmxFlame.cpp, src-core/models/DMX/DmxCO2.cpp, src-core/models/DMX/DmxSmoke.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/sequencer/MovingHeadSongDialog.cpp, src-core/diagnostics/CheckSequenceReport.cpp, src-ui-wx/setup/MultiControllerUploadDialog.cpp, src-ui-wx/diagnostics/ShowFolderSearchDialog.cpp, src-ui-wx/import_export/VendorMusicDialog.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-core/diagnostics/SequenceChecker.cpp, src-core/models/DMX/DmxModel.cpp, src-core/controllers/ControllerUploadData.cpp, src-ui-wx/import_export/ExportSettings.cpp); originally from manual chapters/chapter-five-menus/tools/README.md -->

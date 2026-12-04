@@ -20,7 +20,9 @@ Use **Import Custom** to add a model from an `.xmodel` file (for example one mad
 
 The imported model is the same model type it was exported as. If the `.xmodel` file contains a Custom model, the imported model is also a Custom model.
 
-A single `.xmodel` file can contain more than one model, so several models can be exported and imported together. When such a file is imported, the models keep their positions relative to one another.
+A single `.xmodel` file can contain more than one model, so several models can be exported and imported together. When such a file is imported, the models keep their positions relative to one another, and any [Motion Parent](DMX-Model#models-that-follow-a-moving-part-motion-parent) links between them are kept even if the models are renamed on import. This is how a whole prop, such as a servo and the pixels that ride on it, is shared as one file: select all of its models and use **Export xLights Model** from the right-click menu.
+
+An exported `.xmodel` also carries the files the model uses: the picture of an Image model, a Custom model's background image, DMX model images and 3D mesh (`.obj`) files with their materials and textures, and the images of matrix faces. The file can be shared on its own and still works on another computer. When you import it (including importing faces from an `.xmodel`), those files are put in the show folder's `modeldownload/<model name>` folder and the model points to them there. If that folder already holds different files of the same name, a new folder (`<model name>-2` and so on) is used, so nothing is overwritten.
 
 ## Download
 
@@ -60,4 +62,4 @@ To copy models from another show, right-click the preview and choose **Import Pr
 
 **Import LOR S5 Models/Groups** on the same menu imports from a Light-O-Rama S5 preview.
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/import_export/VendorModelDialog.cpp, src-ui-wx/model/ImportPreviewsModelsDialog.cpp); originally from manual chapters/chapter-four-tabs/download-import-models.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-core/models/ModelManager.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/import_export/VendorModelDialog.cpp, src-ui-wx/model/ImportPreviewsModelsDialog.cpp, src-core/XmlSerializer/XModelFiles.cpp, src-ui-wx/model/ModelFacesPanel.cpp); originally from manual chapters/chapter-four-tabs/download-import-models.md -->

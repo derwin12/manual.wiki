@@ -12,6 +12,7 @@ The top of the panel shows a preview of the current image (animated for GIFs) an
 
 - **Select...** opens the media picker, where you choose an image already used by the sequence or add a new one. Supported files are GIF, JPG/JPEG, PNG, WebP, BMP and SVG. SVG images are drawn sharp at the model's size rather than scaled from a bitmap.
 - **AI Generate...** creates an image with an AI image service (set one up in [Services](Preferences-Services)) and uses it.
+  You can also right-click a lyric phrase and choose **Generate AI Image for Phrase...** to add a Pictures effect with an image generated from the phrase, timed to it (see [Timing Tracks](Timing-Tracks#creating-and-editing-marks)).
 - The **X** button clears the image.
 
 Images can be stored inside the `.xsq` (embedded) or referenced from disk, and are managed on the [Media tab of Sequence Settings](Sequence-Settings#media). They are loaded once when the sequence opens and cached for rendering.
@@ -59,4 +60,4 @@ Matrix faces in the [Faces effect](Effect-Faces) have the same movement, positio
 - [Shape effect](Effect-Shape)
 - [Changing An Effect](Changing-An-Effect)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Pictures.json, src-core/effects/PicturesEffect.cpp, src-ui-wx/effectpanels/PicturesPanel.cpp); originally generated from effectmetadata -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (resources/effectmetadata/Pictures.json, src-core/effects/PicturesEffect.cpp, src-ui-wx/effectpanels/PicturesPanel.cpp, src-ui-wx/sequencer/EffectsGrid.cpp); originally generated from effectmetadata -->

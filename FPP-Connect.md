@@ -143,8 +143,10 @@ The upload runs in steps:
 An **Upload Progress** window shows:
 
 - the current step and sequence, the overall progress, the elapsed time and the time left;
-- a list of each finished step with a result for each device: **Uploaded** (with the time taken), **Already up to date**, or **Failed** with the reason;
+- a **Completed** list of each finished step with a result for each device: **Uploaded** (with the time taken), **Already up to date**, or **Failed** with the reason. Under each device, the sequence's media file is listed as uploaded (with its size), already up to date, or not found; a device that only needed the audio shows **Uploaded media**;
 - a summary at the end, such as "3 uploaded, 1 already up to date, 0 failed", with the total time.
+
+A divider between the device progress bars and the **Completed** list can be dragged to give either more room; extra window height goes to the list. xLights remembers where you left the divider.
 
 **Cancel** stops the upload. Upload and discovery problems are written to the log with extra detail, which helps when asking for help.
 
@@ -159,4 +161,4 @@ An **Upload Progress** window shows:
 - [Batch Render](Menus-Tools#batch-render)
 - [Configure Matrix Panels](Configure-Matrix-Panels)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/controllers/FPPConnectDialog.cpp, src-ui-wx/controllers/FPPUploadProgressDialog.cpp, src-core/controllers/FPP.cpp, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/xLightsMain.cpp); originally from manual chapters/chapter-five-menus/tools/fpp-connect.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/controllers/FPPConnectDialog.cpp, src-ui-wx/controllers/FPPUploadProgressDialog.cpp, src-core/controllers/FPP.cpp, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/xLightsMain.cpp); originally from manual chapters/chapter-five-menus/tools/fpp-connect.md -->

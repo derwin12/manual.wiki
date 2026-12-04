@@ -2,7 +2,7 @@
 
 [Menus](Menus) › **File**
 
-The **File** menu creates, opens, saves and closes sequences, opens the Preferences, Sequence Settings and Key bindings dialogs, exports a video of the House Preview, changes the show folder, and backs up or restores the show folder. New Sequence, Open Sequence, Save, Save As and Select Show Folder also have buttons on the main toolbar.
+The **File** menu creates, opens, saves and closes sequences, opens the Preferences, Sequence Settings and Key bindings dialogs, exports a video of the House Preview, changes the show folder, and backs up or restores the show folder. When live collaboration is turned on, it also hosts and joins [live collaboration](Live-Collaboration) sessions. New Sequence, Open Sequence, Save, Save As and Select Show Folder also have buttons on the main toolbar.
 
 ![File menu](images/menus/file-menu.png)
 
@@ -14,6 +14,7 @@ The **File** menu creates, opens, saves and closes sequences, opens the Preferen
 | **Save** | Ctrl+S | Saves the open sequence (rendering first if **Render on Save** is on) |
 | **Save Sequence As** | | Saves the open sequence under a new name |
 | **Close Sequence** | | Closes the open sequence, offering to save changes |
+| **Collaborate** | | *Only when **Live collaboration (beta)** is on.* Host or join a live session where several people edit one sequence at once. See [below](#collaborate) |
 | **Preferences...** | Ctrl+, | Global xLights settings. See [Preferences](File-Preferences) |
 | **Sequence Settings** | | Settings for the open sequence. See [Sequence Settings](Sequence-Settings) |
 | **Key bindings** | | Edit keyboard shortcuts |
@@ -84,6 +85,20 @@ If **Backup On Save** is ticked in [Preferences › Backup](Preferences-Backup),
 ## Close Sequence
 
 Closes the open sequence. If there are unsaved changes, a dialog offers **Save Changes**, **Discard Changes** or Cancel (which returns you to the sequence).
+
+## Collaborate
+
+Only shown when **Live collaboration (beta)** is ticked in [Preferences › Other](Preferences-Other#live-collaboration-beta) (off by default), or while a session is running. See [Live Collaboration](Live-Collaboration).
+
+| Item | What it does |
+|---|---|
+| **Host Session...** | Lets others on this network edit the open sequence with you, using a pairing code |
+| **Host via SharePlay - Start in FaceTime Call** / **Host via SharePlay - Invite with Messages...** | *macOS only.* Edits the open sequence with the people in a FaceTime call or Messages conversation |
+| **Join Session...** | Joins a sequence someone on this network (or, on a Mac, in your SharePlay call) is hosting. On Windows and Linux you can also join by address |
+| **Session Window...** | Shows the session's pairing code, participants and roles |
+| **End Session** / **Leave Session** | The host ends the session for everyone; others leave it |
+
+While you are in a session, closing the sequence ends the session (host) or leaves it, and on a computer that joined, **Save** works as **Save As**.
 
 ## Preferences
 
@@ -171,4 +186,4 @@ Closes xLights. If there are unsaved changes to the sequence, layout, controller
 - [Sequence Settings](Sequence-Settings)
 - [Backup and Recovery](Backup-and-Recovery)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/xLightsMain.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp, src-ui-wx/app-shell/TabSetup.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/app-shell/KeyBindingEditDialog.cpp, src-ui-wx/app-shell/SaveChangesDialog.cpp, src-ui-wx/setup/ShowDirectoriesDialog.cpp, src-ui-wx/layout/HousePreviewExportOptionsDialog.cpp); originally from manual chapters/chapter-five-menus/file/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/app-shell/Collaboration.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/import_export/SeqFileUtilities.cpp, src-ui-wx/app-shell/TabSetup.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/app-shell/KeyBindingEditDialog.cpp, src-ui-wx/app-shell/SaveChangesDialog.cpp, src-ui-wx/setup/ShowDirectoriesDialog.cpp, src-ui-wx/layout/HousePreviewExportOptionsDialog.cpp); originally from manual chapters/chapter-five-menus/file/README.md -->

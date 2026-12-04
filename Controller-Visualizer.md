@@ -44,20 +44,22 @@ controller configuration.
 
 Drag a model from the list on the right onto a port on the left. Drag models between ports to move them.
 
+To move everything on a port at once, drag the port's label (the box on the left naming the port) onto another port of the same kind (pixel or serial). Every model on it moves to that port, after the models already there.
+
 > [!NOTE]
 > If a model takes the wrong number of ports, change its string count in the Layout tab,
 > or use **Change String Count** below.
 
 ## Removing Models
 
-Drag a model from its port on the left back to the model list on the right.
+Drag a model from its port on the left back to the model list on the right. Drag a port's label onto the model list to remove every model on that port.
 
 ## Right-Click Menu
 
 Right-clicking in the controller area always offers:
 
 - **Print...**: opens a print preview where you choose paper size, orientation, box size and *Fit to Page*.
-- **Save As Spreadsheet...**: saves the controller's port layout as an `.xlsx` file.
+- **Save As Spreadsheet...**: saves the controller's port layout as an `.xlsx` file. You first pick the **Fields to Include** (**Port Start Channel**, **Port Universe Start Channel**, **Port Channel Count**, **Port Pixel Count**, **Port Current**, **Model Description**, **Model Start Channel**, **Model Universe Start Channel**, **Model Channel Count**, **Model Pixel Count**, **Model Current** and **Model NULL Pixels**). With **Model NULL Pixels** ticked, a model's start and end null pixels get their own cells ("NULL Pixels:*n*") before and after the model, and the column headings read **Connection 1**, **Connection 2**... instead of **Model 1**, **Model 2**...; serial ports never show null pixels.
 - **Remove All Models From Controller**.
 - **Add Serial Adapter Port...**: for FPP controllers, adds a USB serial adapter port (see [USB / Serial Controller](USB-Controller#serial-ports-on-fpp-controllers)).
 
@@ -109,4 +111,4 @@ then repeating (green E, ...).
 
 ![Smart receiver colours](images/manual/image-801.png)
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/setup/ControllerModelDialog.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/controller-visualizer.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/setup/ControllerModelDialog.cpp, src-ui-wx/import_export/ExportSettings.cpp, src-core/controllers/ControllerUploadData.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/controller-visualizer.md -->

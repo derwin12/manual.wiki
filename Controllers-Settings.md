@@ -76,6 +76,13 @@ of the preview the first time; drag it into place on the Controllers page.
   remotes use [FPP Connect](FPP-Connect).
 
 > [!NOTE]
+> I Light That (ILT) controllers: the upload includes each model's pixel grouping, zig zag and start/end
+> null pixels. xLights first asks the board which of these its firmware supports; if a model uses one it
+> doesn't, or grouping and null pixels make a port longer than the board allows, the upload stops with an
+> *ILightThat Upload Error* naming the model or port, and nothing is sent. Update the board's firmware or
+> remove the setting.
+
+> [!NOTE]
 > Visualise and Upload are not available when two Ethernet controllers share the same IP address.
 > This is allowed but not recommended.
 
@@ -102,4 +109,4 @@ FPP-based controllers (Pi hats, BeagleBone capes, FPP players) also have:
 - [NULL Controller](NULL-Controller)
 - [Controller Visualizer](Controller-Visualizer)
 
-<!-- maintained-in-wiki: rewritten for xLights 2026.19, updated for 2026.21 from source (src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, layout/ControllerListPanel.cpp, app-shell/TabSetup.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/README.md -->
+<!-- maintained-in-wiki: rewritten for xLights 2026.19, updated for 2026.22 from source (src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, layout/ControllerListPanel.cpp, app-shell/TabSetup.cpp, src-core/controllers/ILightThat.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/README.md -->

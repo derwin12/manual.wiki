@@ -31,6 +31,8 @@ To add a model:
 2. Click on the preview and drag. The model is drawn as you drag.
 3. Release the mouse. The model is added to the Models list and its settings appear in the properties pane.
 
+Click a model button twice to keep it selected, so you can draw several models of that type one after another. Press **Esc** to leave the drawing tool (for example after picking **Single Line** by mistake) without drawing anything.
+
 Depending on the type of model, it has four, three or two handles.
 
 In this image the candy canes have three handles. The bottom left (green) marks the start of the model, the bottom right (blue) marks the end, and the top center is used to rotate the model.
@@ -118,7 +120,7 @@ Right-click a model in the preview or in the Models list. Some items only appear
 | **Wire to Closest Controller with Open Port** | Assigns the model to the nearest controller that has enough free pixel ports in a row for all its strings |
 | **Export as Custom xLights Model** | Saves a built-in model type as a Custom model `.xmodel`. Use it if you wired a prop in a way the built-in type does not support |
 | **Export as 3D Custom xLights Model** | Same, keeping depth, for models that support it |
-| **Export xLights Model** | Saves the model as an `.xmodel` file |
+| **Export xLights Model** | Saves the model as an `.xmodel` file. With several models selected, saves them all in one multi-model `.xmodel` (for example a servo prop and the pixels that follow it; see [Download/Import Models](Download-Import-Models#import-custom)) |
 | **Export Faces/States/SubModels** | Copies this model's faces, states and submodels to other models you pick. It replaces what those models had and cannot be undone |
 | **Add to Existing Groups** / **Remove from Existing Groups** / **Create Group** | Group membership. In the Models list these are **Add Selections to Existing Groups** and **Create Group from Selections** |
 | **Flip Horizontal** / **Flip Vertical** | Mirror the model |
@@ -177,6 +179,7 @@ Change the settings you want and click **OK**: each setting you changed is copie
 - [Cube Model](Cube-Model)
 - [Custom Model](Custom-Model)
 - [DMX Model](DMX-Model)
+- [DMX Fountain, Cold Spark, Flame, CO2 and Smoke Models](DMX-Effect-Models)
 - [Image Model](Image-Model)
 - [Icicles Model](Icicles-Model)
 - [Label Model](Label-Model)
@@ -190,4 +193,4 @@ Change the settings you want and click **OK**: each setting you changed is copie
 - [Window Frame Model](Window-Frame-Model)
 - [Wreath Model](Wreath-Model)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/model/WiringDialog.cpp, src-ui-wx/modelproperties/BulkEditModelPropertiesDialog.cpp); originally from manual chapters/chapter-four-tabs/models/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/model/WiringDialog.cpp, src-ui-wx/modelproperties/BulkEditModelPropertiesDialog.cpp); originally from manual chapters/chapter-four-tabs/models/README.md -->
