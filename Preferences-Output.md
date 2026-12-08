@@ -4,6 +4,8 @@
 
 The **Output** page controls how xLights sends data to your controllers, which network port its API listens on, and who may drive xLights through it.
 
+![Preferences > Output page](images/menus/preferences-output.png)
+
 | Setting | Meaning |
 |---|---|
 | **Use Frame Sync** | Send a sync packet at the end of each frame (see below) |
@@ -54,4 +56,4 @@ Whether changes made through the automation API need your approval. xLights asks
 
 **This computer only** (the default since 2026.22) makes the API listen on 127.0.0.1, so only programs on this computer can reach it. To drive xLights from another machine, choose **Other computers too**. Other computers still need your approval to change anything unless **API Edit Approval** is **Never**.
 
-<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/preferences/OutputSettingsPanel.cpp, documentation/xlDo Commands.txt, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/automation/xLightsAutomations.cpp, src-ui-wx/automation/xLightsMCPServer.cpp); originally from manual chapters/chapter-five-menus/file/settings/output.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source, screenshot from xLights 2026.22.1 (src-ui-wx/preferences/OutputSettingsPanel.cpp, documentation/xlDo Commands.txt, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/automation/xLightsAutomations.cpp, src-ui-wx/automation/xLightsMCPServer.cpp); originally from manual chapters/chapter-five-menus/file/settings/output.md -->

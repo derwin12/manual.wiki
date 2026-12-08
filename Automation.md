@@ -28,6 +28,8 @@ The MCP server supports protocol versions 2026-07-28, 2025-11-25, 2025-06-18 and
 
 Two settings on [Preferences › Output](Preferences-Output) decide who can reach xLights and who has to ask first.
 
+![Preferences > Output with API Edit Approval and API Access From](images/menus/preferences-output.png)
+
 | Setting | Choices | Meaning |
 |---|---|---|
 | **API Access From** | **This computer only** (default), **Other computers too** | With **This computer only**, xLights listens on 127.0.0.1, so programs on other computers can't reach it at all. Choose **Other computers too** to drive xLights from another machine |
