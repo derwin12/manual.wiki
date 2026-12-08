@@ -19,7 +19,7 @@ The Tools menu holds the utilities that work on your hardware, your show folder 
 | **FPP Connect** | Uploads sequences, media and configuration to Falcon Player. See [FPP Connect](FPP-Connect) |
 | **Bulk Controller Upload** | Uploads the configuration to several controllers at once |
 | **HinksPix Export** | Writes sequences and schedules for HinksPix controllers |
-| **Run Scripts** | Runs Lua automation scripts. See [Lua Scripting](Lua-Scripting) |
+| **Run Scripts** | Runs Lua automation scripts. See [Lua Scripting](Lua-Scripting) and [Automation](Automation) |
 | **Export Models** | Writes a spreadsheet of your models |
 | **Export Effects** | Writes a CSV of the effects in the open sequence |
 | **Export Controller Connections** | Writes a spreadsheet of what is plugged into each controller port |
@@ -37,6 +37,7 @@ The Tools menu holds the utilities that work on your hardware, your show folder 
 | **Prepare Audio** | Builds an audio file from a Reaper or xAudio edit list |
 | **User Lyric Dictionary** | Adds your own words to the lyric phoneme dictionary |
 | **Search for Show Folders** | Finds show folders you have used before |
+| **End Automation Edit Sessions** | Stops the scripts and AI assistants you allowed to edit the open sequence or layout. Greyed out while none is allowed. See [Automation](Automation#edit-sessions) |
 
 The most used tools are also on the **Tools Toolbar** (**Test**, **Check Sequence**, **Package Sequence**, **Batch Render**, **FPP Connect**, **Bulk Controller Upload** and **View Log**), which you can show or hide from [View › Toolbars](Menus-View#toolbars).
 

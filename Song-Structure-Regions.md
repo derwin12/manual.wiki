@@ -98,4 +98,7 @@ A sequence can hold more than one arrangement of regions, for example a coarse v
 > [!NOTE]
 > Song structure is saved with the sequence, so your regions and views are there the next time you open it.
 
+> [!TIP]
+> Scripts and AI assistants can read and replace the song structure through [Automation](Automation), as one undo step.
+
 <!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/sequencer/TimeLine.cpp, RowHeading.cpp, EffectsGrid.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-core/render/SongStructureManager.h, README.txt); originally from manual chapters/chapter-four-sequencer/song-structure-regions.md -->

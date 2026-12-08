@@ -20,7 +20,7 @@ On Windows and Linux the dialog lists its pages down the left side, each with an
 | [View](Preferences-View) | Icon, handle and palette sizes, Effect Assist, House Preview behaviour, zooming |
 | [Effects Grid](Effects-Grid) | Sequencer grid spacing, effect backgrounds, snapping, double-click and paste behaviour |
 | [Sequences](Preferences-Sequences) | Render on save, render cache, autosave, FSEQ format and folders, media folders, default view |
-| [Output](Preferences-Output) | Frame sync, network interface, duplicate frame suppression, API port |
+| [Output](Preferences-Output) | Frame sync, network interface, duplicate frame suppression, API port, API edit approval and access |
 | [Check Sequence](#check-sequence) | Turn individual Check Sequence warnings off |
 | [Random Effects](#random-effects) | Which effects **Create Random Effects** may use |
 | [Colors](Preferences-Colors) | The colours used in the sequencer and layout, and colour themes |

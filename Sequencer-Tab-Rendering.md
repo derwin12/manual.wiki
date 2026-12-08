@@ -106,4 +106,7 @@ These environment variables, set before starting xLights, write extra details to
 | `XL_RENDER_MEM=1` | Reports what a render is spending memory on, and when the engine cuts back the frames it renders at once to save memory |
 | `XL_NO_NATIVE_SHADER=1` | macOS and iPad: render the Shader effect through the older OpenGL path instead of natively on Metal |
 
+> [!TIP]
+> Scripts and AI assistants can render the sequence, check the render status and export frames, contact sheets, MP4 clips and animated GIFs through [Automation](Automation).
+
 <!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-core/models/DMX/DmxEmitter.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-core/render/RenderEngine.cpp, src-core/effects/SPIRVShaderEffect.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/rendering.md -->

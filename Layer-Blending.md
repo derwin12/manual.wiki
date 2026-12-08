@@ -141,4 +141,7 @@ With Canvas ticked, click **Layers ...** to open **Choose canvas layers ...** an
 
 ![The Choose canvas layers ... dialog for a Warp effect on a six-layer group, with Layer 2 and Layer 3 ticked](images/sequencer/canvas-layers-dialog.png)
 
+> [!TIP]
+> Scripts and AI assistants can insert, delete and name layers and edit effects on them through [Automation](Automation).
+
 <!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/BlendingPanel.cpp, resources/effectmetadata/shared/Blending.json, src-ui-wx/sequencer/LayerSelectDialog.cpp, src-core/render/PixelBuffer.cpp); originally from manual chapters/chapter-four-sequencer/layers/layer-blending.md -->

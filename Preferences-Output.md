@@ -2,7 +2,7 @@
 
 [Menus](Menus) › [File](Menus-File) › [Preferences](File-Preferences) › **Output**
 
-The **Output** page controls how xLights sends data to your controllers and which network port its API listens on.
+The **Output** page controls how xLights sends data to your controllers, which network port its API listens on, and who may drive xLights through it.
 
 | Setting | Meaning |
 |---|---|
@@ -10,6 +10,8 @@ The **Output** page controls how xLights sends data to your controllers and whic
 | **Force Local IP** | Send network output from a particular network adapter (see below) |
 | **Duplicate Frames to Suppress** | **None**, **10**, **20** or **40** (see below) |
 | **API Port** | **Disabled**, **Port A (49913)** or **Port B (49914)** (see below) |
+| **API Edit Approval** | **Auto (web pages and other computers)**, **Always** or **Never** (see below) |
+| **API Access From** | **This computer only** or **Other computers too** (see below) |
 
 ## Use Frame Sync
 
@@ -35,4 +37,21 @@ The port xLights listens on for remote control:
 
 **Port A (49913)** is the usual choice. If you run two copies of xLights at once, set the second one to **Port B (49914)** so each can be reached separately. **Disabled** turns the listener off.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/preferences/OutputSettingsPanel.cpp, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/automation/xLightsAutomations.cpp, src-ui-wx/automation/xLightsMCPServer.cpp); originally from manual chapters/chapter-five-menus/file/settings/output.md -->
+## API Edit Approval
+
+Whether changes made through the automation API need your approval. xLights asks with an **Automation Edit Request** prompt (see [Automation](Automation#who-may-change-things)).
+
+| Choice | Asks before |
+|---|---|
+| **Auto (web pages and other computers)** | Web pages and other computers change anything, and any program edits the open sequence or layout live (an edit session). The older commands from programs on this computer, such as `addEffect` or `runScript`, don't ask |
+| **Always** | Any program outside xLights changes anything |
+| **Never** | Nothing: the prompts are off and every caller is trusted |
+
+> [!CAUTION]
+> **Never** trusts every caller, including any web page open in your browser and, with **API Access From** set to **Other computers too**, other computers: they can run scripts and uploads and read the replies. **Auto** is recommended. Scripts run inside xLights never ask.
+
+## API Access From
+
+**This computer only** (the default since 2026.22) makes the API listen on 127.0.0.1, so only programs on this computer can reach it. To drive xLights from another machine, choose **Other computers too**. Other computers still need your approval to change anything unless **API Edit Approval** is **Never**.
+
+<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/preferences/OutputSettingsPanel.cpp, documentation/xlDo Commands.txt, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/automation/xLightsAutomations.cpp, src-ui-wx/automation/xLightsMCPServer.cpp); originally from manual chapters/chapter-five-menus/file/settings/output.md -->

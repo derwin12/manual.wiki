@@ -61,6 +61,7 @@
   - [[Command Palette|Command-Palette]]
   - [[Song Structure Regions|Song-Structure-Regions]]
   - [[Live Collaboration|Live-Collaboration]]
+  - [[Automation|Automation]]
 - [[Menus|Menus]]
   - [[File|Menus-File]]
   - [[Edit|Menus-Edit]]

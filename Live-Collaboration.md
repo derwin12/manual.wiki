@@ -240,6 +240,7 @@ xLights for iPad works the same way, with these differences:
 ## See Also
 
 - [Shared Show Folders](Shared-Show-Folders)
+- [Automation](Automation#while-a-client-works): scripts and AI assistants show up like collaborators
 - [Menus › File](Menus-File#collaborate)
 - [Preferences › Other](Preferences-Other)
 - [Edit menu: what Undo covers](Menus-Edit#what-undo-covers)

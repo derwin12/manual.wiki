@@ -100,4 +100,7 @@ The thumbnails at the bottom of the dialog are the `.xvc` files xLights finds in
 
 **View › Windows › Value Curves** (default key **Alt+F12**) opens a window with a button for each saved curve. Drag a button onto any value curve button in the effect, layer or color panels to apply that curve.
 
+> [!TIP]
+> Scripts and AI assistants can ask xLights to describe every value curve type and set value curves on effects through [Automation](Automation).
+
 <!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/shared/dialogs/ValueCurveDialog.cpp, src-ui-wx/shared/controls/ValueCurveButton.cpp, src-ui-wx/shared/controls/ValueCurvesPanel.cpp, src-ui-wx/effectpanels/EffectPanelUtils.cpp, src-core/render/ValueCurve.h, app-shell/KeyBindings.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/value-curves.md -->

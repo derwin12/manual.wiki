@@ -102,6 +102,9 @@ FPP-based controllers (Pi hats, BeagleBone capes, FPP players) also have:
 > [!NOTE]
 > Controller changes are saved with the Layout tab's **Save** button. In a shared show folder, xLights asks before replacing controller changes someone else saved, can merge them with yours, and brings their saved changes in while you work; the status bar shows when someone else is editing the controllers. See [Shared Show Folders](Shared-Show-Folders).
 
+> [!TIP]
+> Scripts and AI assistants can wire models to controller ports or start channels through [Automation](Automation), after you allow them. Each change is one step on the Layout tab's **Undo**.
+
 ## In This Section
 
 - [USB / Serial Controller](USB-Controller)

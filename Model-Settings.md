@@ -228,6 +228,9 @@ Two-point models (lines, arches, canes) show **WorldX/Y/Z** and the two end poin
 > [!TIP]
 > If a model has "disappeared", shrunk to nothing or is hidden behind another model, typing larger values here can help you find it again.
 
+> [!TIP]
+> Scripts and AI assistants can set any model property through [Automation](Automation), after you allow them, and can describe every setting of each model type.
+
 ## In This Section
 
 - [Setting Start Channels](Setting-Start-Channels)

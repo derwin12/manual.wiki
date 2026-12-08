@@ -74,6 +74,6 @@ Type a **Prompt**, set any **Options** the service offers (for example the model
 > Which features are available depends on the services you have enabled and on your platform. If no service is enabled for a feature, its menu items and buttons are hidden or report that no service is configured.
 
 > [!TIP]
-> The **API Port** on the [Output](Preferences-Output) page is a different thing: it lets AI tools outside xLights (through its MCP server) drive xLights, rather than xLights calling an AI service.
+> The **API Port** on the [Output](Preferences-Output) page is a different thing: it lets AI tools outside xLights (through its MCP server) drive xLights, rather than xLights calling an AI service. See [Automation](Automation). On iPad that is **Settings › Automation** (off by default).
 
 <!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/preferences/ServicesPanel.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-core/ai/ServiceManager.cpp, src-core/ai/chatGPT.cpp, src-core/ai/claude.cpp, src-core/ai/gemini.cpp, src-core/ai/ollama.cpp, src-core/ai/GenericClient.cpp, src-core/ai/AppleIntelligence.cpp, src-core/ai/OpenVINOService.cpp, src-core/ai/aiType.h, src-ui-wx/ai/AIImageDialog.cpp, src-ui-wx/ai/AIColorPaletteDialog.cpp, src-ui-wx/effectpanels/PicturesPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/services.md -->

@@ -184,4 +184,7 @@ If imported submodels have the same names as existing ones, xLights asks whether
 - Expand a model in the Layout tab's Models list to see its submodels. Right-click a submodel in a group for **Add/Edit SubModel Alias**.
 - [FPP Connect](FPP-Connect) model upload also sends submodels and model groups, so FPP 10 and later can run overlay effects on them.
 
+> [!TIP]
+> Scripts and AI assistants can create, rename and delete submodels, faces and states through [Automation](Automation), after you allow them. Each change is one step on the Layout tab's **Undo**.
+
 <!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/model/SubModelsPanel.cpp, src-ui-wx/layout/LayoutPanel.cpp, src-ui-wx/app-shell/Collaboration.cpp, ModelDefinitionsDialog.cpp, NodeSelectGrid.cpp, SubModelGenerateDialog.cpp, src-core/models/SubModelSymmetrize.cpp); originally from manual chapters/chapter-four-tabs/sub-models.md -->

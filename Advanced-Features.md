@@ -57,6 +57,7 @@ Each result shows the matching `name=value`, the effect's start and end times, t
 | [Command Palette](Command-Palette) | **Ctrl+Shift+K** (**Cmd+Shift+K** on macOS): search for and run any menu command or add any effect by typing |
 | [Keyboard Shortcuts](Keyboard-Shortcuts) | Every default key, and how to change them |
 | [Lua Scripting](Lua-Scripting) | **Tools › Run Scripts**: automate xLights with Lua scripts |
+| [Automation](Automation) | Drive xLights from other programs and AI assistants (xlDo, REST, MCP), and approve their edits |
 | [Effect Symbols](Changing-An-Effect#effect-symbols) | Define an effect once and link many effects to it, so editing one changes them all |
 | [Effect Presets](Effect-Presets) | Save effects (with their settings and layers) to reuse and share |
 | [Value Curves](Value-Curves) | Make an effect setting change over the length of the effect |

@@ -195,4 +195,7 @@ Several effects and tools read timing tracks directly:
 - **Tools › Generate Moving Head Effects** adds sparse white moving head effects (sweeps on section changes, chorus ping-pong, an outro, and dark move-into-position time) from a **Bars timing track** and an optional **Sections timing track**, such as those made by the Vamp bar and segmenter plugins ([Moving Head effect](Effect-MovingHead)).
 - **Fill Region from Timing Marks** copies an effect onto each mark of the active track inside a [Song Structure Region](Song-Structure-Regions#filling-a-region-from-timing-marks).
 
+> [!TIP]
+> Scripts and AI assistants can read and write timing tracks and lyrics, and save a music analysis (beats, onsets, highlights) as a timing track, through [Automation](Automation).
+
 <!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-core/render/SequenceElementCommands.h, NewTimingDialog.cpp, MetronomeLabelDialog.cpp, NoteImportDialog.cpp, LRCLIBSearchDialog.cpp, AutoLabelDialog.cpp, EffectsGrid.cpp, MainSequencer.cpp, tabSequencer.cpp, MovingHeadSongDialog.cpp, app-shell/KeyBindings.cpp, import_export/SeqFileUtilities.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/timing-tracks.md -->

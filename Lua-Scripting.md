@@ -96,7 +96,7 @@ Some useful groups of commands:
 - **Exporting models** - `exportModel` and `exportModelWithRender` take a `format`, including the video formats `mp4highquality` (High Quality MP4), `losslessrgb` (Lossless RGB), `prores4444` (ProRes 4444) and `hdprores` (HD ProRes).
 - **Media** - `getMedia` lists the media a sequence uses, `embedMedia` and `extractMedia` embed it in or extract it from the sequence in bulk, and `getMediaIssues` / `convertMedia` find and convert media that won't play on every platform.
 
-The full list of commands and their parameters is in [xlDo Commands.txt](https://github.com/xLightsSequencer/xLights/blob/master/documentation/xlDo%20Commands.txt) in the xLights repository.
+Since 2026.22 they include the live-editing commands described on [Automation](Automation#what-automation-can-do); scripts run inside xLights need no edit session or approval. The full list of commands and their parameters is in [xlDo Commands.txt](https://github.com/xLightsSequencer/xLights/blob/master/documentation/xlDo%20Commands.txt) in the xLights repository.
 
 ### Example: render every sequence you pick
 
