@@ -78,13 +78,16 @@ When memory use gets close to the limit at which the operating system would clos
 | **Filter** | *Recursive Search* (include subfolders) or *Only Show Directory* |
 | **Folder** | Limit the list to one subfolder |
 | **Force High Definition** | On by default. Renders at full definition even when xLights is set to the low-definition render |
-| Right-click the list | **Select All**, **Select None**, **Select Highlighted**, **Deselect Highlighted**, **Select From FPP Playlist** |
+| **Check for Missing/Relocated Files** | On by default, and remembered. Checks each sequence for missing or relocated referenced files as it renders and lists them in the progress window's **Issues** column. Untick it to skip the check, which can be slow on a show folder on a network drive or cloud storage |
+| Right-click the list | **Select All**, **Select None**, **Select Highlighted**, **Deselect Highlighted**, **Select All In "*folder*"** (every sequence in the right-clicked sequence's folder), **Select From FPP Playlist** |
 
 ![Batch Render with the list right-click menu open](images/sequencer/batch-render-dialog.png)
 
-Click **Ok** to start. A **Batch Render** window lists each sequence with its status (*Waiting*, *Rendering...*, *Rendered*, *Failed*) and time, the overall progress and an estimate of the time left. **Stop** abandons the sequence being rendered (its `.fseq` is not saved), **Copy Results** copies the list to the clipboard, and **Close** closes the window when done. The total time is also written to the log.
+Click **Ok** to start. A **Batch Render** window lists each sequence with its status (*Waiting*, *Rendering...*, *Rendered*, *Failed*) and time, the overall progress and an estimate of the time left. Its **Issues** column flags each sequence, as it renders, that uses a file that can't be found (*Missing: file*) or media found in a different place (*Relocated: old path -> new path*), so you can fix those sequences afterwards. **Stop** abandons the sequence being rendered (its `.fseq` is not saved), **Copy Results** copies the list (with the issues) to the clipboard, and **Close** closes the window when done. The total time is also written to the log.
 
 ![Batch Render progress window](images/menus/batch-render-progress.png)
+
+<!-- SCREENSHOT: Batch Render progress window with the Issues column showing a Missing: entry for one sequence -->
 
 **Bell on render completion or error** in **Preferences › Effects Grid** rings when a render or batch render finishes or fails.
 
@@ -109,4 +112,4 @@ These environment variables, set before starting xLights, write extra details to
 > [!TIP]
 > Scripts and AI assistants can render the sequence, check the render status and export frames, contact sheets, MP4 clips and animated GIFs through [Automation](Automation).
 
-<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-core/models/DMX/DmxEmitter.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-core/render/RenderEngine.cpp, src-core/effects/SPIRVShaderEffect.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/rendering.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-ui-wx/wxsmith/BatchRenderDialog.wxs, src-core/models/DMX/DmxEmitter.cpp, src-ui-wx/app-shell/TabSequence.cpp, src-ui-wx/sequencer/Waveform.cpp, src-ui-wx/sequencer/EffectsGrid.cpp, src-ui-wx/sequencer/RowHeading.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/preferences/SequenceFileSettingsPanel.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp, src-ui-wx/xLightsMain.cpp, src-core/render/RenderEngine.cpp, src-core/effects/SPIRVShaderEffect.cpp, README.txt); originally from manual chapters/chapter-four-sequencer/rendering.md -->

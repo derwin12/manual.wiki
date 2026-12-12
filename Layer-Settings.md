@@ -41,7 +41,7 @@ The styles offered depend on the type of model.
 | **Single Line** | All the strings end to end on a one-pixel-high line |
 | **As Pixel** | The whole model as one pixel |
 
-Some models add their own: Stars have *Layer Star*, Poly Lines have *Line Segments*, and Custom and Cube models have stacked, overlaid and per-side styles (for example *Stacked X Horizontally*, *Overlaid Z*, *Unique X and Y X*, *Front Side*).
+Some models add their own: Stars have *Layer Star*, Poly Lines have *Line Segments*, Custom and Cube models have stacked, overlaid and per-side styles (for example *Stacked X Horizontally*, *Overlaid Z*, *Unique X and Y X*, *Front Side*), DMX Servo and Servo 3D models have *Per Servo* (one pixel per servo, so pixel effects move the servos; see [DMX Model](DMX-Model#moving-servos-with-pixel-effects-per-servo)), and the DMX Fountain, Cold Spark, Flame, CO2 Jet and Smoke Machine models have *Per Head* (see [Per Head render style](DMX-Effect-Models#per-head-render-style)).
 
 **Model groups** offer the model styles plus:
 
@@ -133,4 +133,4 @@ Roto-Zoom rotates the effect in 3D and zooms it.
 > [!TIP]
 > Choose the *None - Reset* preset to clear the Roto-Zoom settings before trying another combination, or when the rotation or zoom doesn't behave as you expect.
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/sequencer/BufferPanel.cpp, src-ui-wx/sequencer/SubBufferPanel.cpp, src-ui-wx/sequencer/BufferSizeDialog.cpp, resources/effectmetadata/shared/Buffer.json, src-core/models/Model.cpp, src-core/models/ModelGroup.cpp, src-core/render/PixelBuffer.cpp); originally from manual chapters/chapter-four-sequencer/layers/layer-settings.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-core/models/DMX/ServoMotion.cpp, src-ui-wx/sequencer/BufferPanel.cpp, src-ui-wx/sequencer/SubBufferPanel.cpp, src-ui-wx/sequencer/BufferSizeDialog.cpp, resources/effectmetadata/shared/Buffer.json, src-core/models/Model.cpp, src-core/models/ModelGroup.cpp, src-core/render/PixelBuffer.cpp); originally from manual chapters/chapter-four-sequencer/layers/layer-settings.md -->

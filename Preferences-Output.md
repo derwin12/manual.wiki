@@ -2,7 +2,7 @@
 
 [Menus](Menus) › [File](Menus-File) › [Preferences](File-Preferences) › **Output**
 
-The **Output** page controls how xLights sends data to your controllers, which network port its API listens on, and who may drive xLights through it.
+The **Output** page controls how xLights sends data to your controllers, which network port its API listens on, who may drive xLights through it, and whether flame, spark and CO2 machines get output.
 
 ![Preferences > Output page](images/menus/preferences-output.png)
 
@@ -14,6 +14,7 @@ The **Output** page controls how xLights sends data to your controllers, which n
 | **API Port** | **Disabled**, **Port A (49913)** or **Port B (49914)** (see below) |
 | **API Edit Approval** | **Auto (web pages and other computers)**, **Always** or **Never** (see below) |
 | **API Access From** | **This computer only** or **Other computers too** (see below) |
+| **Enable SFX Output (flame, spark, CO2)** | Off by default. Whether xLights sends output to DMX fire machines (see below) |
 
 ## Use Frame Sync
 
@@ -56,4 +57,12 @@ Whether changes made through the automation API need your approval. xLights asks
 
 **This computer only** (the default since 2026.22) makes the API listen on 127.0.0.1, so only programs on this computer can reach it. To drive xLights from another machine, choose **Other computers too**. Other computers still need your approval to change anything unless **API Edit Approval** is **Never**.
 
-<!-- maintained-in-wiki: updated for xLights 2026.22 from source, screenshot from xLights 2026.22.1 (src-ui-wx/preferences/OutputSettingsPanel.cpp, documentation/xlDo Commands.txt, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/automation/xLightsAutomations.cpp, src-ui-wx/automation/xLightsMCPServer.cpp); originally from manual chapters/chapter-five-menus/file/settings/output.md -->
+## Enable SFX Output
+
+While **Enable SFX Output (flame, spark, CO2)** is off (the default), xLights sends 0 on every channel of every DMX [Flame, Cold Spark and CO2 Jet](DMX-Effect-Models) model whenever it outputs to the lights, so you can test a sequence with the machines connected without firing them. Tick it when you want xLights itself to fire them.
+
+> [!WARNING]
+> This only covers what xLights sends. The rendered sequence still contains the fire data, and a `.fseq` played by FPP (or another player) is not affected.
+
+
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source, screenshot from xLights 2026.22.1 (src-ui-wx/preferences/OutputSettingsPanel.cpp, documentation/xlDo Commands.txt, src-ui-wx/layout/ControllerListPanel.cpp, src-ui-wx/automation/xLightsAutomations.cpp, src-ui-wx/automation/xLightsMCPServer.cpp); originally from manual chapters/chapter-five-menus/file/settings/output.md -->

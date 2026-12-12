@@ -15,8 +15,8 @@ To add one, click the **DMX** button in the model bar and pick **Fountain**, **C
 | Model | Each head is a | Head channels |
 | --- | --- | --- |
 | [Fountain](#fountain) | **Nozzle** | Height (variable pump), optional Valve, optional Pan/Tilt, optional RGB or RGBW lights |
-| [Cold Spark](#cold-spark) | **Head** | Height (output), optional Arm, optional Pan/Tilt |
-| [Flame](#flame) | **Head** | Fire (on/off or variable height), optional Safety, optional Pan/Tilt |
+| [Cold Spark](#cold-spark) | **Head** | Height (output) or on/off Fire, optional Arm (per head or shared), optional Pan/Tilt |
+| [Flame](#flame) | **Head** | Fire (on/off or variable height), optional Safety (per head or shared), optional Pan/Tilt |
 | [CO2 Jet](#co2-jet) | **Jet** | Valve (on/off), optional Pan/Tilt |
 | [Smoke Machine](#smoke-machine) | **Machine** | Output, optional Pan/Tilt |
 
@@ -24,14 +24,16 @@ Name, start channel, controller connection and the other settings shared by all 
 
 ## Settings shared by all five models
 
-These settings are on every model on this page. A setting marked *height channel only* is hidden when the head has only an on/off channel (CO2 Jet, and Flame with **Fire Mode** *On/Off*).
+These settings are on every model on this page. A setting marked *height channel only* is hidden when the head has only an on/off channel (CO2 Jet, and Cold Spark or Flame with **Fire Mode** *On/Off*).
 
 | Setting | Meaning |
 | --- | --- |
 | **# Nozzles** / **# Heads** / **# Jets** / **# Machines** | Number of heads. 1-128. Default 1. The label uses the model's head name. |
 | **Arrangement** | **Line** (heads evenly spaced along a straight line) or **Ring** (heads evenly spaced round a circle). Default **Line**. |
 | **16 Bit Height** | *Height channel only.* The height (or output) channel uses two channels, coarse and fine. |
-| *model's own channel options* | Valve, Lights, Arm, Fire Mode, Safety: see each model below. |
+| *model's own channel options* | Valve, Lights, Fire Mode, Arm, Safety: see each model below. |
+| **Allow Pixel Effects To Fire** | Cold Spark, Flame and CO2 Jet only. Off by default. See [Fire machines and pixel effects](#fire-machines-and-pixel-effects). |
+| **Arm Mode** / **Safety Mode**, **Arm Channel Position** / **Safety Channel Position** | Cold Spark and Flame with an arm or safety channel. See [Fire machines and pixel effects](#fire-machines-and-pixel-effects). |
 | **Pan Channel** | Adds a channel per head that turns it about the vertical. 128 is the fixed aim. See [Aiming the heads](#aiming-the-heads). |
 | **Tilt Channel** | Adds a channel per head that leans it away from its **Fixed Tilt**. 128 is the fixed aim. Tilt alone is a swing nozzle. |
 | **Channel Layout** | **Per *Head***: each head's channels together (head 1's channels, then head 2's, ...). **Grouped by Function**: every head's height, then every head's next function, and so on (for installs where, for example, pumps and lights are on separate DMX decoders). |
@@ -55,7 +57,7 @@ These settings are on every model on this page. A setting marked *height channel
 
 Each head's channels are named after their job, for example **Height**, **Valve**, **Red**. When the model has more than one head the name starts with the head, for example **Nozzle 2 Height** or **Head 3 Arm**. A fine (16 bit) channel is named with a leading `-`, for example **-Nozzle 2 Height Fine**.
 
-The channels of one head come in this order: height (or fire, valve or output), then the model's on/off channel (Valve, Arm or Safety) if it has one, then **Pan** and **Tilt** if ticked, then the Fountain's lights.
+The channels of one head come in this order: height (or fire, valve or output), then the model's on/off channel (Valve, Arm or Safety) if it has one, then **Pan** and **Tilt** if ticked, then the Fountain's lights. A shared arm or safety channel (see [Fire machines and pixel effects](#fire-machines-and-pixel-effects)) is one channel, named **Arm** or **Safety**, before or after all the heads' channels.
 
 Check Sequence warns when a model needs more than 512 channels (more than one DMX universe), so you can make sure the controller output it is on can carry them all.
 
@@ -90,16 +92,29 @@ These models add a **Per Head** choice to the **Render Style** in [Layer Setting
 
 | Channel | Written from the pixel |
 | --- | --- |
-| Height / Output / variable Fire | The pixel's brightness, through the model's **Start Value** and **Max Value**: an unlit pixel writes 0, the dimmest lit pixel writes the **Start Value** and full brightness writes the **Max Value**. This lets pumps that differ be evened out. |
-| Valve, on/off Fire, CO2 Valve | Any lit pixel opens it (255); an unlit pixel closes it (0). |
-| Arm (Cold Spark) / Safety (Flame) | Any lit pixel writes the model's **Arm On Value** / **Safety On Value** (kept inside its window); an unlit pixel writes 0. |
+| Height / Output / variable Fire | The pixel's brightness, through the model's **Start Value** and **Max Value**: an unlit pixel writes 0, the dimmest lit pixel writes the **Start Value** and full brightness writes the **Max Value**. This lets pumps that differ be evened out. On a Cold Spark or Flame, only with **Allow Pixel Effects To Fire** on; otherwise 0. |
+| Valve, on/off Fire, CO2 Valve | Any lit pixel opens it (255); an unlit pixel closes it (0). On a Cold Spark, Flame or CO2 Jet, only with **Allow Pixel Effects To Fire** on; otherwise 0. |
+| Arm (Cold Spark) / Safety (Flame) | Set by the **Arm Mode** / **Safety Mode**: held at the **Arm On Value** / **Safety On Value** all sequence (the default), or, with **Follows Fire** and **Allow Pixel Effects To Fire** on, the on value while the pixel is lit and 0 when it is unlit. Otherwise 0. |
 | Red, Green, Blue (Fountain lights) | The pixel's red, green and blue. |
 | White (Fountain RGBW) | The smallest of the pixel's red, green and blue. |
 | Pan, Tilt | Held at 128, the fixed aim (a pixel says nothing about aim). |
 
 With any other render style the model behaves like other DMX models: each buffer pixel is one channel and its level is written unchanged, so a value set with the [DMX effect](Effect-DMX) reaches the controller as set.
 
-In a [model group](Model-Groups), each of these models always works the **Per Head** way, whatever the group's render style: each head is one pixel of the group's buffer. With the *Per Preview* styles each head is placed where its nozzle is in the preview.
+In a [model group](Model-Groups), each of these models always works the **Per Head** way, whatever the group's render style: each head is one pixel of the group's buffer. With the *Per Preview* styles each head is placed where its nozzle is in the preview. A Cold Spark, Flame or CO2 Jet in a group only fires from the group's effects when its **Allow Pixel Effects To Fire** is on.
+
+### Fire machines and pixel effects
+
+Cold Spark, Flame and CO2 Jet models are fire machines. So that an effect dropped on a whole-house group (or a Per Head effect) can't set them off by accident, pixel effects don't fire them unless you allow it. The [DMX effect](Effect-DMX) always can.
+
+| Setting | Meaning |
+| --- | --- |
+| **Allow Pixel Effects To Fire** | **Off** (default): only the DMX effect fires the machine; Per Head and group effects write 0 to its fire (height, valve) channels. **On**: any lit pixel from an effect on the model (Per Head) or on a group it is in fires it. Check Sequence warns about every model with this on. |
+| **Arm Mode** / **Safety Mode** | Cold Spark and Flame with an **Arm Channel** / **Safety Channel**. **Held On All Sequence** (default): the channel is written with the **Arm On Value** / **Safety On Value** in every frame of every sequence, after rendering, so the machine keeps its heat or pressure between shots and no effect changes it. **Follows Fire**: on only while a pixel effect fires the head (needs **Allow Pixel Effects To Fire**; Check Sequence warns if that is off). **DMX Effect Only**: only the DMX effect sets it. |
+| **Arm Channel Position** / **Safety Channel Position** | **One Per Head** (default): each head has its own arm or safety channel. **Shared, Before the Heads** / **Shared, After the Heads**: one channel for every head, for units with several outputs and a single arm or safety channel, placed before or after all the heads' channels. A shared channel is always held. |
+
+> [!NOTE]
+> The **Enable SFX Output (flame, spark, CO2)** setting in [Preferences › Output](Preferences-Output#enable-sfx-output) is off by default. While it is off, xLights sends 0 on every channel of every Flame, Cold Spark and CO2 Jet model when outputting to the lights, so a sequence can be tested with the machines connected. It does not change the rendered sequence or a `.fseq` played by FPP.
 
 ## Fountain
 
@@ -121,18 +136,24 @@ Channels per nozzle: **Height** (+ **Height Fine** with 16 Bit Height), **Valve*
 
 ## Cold Spark
 
-A line or ring of cold spark machines. Each head has an output (height) channel and an optional arm channel: the heat or safety channel most machines need before they fire. The preview draws sparks that hang in the air, drift down and burn out.
+A line or ring of cold spark machines. Each head has an output (height) channel, or an on/off fire channel, and an optional arm channel: the heat or safety channel most machines need before they fire. The preview draws sparks that hang in the air, drift down and burn out.
 
 | Setting | Meaning |
 | --- | --- |
-| **Arm Channel** | A channel per head that must hold a value inside the arm window before the machine fires (the heat or safety channel on most machines). On by default. |
+| **Fire Mode** | **Variable Height**: the output channel sets the spark height (and the height settings above are shown). **On/Off**: the machine fires at full height once the channel reaches **Fire At Value**, and a pixel effect writes 255. Default **Variable Height**. |
+| **Fire At Value** | On/Off only. The lowest output value that fires the machine (e.g. 112). 0-254; 0 means 128. |
+| **Arm Channel** | A channel (per head, or shared: see **Arm Channel Position**) that must hold a value inside the arm window before the machine fires (the heat or safety channel on most machines). On by default. |
 | **Arm Window Min** | The lowest arm value that heats / enables the machine. Check the machine's manual: makers differ (e.g. 240-255, 50-200, 50-100). 0-255, default 240. |
 | **Arm Window Max** | The highest arm value that heats / enables the machine. On some machines a value above the window is an emergency stop. 0-255, default 255. |
-| **Arm On Value** | The value a lit head writes to the arm channel in the **Per Head** render style. Kept inside the arm window. 0-255, default 250. |
+| **Arm On Value** | The value written to the arm channel while it is on (held, or while a head fires). Kept inside the arm window. 0-255, default 250. |
 | **Spark Burn Time (ms)** | How long the longest-lived sparks glow before burning out. 100-10000, default 1500. |
+| **Ignition Delay (ms)** | How long after the trigger the sparks appear (some machines take 0.6-1 s). The preview draws them that late. 0-5000, default 0. |
+| **Min Trigger (ms)** | Check Sequence warns about a trigger shorter than this, too short for the machine to respond to. 0-10000, default 0. 0 turns the check off. |
+| **Max Fire (s)** | Check Sequence warns about firing longer than this without a break. 0-600, default 30. 0 turns the check off. |
+| **Min Time Between Shots (s)** | Check Sequence warns when a head fires again sooner than this after its last shot; firing too often locks some machines out. 0-600, default 0. 0 turns the check off. |
 | **Warm-Up Time (s)** | With an arm channel. How long the machine needs after its arm channel comes on before it fires. Check Sequence warns about firing sooner. 0-1800, default 300. 0 turns the check off. |
 
-In the preview a head only throws sparks while its arm channel is inside the window. Channels per head: **Height** (+ **Height Fine**), **Arm**, **Pan**, **Tilt**.
+In the preview a head only throws sparks while its arm channel is inside the window. Channels per head: **Height** (+ **Height Fine**), or **Fire** with **Fire Mode** *On/Off*, **Arm** (unless shared), **Pan**, **Tilt**.
 
 <!-- SCREENSHOT: House Preview of a 4-head Cold Spark line firing, with sparks hanging and drifting down -->
 
@@ -143,18 +164,19 @@ A line or ring of flame projectors with on/off or variable-height fire and an op
 | Setting | Meaning |
 | --- | --- |
 | **Fire Mode** | **On/Off**: 128 and above fires a full-height flame (most projectors). **Variable Height**: the value sets the flame height (and the height settings above are shown). Default **On/Off**. |
-| **Safety Channel** | A channel per head that must hold a value inside the safety window before the unit fires. On by default. |
+| **Safety Channel** | A channel (per head, or shared: see **Safety Channel Position**) that must hold a value inside the safety window before the unit fires. On by default. |
 | **Safety Window Min** | The lowest safety value that arms the unit. Check the unit's manual: makers differ (e.g. 102-153, 153-204, 50-200, 128-255). 0-255, default 102. |
 | **Safety Window Max** | The highest safety value that arms the unit. On many units a value above the window (often 255) is an emergency stop. 0-255, default 204. |
-| **Safety On Value** | The value a lit head writes to the safety channel in the **Per Head** render style. Kept inside the safety window. 0-255, default 153. |
+| **Safety On Value** | The value written to the safety channel while it is on (held, or while a head fires). Kept inside the safety window. 0-255, default 153. |
 | **Flame Style** | **Projector**: a column of flame that dies away when the fire stops. **Poofer**: each burst rolls off as a fireball that floats up and burns out. Default **Projector**. |
 | **Burn-Off Time (s)** | Poofer only. How long a released fireball burns as it rises. 0.2-5, default 1.2. |
 | **Rise Speed (m/s)** | Poofer only. How fast a fireball starts floating up; it slows as it cools. 0-10, default 3. |
 | **Max Burn (s)** | Check Sequence warns about a single burn longer than this. 0-600, default 5. 0 turns the check off. |
 | **Max Duty (%)** | Check Sequence warns when a head burns more than this share of any minute. 0-100, default 50. 0 or 100 turns the check off. |
+| **Max Burn, All Heads (s)** | Shown with more than one head. Check Sequence warns when every head burns at once for longer than this; units with several outputs often allow much less then. 0-600, default 0. 0 turns the check off. |
 | **Require Safety** | Check Sequence warns when a flame model with no safety channel fires. Turn off for a unit that has no safety channel. On by default. |
 
-In the preview a head only fires while its safety channel is inside the window. Channels per head: **Fire** (+ **Fire Fine** with Variable Height and 16 Bit Height), **Safety**, **Pan**, **Tilt**.
+In the preview a head only fires while its safety channel is inside the window. Channels per head: **Fire** (+ **Fire Fine** with Variable Height and 16 Bit Height), **Safety** (unless shared), **Pan**, **Tilt**.
 
 <!-- SCREENSHOT: House Preview of a Flame model in Poofer style mid-sequence, showing a burst column and two fireballs rising above it -->
 
@@ -196,10 +218,16 @@ Channels per machine: **Output** (+ **Output Fine** with 16 Bit Height), **Pan**
 | Fountain (no valve) | A pump starts again too soon after it stopped (overheats and wears the pump; a valve channel is better for fast on/off) | **Min Pump Restart (s)** |
 | Cold Spark | The output is on while the arm channel is outside its window, so the machine won't fire | **Arm Window Min** / **Max** |
 | Cold Spark | It fires too soon after its arm channel came on. A head armed from the very first frame is not checked, in case the machines were warmed up before the sequence | **Warm-Up Time (s)** |
+| Cold Spark | A trigger is too short for the machine to respond to | **Min Trigger (ms)** |
+| Cold Spark | It fires too long without a break | **Max Fire (s)** |
+| Cold Spark | A head fires again too soon after its last shot (firing too often can lock the machine out) | **Min Time Between Shots (s)** |
 | Flame | The fire channel is on while the safety channel is outside its window, so the unit won't fire | **Safety Window Min** / **Max** |
 | Flame | It fires, but the model has no safety channel | **Require Safety** |
 | Flame | A single burn is too long | **Max Burn (s)** |
 | Flame | A head burns more than the allowed share of a minute | **Max Duty (%)** |
+| Flame | Every head burns at once for too long | **Max Burn, All Heads (s)** |
+| Cold Spark, Flame, CO2 Jet | The model lets pixel effects fire it (a model setting warning, shown even without rendered output) | **Allow Pixel Effects To Fire** |
+| Cold Spark, Flame | The arm or safety is set to follow fire, but pixel effects can't fire the model, so only the DMX effect sets it | **Arm Mode** / **Safety Mode** |
 | CO2 Jet | A valve opens again too soon for a separate shot | **Min Valve Cycle (ms)** |
 | CO2 Jet | A single blast is too long (long blasts can freeze the valve and hose, and empty the tank fast) | **Max Blast (s)** |
 | Smoke Machine | A machine runs too long without a break (most can't keep their heater up and start to sputter) | **Max Run (s)** |
@@ -207,4 +235,4 @@ Channels per machine: **Output** (+ **Output Fine** with 16 Bit Height), **Pan**
 > [!IMPORTANT]
 > These checks read the rendered sequence data. Render the sequence before running Check Sequence; if there is no rendered output, the report says the timing was not checked.
 
-<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-core/models/DMX/DmxEmitter.cpp/.h, DmxFountain.*, DmxColdSpark.*, DmxFlame.*, DmxCO2.*, DmxSmoke.*, src-ui-wx/modelproperties/adapters/DmxEmitterPropertyAdapter.cpp, Dmx{Fountain,ColdSpark,Flame,CO2,Smoke}PropertyAdapter.*, src-ui-wx/layout/LayoutPanel.cpp, src-core/diagnostics/SequenceChecker.cpp, README.txt); originally from manual new page -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-core/models/DMX/DmxEmitter.cpp/.h, src-core/render/RenderEngine.cpp, src-core/outputs/OutputManager.cpp, src-ui-wx/preferences/OutputSettingsPanel.cpp, DmxFountain.*, DmxColdSpark.*, DmxFlame.*, DmxCO2.*, DmxSmoke.*, src-ui-wx/modelproperties/adapters/DmxEmitterPropertyAdapter.cpp, Dmx{Fountain,ColdSpark,Flame,CO2,Smoke}PropertyAdapter.*, src-ui-wx/layout/LayoutPanel.cpp, src-core/diagnostics/SequenceChecker.cpp, README.txt); originally from manual new page -->

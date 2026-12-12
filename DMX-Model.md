@@ -26,6 +26,25 @@ Click the **DMX** button in the model bar and pick the kind of fixture:
 
 ![DMX button menu](images/layout/dmx-menu.png)
 
+### Importing a GDTF fixture
+
+Many fixture makers publish a `.gdtf` (General Device Type Format) file for each fixture. Click **Import Custom** in the model bar, click the layout where the fixture should go and pick the `.gdtf` file (see [Download/Import Models](Download-Import-Models#import-custom)). If the fixture has more than one DMX mode, xLights asks you to **Select the model mode**. A fixture with pan and tilt becomes a **Moving Head Adv** model; anything else becomes a **Moving Head** drawn with the **Moving Head Bars** style.
+
+The import fills in as much of the model as the file describes:
+
+| From the GDTF file | Becomes |
+| --- | --- |
+| Pan and tilt | The pan and tilt channels, with their fine channels (even when the fine channel is not next to the coarse one) and the travel of each motor: limits, range of motion, reverse rotation and **Orient to Zero**, so the preview matches the fixture |
+| Colour | RGB mixing, or CMY mixing (Color Type **CMYW**) when the fixture has no RGB mixing. A fixture with only a colour wheel becomes a **ColorWheel** model, with the wheel's colours, split colours and scroll ranges |
+| Dimmer | The dimmer channel |
+| Shutter | The shutter channel and its **Shutter Ranges** |
+| Zoom, iris, focus and frost | Their channels and travel, including the zoom's beam angles |
+| Gobo wheels | Each wheel's slots, shake ranges and rotation ranges. The fixture's gobo pictures are saved in the show folder under `gobos/<fixture name>` and used by the slots |
+| Prism | The prism slots (facet count, ring or linear) and the prism rotation ranges |
+| Channel sets | States on the model, for use with the State effect |
+
+When a channel's functions depend on a mode channel (one channel doing different jobs depending on another), the functions of the fixture's default mode are used.
+
 ## Settings on every DMX model
 
 Name, start channel, controller connection and the other settings shared by all models are described in [Model Settings](Model-Settings). DMX models always use **Single Color White** channels, so **String Type**, **Color**, **Faces** and **Dimming Curves** are greyed out. **States** stay available, as they are useful for fixtures that pick a colour or behaviour from a value range.
@@ -51,6 +70,8 @@ Floodlights, General and Skull models use RGBW colour channels. Moving heads hav
 | **Dimmer Channel** | ColorWheel: optional channel that is turned on when a colour is picked on the wheel. Set to 0 if the dimmer is set directly. |
 | **Color Wheel Delay(ms)** | ColorWheel: time the wheel takes to move one colour position, used by the Moving Head effect when it changes colour. 0-10000. |
 | **Color Wheel Size** | ColorWheel: number of colours on the wheel. Each one has a **Color *n*** (the colour) and **Color *n* DMX** (the value, 0-255, that selects it). |
+| **Split Colors** | ColorWheel: the wheel moves smoothly with its channel, so a value between two colours' DMX values shows both colours in the beam, as a real wheel does when it stops between slots. |
+| **Scroll Ranges** | ColorWheel: slices of the colour wheel channel that spin the wheel continuously. 0-8 ranges. Each has **Scroll *n* DMX Min** / **DMX Max** (0-255) and **Scroll *n* Speed at Min (rpm)** / **Speed at Max (rpm)** (wheel turns per minute, -300 to 300; negative turns it backwards). The Moving Head effect's colour scroll uses them. |
 
 ### Shutter, Dimmer and Beam properties
 
@@ -59,11 +80,27 @@ Floodlights and moving heads have these groups.
 | Setting | Meaning |
 | --- | --- |
 | **Shutter Channel** | The shutter channel. 0-512. |
-| **Shutter Open Threshold** | -255 to 255. A positive value: the shutter is open (the beam is drawn) when the channel is at or above this value. A negative value: open when the channel is at or below the value without its sign. |
-| **Shutter On Value** | The value sent to open the shutter (used, for example, by the Moving Head effect's **Enable Shutter** option). 0-255. Check Sequence warns if a shutter channel has an On Value of 0. |
+| **Shutter Open Threshold** | -255 to 255. Used when there are no **Shutter Ranges**. A positive value: the shutter is open (the beam is drawn) when the channel is at or above this value. A negative value: open when the channel is at or below the value without its sign. |
+| **Shutter On Value** | The value sent to open the shutter (used, for example, by the Moving Head effect's **Enable Shutter** option). 0-255. With 0, the start of the first **Open** shutter range is used instead. Check Sequence warns if a shutter channel has an On Value of 0 and no Open range. |
+| **Shutter Ranges** | Describes the shutter channel slice by slice, so the preview can strobe and the Moving Head effect can set a strobe rate. 0-16 ranges; with none, the **Shutter Open Threshold** decides open or closed. Each range has **Range *n* Type** (see below), **Range *n* DMX Min** and **DMX Max** (0-255), and for the flashing types **Range *n* Rate at Min (Hz)** and **Rate at Max (Hz)** (0-100). A new range starts where the last one ends. Check Sequence warns about a range that ends before it starts. |
 | **Dimmer Channel** | Moving heads: the dimmer channel. 0-512. |
 | **Beam Display Length** | How long the beam is drawn on the layout. 0-100. |
 | **Beam Display Width** | How wide the beam is drawn. 0.01-150. |
+
+Shutter range types:
+
+| Type | The shutter |
+| --- | --- |
+| **Closed** | Is closed (no beam). |
+| **Open** | Is open. |
+| **Strobe** | Flashes at the range's rate, from **Rate at Min** at the range's DMX Min to **Rate at Max** at its DMX Max. |
+| **Pulse** | Fades up and down at the rate. |
+| **Ramp Up** / **Ramp Down** | Fades up (or down) then snaps back, at the rate. |
+| **Random** | Flashes at the rate, skipping some flashes at random. |
+
+A value outside every range leaves the shutter open. Strobes faster than the preview can show are drawn flashing on alternate frames.
+
+<!-- SCREENSHOT: Layout tab property grid of a Moving Head with Shutter Properties expanded and three Shutter Ranges (Closed, Open, Strobe 1-20 Hz) -->
 
 ## General
 
@@ -88,6 +125,51 @@ Floodlights and moving heads have these groups.
 | **Hide Body** | Draws only the beam, not the fixture body. |
 | **PanMotor** / **TiltMotor** | Pan and tilt motor settings, the same as on [Moving Head Adv](DMX-Moving-Head-Advance#motor-settings). |
 | Color, Dimmer, Shutter and Beam properties | As above. |
+| **Zoom, Iris, Focus & Frost**, **Gobo Wheels**, **Prism** | The beam optics, below. The [Moving Head Adv](DMX-Moving-Head-Advance) model has the same groups. |
+
+The preview draws the beam as a round cone (a fan in the flat top and side views) that the zoom and iris make wider or narrower, focus and frost soften, and the shutter ranges strobe. A gobo is projected into the beam, a prism fans it into several beams, and split wheel colours show side by side. Where beams overlap they add together like light. The Moving Head effect drives all of these from its [Beam tab](Effect-MovingHead#beam-tab); a head only acts on a feature it has a channel (or, for strobe, a **Strobe** shutter range) for.
+
+### Zoom, Iris, Focus & Frost
+
+Each of the four has a **Zoom Channel**, **Iris Channel**, **Focus Channel** or **Frost Channel** (0-512, 0 = not used). Once a channel is set, it also has:
+
+| Setting | Meaning |
+| --- | --- |
+| **Zoom Fine Channel** (and so on) | The fine channel of a 16-bit control. 0 = not used. |
+| **DMX Min** / **DMX Max** | The DMX values at the two ends of the travel. 0-255. |
+| **Beam Angle at DMX Min (deg)** / **Beam Angle at DMX Max (deg)** | Zoom: the full beam angle at each end. 0-170. Default 10 and 40. |
+| **Open % at DMX Min** / **Open % at DMX Max** | Iris: how far open the iris is at each end. 0-100. Default 100 and 10. |
+| **Frost % at DMX Min** / **Frost % at DMX Max** | Frost: the amount of frost at each end. 0-100. Default 0 and 100. |
+| **Sharp at % of Travel** | Focus: where in the focus travel the beam is sharp at your throw distance. The preview softens the beam either side of it. 0-100. Default 50. |
+
+### Gobo Wheels
+
+A head can have up to two gobo wheels, **Gobo Wheel 1** and **Gobo Wheel 2**. Each has a **Gobo Wheel *n* Channel** (0-512, 0 = no wheel), the channel that picks the gobo. Once it is set, the wheel has:
+
+| Setting | Meaning |
+| --- | --- |
+| **Slots** | Number of gobos on the wheel, 0-32. Each slot has **Slot *n* Name** (the effect picks gobos by this name), **Slot *n* Image**, **Slot *n* File**, and **Slot *n* DMX Min** / **DMX Max** (0-255, the values that select it). New slots are named **Open**, **Gobo 1**, **Gobo 2**... and take the next ten DMX values. |
+| **Slot *n* Image** | A built-in gobo: **Open**, **Dots**, **Star**, **Breakup**, **Spiral**, **Lines**, **Triangle**, **Ring**, **Flower**, **Bubbles**, **Vortex**, **Rays**, **Tunnel**, **Cross**, **Trefoil**, **Water**, **Wave**, **Flames** or **Reducer**; or **Image File** for a picture of the real gobo. |
+| **Slot *n* File** | A picture of the gobo (PNG, BMP, JPG, GIF, WebP or SVG): bright parts let light through. Choosing a file sets the slot's image to it. A file from outside the show and media folders is copied into the show folder's `gobos` folder, so it travels with the show (packaging, collaboration and Check Sequence include it). |
+| **Shake Ranges** | Slices of the gobo channel that shake a slot, 0-16 ranges. Each has **Shake *n* Slot**, **DMX Min** / **DMX Max**, and **Rate at Min (Hz)** / **Rate at Max (Hz)** (0-50). |
+| **Rotation Channel** / **Rotation Fine Channel** | The channel that turns the gobo, and an optional fine channel for 16-bit rotation. 0-512. |
+| **Rotation Ranges** | Slices of the rotation channel, 0-16 ranges. Each has a **Type**: **Index** (turns the gobo to an angle, **Angle at Min (deg)** / **Angle at Max (deg)**, -720 to 720), **Spin** (turns it continuously, **Speed at Min (rpm)** / **Speed at Max (rpm)**, -300 to 300; negative turns counter-clockwise) or **Stop**; and **DMX Min** / **DMX Max**. |
+
+**Tools › Cleanup File Locations** also moves gobo files from outside the show folder into `gobos`.
+
+<!-- SCREENSHOT: DMX gobo wheel properties (skipped for now) -->
+
+### Prism
+
+**Prism Channel** (0-512, 0 = no prism) is the channel that puts a prism in the beam. Once it is set:
+
+| Setting | Meaning |
+| --- | --- |
+| **Slots** | 0-16. Each slot has **Slot *n* Name** (the effect picks prisms by this name), **Slot *n* Facets** (how many beams the prism makes, 0-16; 0 for no prism), **Slot *n* Linear** (the beams are in a row rather than a ring) and **Slot *n* DMX Min** / **DMX Max**. New slots are named **Off** (0 facets), then **3 Facet**, **4 Facet**... |
+| **Rotation Channel** / **Rotation Fine Channel** | The channel that turns the prism, and an optional fine channel for 16-bit rotation. 0-512. |
+| **Rotation Ranges** | 0-16 ranges, with the same **Index**, **Spin** and **Stop** types as the gobo rotation ranges. |
+
+<!-- SCREENSHOT: DMX prism properties (skipped for now) -->
 
 ## Servo
 
@@ -136,7 +218,48 @@ Each servo group (on Servo, Servo 3D and Skull models) has:
 | **Range of Motion** | How far the servo moves over its range, used to draw it. |
 | **Servo Style** | What the servo moves: **Translate X**, **Translate Y**, **Translate Z**, **Rotate X**, **Rotate Y**, **Rotate Z**. |
 | **Pivot Offset X** / **Y** / **Z** | Rotate styles only: where the pivot point is (Z only on 3D models). |
+| **Drive** | Servo and Servo 3D only. **Proportional** (default): a servo, positioned by its channel value between the limits. **Pneumatic**: an air cylinder on one valve, all the way out while the channel is at or above half (128) and spring-returned below it. **Pneumatic Double**: a double-acting cylinder with separate extend and retract valves; with neither (or both) open it stays where it is. |
+| **Travel Time (ms)** | **Proportional** only. How long the servo takes to move from one limit to the other. The preview never moves it faster, and Check Sequence warns when the sequence asks for more. 0-60000, default 0 (instant). |
+| **Extend Time (ms)** / **Retract Time (ms)** | **Pneumatic** and **Pneumatic Double** only. How long the cylinder takes to go all the way out, and all the way back. 0-60000, default 300 each. |
+| **Retract Channel** | **Pneumatic Double** only. The channel of the retract valve. 0-512. Check Sequence reports an error if it is 0 or past the model's last channel. |
+| **Air Supply** | **Pneumatic** and **Pneumatic Double** only. A name for the compressor feeding the cylinder. Give cylinders on the same compressor the same name, so Check Sequence can count how many move at once. |
+| **Air Max** | **Pneumatic** and **Pneumatic Double** only. The most cylinders on this air supply that can move at once. 0-512, default 0 (not checked). When cylinders on one supply have different values, the smallest is used. |
 | **Contoller Min Limit**, **Controller Max Limit**, **Controller Reverse**, **Controller Zero Behavior** (**Hold**, **Min**, **Max**, **Center**, **Stop PWM**), **Controller DataType** (**Scaled**, **Absolute**, **1/2 Absolute**, **2x Absolute**) | Shown only when the model is on a PWM port of a controller that supports PWM; these are sent to the controller to set up the servo output. |
+
+The new settings default to a plain servo with no travel time, so existing layouts look and behave as before.
+
+<!-- SCREENSHOT: Layout › Models property grid of a DMX Servo model with the Servo1 group expanded, Drive set to Pneumatic Double, showing Extend Time, Retract Time, Retract Channel, Air Supply and Air Max -->
+
+### Travel time and cylinders in the preview
+
+With a **Travel Time**, or with **Extend Time** and **Retract Time** on a cylinder, the preview moves the part at that speed instead of jumping to the position the channel asks for. A proportional servo whose channel is 0 holds its last position. When you jump to another point in the sequence the part snaps straight to its position there.
+
+### Moving servos with pixel effects (Per Servo)
+
+Servo and Servo 3D models add a **Per Servo** choice to the **Render Style** in [Layer Settings](Layer-Settings#render-style). With **Per Servo** the model's render buffer is one row with one pixel per servo, so ordinary pixel effects (Bars, Wave, Single Strand chases, ...) can move the servos:
+
+| Servo | Written from the pixel |
+| --- | --- |
+| **Proportional** | The pixel's brightness (its brightest colour) sets the position: unlit writes the **Min Limit**, full brightness the **Max Limit**, and levels in between move it part way. 16-bit servos get both bytes |
+| **Pneumatic** | Half brightness or more extends the cylinder (255 on its channel); dimmer retracts it (0) |
+| **Pneumatic Double** | Half brightness or more opens the extend valve and closes the retract valve; dimmer does the opposite |
+
+With any other render style the model works like other DMX models (one buffer pixel per channel), so the [Servo effect](Effect-Servo) and the [DMX effect](Effect-DMX) behave as before.
+
+In a [model group](Model-Groups), a Servo or Servo 3D model always takes part as one pixel per servo, whatever the group's render style. With the *Per Preview* styles its servos are spread across the model's place in the preview, so an effect sweeping across the group moves the servos in turn.
+
+### Check Sequence servo warnings
+
+After the sequence is rendered, [Check Sequence](Menus-Tools#check-sequence) follows each Servo and Servo 3D model's output and warns, in **Sequence Issues**, when:
+
+| Warning | When |
+| --- | --- |
+| *the cylinder is sent back before its stroke finishes* | A cylinder is told to change direction while it is still part way through a stroke (shorter than its **Extend Time** or **Retract Time**) |
+| *asked to move faster than its travel time of ... ms allows* | A proportional servo with a **Travel Time** falls behind the position the sequence asks for |
+| *Air supply '...': up to ... cylinders move at once but it can feed ...* | More cylinders sharing an **Air Supply** move at the same moment than its **Air Max** |
+| *the cylinder is left extended when the sequence ends* | A cylinder is still told to be out at the end of the sequence |
+
+Each warning gives the number of times and the first time it happens.
 
 ![A Moving Head (DmxMovingHeadAdv) model selected on Layout › Models, with Color Properties expanded: Color Type ColorWheel, the wheel channel and each wheel colour with its DMX value](images/layout/dmx-moving-head-color-properties.png)
 
@@ -165,4 +288,4 @@ To share a whole prop, for example a servo plus the pixels that ride on it, sele
 - [DMX Moving Head Advance](DMX-Moving-Head-Advance)
 - [DMX Fountain, Cold Spark, Flame, CO2 and Smoke Models](DMX-Effect-Models)
 
-<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-ui-wx/modelproperties/adapters/Dmx*PropertyAdapter.cpp, src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, src-core/models/Model.cpp, src-ui-wx/modelproperties/helpers/DmxAbilityPropertyHelpers.cpp, src-ui-wx/modelproperties/helpers/DmxComponentPropertyHelpers.cpp, src-ui-wx/modelproperties/adapters/SkullConfigDialog.cpp, src-ui-wx/modelproperties/adapters/ServoConfigDialog.cpp, src-core/models/DMX/*, src-ui-wx/layout/LayoutPanel.cpp); originally from manual chapters/chapter-four-tabs/models/dmx-model.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-ui-wx/modelproperties/adapters/Dmx*PropertyAdapter.cpp, src-core/models/DMX/DmxShutterAbility.cpp, src-core/models/DMX/DmxOpticsAbility.cpp, src-core/models/DMX/DmxGoboAbility.cpp, src-core/models/DMX/DmxGoboImages.cpp, src-core/models/DMX/DmxPrismAbility.cpp, src-core/models/DMX/DmxColorAbilityWheel.cpp, src-core/XmlSerializer/GdtfParser.cpp, src-ui-wx/modelproperties/ModelPropertyAdapter.cpp, src-core/models/Model.cpp, src-ui-wx/modelproperties/helpers/DmxAbilityPropertyHelpers.cpp, src-ui-wx/modelproperties/helpers/DmxComponentPropertyHelpers.cpp, src-ui-wx/modelproperties/adapters/SkullConfigDialog.cpp, src-ui-wx/modelproperties/adapters/ServoConfigDialog.cpp, src-core/models/DMX/*, src-ui-wx/layout/LayoutPanel.cpp, src-core/models/DMX/ServoMotion.cpp, src-core/models/DMX/Servo.cpp, src-core/diagnostics/SequenceChecker.cpp); originally from manual chapters/chapter-four-tabs/models/dmx-model.md -->

@@ -62,6 +62,11 @@ of the preview the first time; drag it into place on the Controllers page.
 - **Add** (or right-click > **Insert ...**) adds an *E1.31/ArtNET/DDP* (Ethernet), *NULL* or *DMX/LOR/DLight/Renard* (serial) controller.
 - **Discover** finds FPP, ArtNet, Twinkly, PixLite, DDP and WLED controllers on the local network.
   WLED devices are added as DDP controllers with Auto Size and Auto Layout on.
+  Discover also remembers each device's unique id (the FPP uuid, or the MAC address of an ESPixelStick or WLED),
+  shown read-only as **Device ID** in the [Ethernet settings](Ethernet-Controller#network-settings). When a device you
+  already have comes back on a new IP address (for example after its DHCP lease changed), Discover updates that
+  controller's **IP Address** instead of asking or adding a duplicate. Controllers set up with a host name, and devices
+  that answer on more than one address (Wi-Fi and wired), are left alone.
 - Right-click > **Delete** (or the Delete key) removes a controller. Models that used it become unassigned.
 
 ## Uploading
@@ -100,7 +105,7 @@ FPP-based controllers (Pi hats, BeagleBone capes, FPP players) also have:
   protocols, and several matrices on one controller.
 
 > [!NOTE]
-> Controller changes are saved with the Layout tab's **Save** button. In a shared show folder, xLights asks before replacing controller changes someone else saved, can merge them with yours, and brings their saved changes in while you work; the status bar shows when someone else is editing the controllers. See [Shared Show Folders](Shared-Show-Folders).
+> Controller changes are saved with the Layout tab's **Save** button. In a shared show folder, xLights asks before replacing controller changes someone else saved, can merge them with yours, and brings their saved changes in while you work; the status bar shows when someone else is editing the controllers. See [Shared Show Folders](Shared-Show-Folders). During a [live collaboration](Live-Collaboration#editing-the-layout-and-controllers) session, editors (on a computer or iPad) can change the controllers too, and only the host saves.
 
 > [!TIP]
 > Scripts and AI assistants can wire models to controller ports or start channels through [Automation](Automation), after you allow them. Each change is one step on the Layout tab's **Undo**.
@@ -112,4 +117,4 @@ FPP-based controllers (Pi hats, BeagleBone capes, FPP players) also have:
 - [NULL Controller](NULL-Controller)
 - [Controller Visualizer](Controller-Visualizer)
 
-<!-- maintained-in-wiki: rewritten for xLights 2026.19, updated for 2026.22 from source (src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, layout/ControllerListPanel.cpp, app-shell/TabSetup.cpp, src-core/controllers/ILightThat.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/README.md -->
+<!-- maintained-in-wiki: rewritten for xLights 2026.19, updated for 2026.22 and 2026.23 from source (src-core/discovery/Discovery.cpp, src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, layout/ControllerListPanel.cpp, app-shell/TabSetup.cpp, src-core/controllers/ILightThat.cpp) and screenshots; originally from manual chapters/chapter-four-set-up/lighting-networks/README.md -->

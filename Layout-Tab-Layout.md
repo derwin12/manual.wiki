@@ -142,4 +142,7 @@ In 3D mode, **Shift** + scroll wheel, or a two-finger touchpad drag, pans the vi
 > [!TIP]
 > Scripts and AI assistants can place, size and rotate models and view objects, and take pictures of the layout from the front, a 3D camera or any angle, through [Automation](Automation). Each change is one step on the Layout tab's **Undo**.
 
-<!-- maintained-in-wiki: updated for xLights 2026.21 from source (src-ui-wx/layout/LayoutPanel.cpp, app-shell/TabSequence.cpp, LayoutPrintPreviewDialog.cpp, ReplaceModelDialog.h, shared/utils/TreeListColumnVisibility.cpp); originally from manual chapters/chapter-four-tabs/layout.md -->
+> [!NOTE]
+> During a [live collaboration](Live-Collaboration#editing-the-layout-and-controllers) session, everyone who is an editor (on a computer or iPad) can change the layout as well as the sequence. Changes reach everyone as they are made, and only the host can save them.
+
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (README.txt, src-ui-wx/layout/LayoutPanel.cpp, app-shell/TabSequence.cpp, LayoutPrintPreviewDialog.cpp, ReplaceModelDialog.h, shared/utils/TreeListColumnVisibility.cpp); originally from manual chapters/chapter-four-tabs/layout.md -->

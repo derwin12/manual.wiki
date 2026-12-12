@@ -17,6 +17,7 @@ come first, then the network settings below.
 |---|---|
 | **Multicast** | *(E1.31 only)* Send to every subscribed controller on the network instead of one address. No IP address is needed |
 | **IP Address** | The controller's IP address or host name (for example `fpp10.local`). Hidden for multicast. Must be unique for DDP |
+| **Device ID** | Read-only, shown only once **Discover** has found the device: the unique id it reported (the FPP uuid, or the MAC address of an ESPixelStick or WLED). Discover uses it to find the device again, and update **IP Address**, when its IP address changes. See [Adding, Removing and Discovering](Controllers-Settings#adding-removing-and-discovering) |
 | **FPP Proxy IP/Hostname** | *(E1.31, DDP, Twinkly, Player Only)* Send through an FPP that bridges your home network and the show network, typically that FPP's Wi-Fi address |
 | **Protocol** | See below |
 | **Force Local IP** | Send this controller's data from a specific network card on this computer. Blank uses the default (see also *Global Force Local IP*) |
@@ -83,4 +84,4 @@ With a **Vendor** chosen, the list only offers protocols that hardware supports.
 - [Controller Settings](Controllers-Settings): settings common to every controller, Show on Layout, uploading
 - [Controller Visualizer](Controller-Visualizer): wiring models to ports
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, src-ui-wx/controllerproperties/ControllerEthernetPropertyAdapter.cpp, OutputPropertyAdapters.cpp); originally from manual chapters/chapter-four-set-up/lighting-networks/ethernet-controller.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-core/discovery/Discovery.cpp, src-ui-wx/controllerproperties/ControllerPropertyAdapter.cpp, src-ui-wx/controllerproperties/ControllerEthernetPropertyAdapter.cpp, OutputPropertyAdapters.cpp); originally from manual chapters/chapter-four-set-up/lighting-networks/ethernet-controller.md -->

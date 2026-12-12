@@ -27,6 +27,12 @@ When Use Timing Track is checked and a track is chosen, all the Start/End contro
 
 Name the model's servo nodes so the Base Channel list is easy to read, and use 16 bit output when your servo controller supports it for smoother, more precise motion. Use Equal and Swap to quickly set up a hold or reverse a motion.
 
+> [!TIP]
+> To move several servos together, or servos across a group of props, you don't need one Servo effect per channel. Set a Servo or Servo 3D model's **Render Style** to **Per Servo** (or put the models in a [model group](Model-Groups)) and use ordinary pixel effects such as Bars, Wave or Single Strand: each servo is one pixel, and its brightness sets the position between the servo's limits. See [Moving servos with pixel effects](DMX-Model#moving-servos-with-pixel-effects-per-servo).
+
+> [!NOTE]
+> A servo with a **Travel Time (ms)**, or a pneumatic cylinder with extend and retract times, moves no faster than that in the preview, and [Check Sequence](Menus-Tools#check-sequence) warns when the sequence asks for more. See [Servo settings](DMX-Model#servo-settings).
+
 ## See Also
 
 - [DMX Model](DMX-Model)
@@ -35,4 +41,4 @@ Name the model's servo nodes so the Base Channel list is easy to read, and use 1
 - [Value Curves](Value-Curves)
 - [Changing An Effect](Changing-An-Effect)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/Servo.json, src-core/effects/ServoEffect.cpp, src-ui-wx/effectpanels/ServoPanel.cpp); originally generated from effectmetadata -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-core/models/DMX/ServoMotion.cpp, src-ui-wx/modelproperties/helpers/DmxComponentPropertyHelpers.cpp, resources/effectmetadata/Servo.json, src-core/effects/ServoEffect.cpp, src-ui-wx/effectpanels/ServoPanel.cpp); originally generated from effectmetadata -->

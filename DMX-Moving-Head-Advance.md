@@ -15,7 +15,7 @@ The Moving Head Adv model is a moving head drawn from 3D meshes (base, yoke and 
 
 ## Settings
 
-Name, start channel, controller connection and the other settings shared by all models are described in [Model Settings](Model-Settings). **# Channels**, **Number of Fixed Channels**, colour, dimmer and shutter settings are the same as on other moving heads and are described on [DMX Model](DMX-Model).
+Name, start channel, controller connection and the other settings shared by all models are described in [Model Settings](Model-Settings). **# Channels**, **Number of Fixed Channels**, colour, dimmer and shutter settings (including **Shutter Ranges**), and the **Zoom, Iris, Focus & Frost**, **Gobo Wheels** and **Prism** groups, are the same as on other moving heads and are described on [DMX Model](DMX-Model#moving-head).
 
 | Setting | Meaning |
 | --- | --- |
@@ -66,4 +66,4 @@ Zones are applied when the sequence is rendered. They can be switched off with *
 
 ![The Position Zones editor with two zones](images/layout/position-zones-editor.png)
 
-<!-- maintained-in-wiki: updated for xLights 2026.19 from source (src-ui-wx/modelproperties/adapters/DmxMovingHeadAdvPropertyAdapter.cpp, src-ui-wx/modelproperties/helpers/DmxComponentPropertyHelpers.cpp, src-ui-wx/modelproperties/adapters/PositionZoneDialog.cpp, src-core/models/DMX/DmxMovingHeadAdv.cpp, src-core/render/RenderEngine.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp); originally from manual chapters/chapter-four-tabs/models/dmx-model/dmx-moving-head-advance.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-ui-wx/modelproperties/adapters/DmxMovingHeadAdvPropertyAdapter.cpp, src-ui-wx/modelproperties/helpers/DmxAbilityPropertyHelpers.cpp, src-ui-wx/modelproperties/helpers/DmxComponentPropertyHelpers.cpp, src-ui-wx/modelproperties/adapters/PositionZoneDialog.cpp, src-core/models/DMX/DmxMovingHeadAdv.cpp, src-core/render/RenderEngine.cpp, src-ui-wx/preferences/OtherSettingsPanel.cpp); originally from manual chapters/chapter-four-tabs/models/dmx-model/dmx-moving-head-advance.md -->

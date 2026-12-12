@@ -20,7 +20,7 @@ On Windows and Linux the dialog lists its pages down the left side, each with an
 | [View](Preferences-View) | Icon, handle and palette sizes, Effect Assist, House Preview behaviour, zooming |
 | [Effects Grid](Effects-Grid) | Sequencer grid spacing, effect backgrounds, snapping, double-click and paste behaviour |
 | [Sequences](Preferences-Sequences) | Render on save, render cache, autosave, FSEQ format and folders, media folders, default view |
-| [Output](Preferences-Output) | Frame sync, network interface, duplicate frame suppression, API port, API edit approval and access |
+| [Output](Preferences-Output) | Frame sync, network interface, duplicate frame suppression, API port, API edit approval and access, SFX (flame, spark, CO2) output |
 | [Check Sequence](#check-sequence) | Turn individual Check Sequence warnings off |
 | [Random Effects](#random-effects) | Which effects **Create Random Effects** may use |
 | [Colors](Preferences-Colors) | The colours used in the sequencer and layout, and colour themes |
@@ -73,4 +73,4 @@ The **Effects Toolbar** section chooses which effects appear on the always-visib
 - [Other](Preferences-Other)
 - [Services](Preferences-Services)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (src-ui-wx/settings/XLightsConfigAdapter.cpp, src-ui-wx/preferences/xLightsPreferences.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-ui-wx/preferences/RandomEffectsSettingsPanel.cpp, src-ui-wx/preferences/ToolbarsSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-ui-wx/preferences/OutputSettingsPanel.cpp, src-ui-wx/settings/XLightsConfigAdapter.cpp, src-ui-wx/preferences/xLightsPreferences.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-ui-wx/preferences/RandomEffectsSettingsPanel.cpp, src-ui-wx/preferences/ToolbarsSettingsPanel.cpp); originally from manual chapters/chapter-five-menus/file/settings/README.md -->

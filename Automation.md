@@ -22,7 +22,7 @@ To connect Claude Code, for example:
 claude mcp add --transport http xlights http://127.0.0.1:49913/mcp
 ```
 
-The MCP server supports protocol versions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26, and answers with the client's own version when it supports it. Besides a general `xlights_command` tool that covers every command, it lists the common commands and every live-editing command as their own tools.
+The MCP server supports protocol versions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26, and answers with the client's own version when it supports it. Arguments a tool can't use come back as a tool error (*Invalid arguments: ...*) that the assistant can read and correct, rather than as a protocol error. Besides a general `xlights_command` tool that covers every command, it lists the common commands and every live-editing command as their own tools.
 
 ## Who May Change Things
 
@@ -99,6 +99,8 @@ Every command is listed in [xlDo Commands.txt](https://github.com/xLightsSequenc
 | **Music** | Analyse the audio: loudness, low/mid/high bands, beats, onsets and the song's strongest moments |
 | **Show** | Save and [render](Sequencer-Tab-Rendering) the sequence, turn output to the lights on and off, and report the show folder, open sequence and controllers |
 
+Pictures of a frame, of the layout and clips (`exportFrame`, `exportLayoutImage`, `exportClip`) are drawn on the GPU with the House Preview's own drawing, so they show pixel styles and sizes, DMX fixtures and meshes the way the House Preview does. Add `"renderer":"cpu"` to get the older picture with one dot per light at its exact colour, which is easier for seeing each light in a small picture and is the same on every computer. The reply says which drew the picture.
+
 Layout changes are refused while the layout is locked (for example in a collaboration session without live layout) or while you are dragging, typing in the properties or have an editor open.
 
 ## On iPad
@@ -120,4 +122,4 @@ Settings shows the address to connect to (MCP at `http://<the iPad's address>:49
 - [Live Collaboration](Live-Collaboration)
 - [Edit menu: what Undo covers](Menus-Edit#what-undo-covers)
 
-<!-- maintained-in-wiki: updated for xLights 2026.22 from source (README.txt, documentation/xlDo Commands.txt, src-ui-wx/preferences/OutputSettingsPanel.cpp, src-ui-wx/automation/AutomationConsent.cpp, src-ui-wx/automation/AutomationAgentBar.cpp, src-ui-wx/automation/xLightsMCPServer.cpp, src-ui-wx/sequencer/tabSequencer.cpp, src-iPad/App/FolderConfigView.swift); originally from manual new page -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (README.txt, documentation/xlDo Commands.txt, src-core/render/LayoutRaster.cpp, src-ui-wx/preferences/OutputSettingsPanel.cpp, src-ui-wx/automation/AutomationConsent.cpp, src-ui-wx/automation/AutomationAgentBar.cpp, src-ui-wx/automation/xLightsMCPServer.cpp, src-ui-wx/sequencer/tabSequencer.cpp, src-iPad/App/FolderConfigView.swift, src-core/render/AutomationService.cpp); originally from manual new page -->

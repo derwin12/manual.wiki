@@ -20,12 +20,16 @@ Use a [DMX model](DMX-Model) (moving head or other DMX-capable fixture) so chann
 
 For moving heads, the [Moving Head effect](Effect-MovingHead) gives higher-level pan/tilt/colour controls instead of raw channel values.
 
+> [!NOTE]
+> The DMX effect is the way to fire DMX Flame, Cold Spark and CO2 Jet models: pixel effects (Per Head, or effects on a group) don't fire them unless the model's **Allow Pixel Effects To Fire** is on. By default the arm or safety channel is held at its on value for the whole sequence, which overrides any value the DMX effect sets on that channel; set the model's **Arm Mode** / **Safety Mode** to **DMX Effect Only** to drive it from this effect instead. See [Fire machines and pixel effects](DMX-Effect-Models#fire-machines-and-pixel-effects).
+
 ## See Also
 
 - [Built-in Effects](Built-in-Effects)
 - [Moving Head Effect](Effect-MovingHead)
 - [Servo Effect](Effect-Servo)
 - [DMX Model](DMX-Model)
+- [DMX Fountain, Cold Spark, Flame, CO2 and Smoke Models](DMX-Effect-Models)
 - [Value Curves](Value-Curves)
 
-<!-- maintained-in-wiki: updated for xLights 2026.20 from source (resources/effectmetadata/DMX.json, src-core/effects/DMXEffect.cpp, src-ui-wx/effectpanels/DMXPanel.cpp); originally generated from effectmetadata -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (resources/effectmetadata/DMX.json, src-core/effects/DMXEffect.cpp, src-ui-wx/effectpanels/DMXPanel.cpp, src-core/models/DMX/DmxEmitter.cpp, src-core/render/RenderEngine.cpp); originally generated from effectmetadata -->

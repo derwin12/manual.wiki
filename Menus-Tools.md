@@ -70,6 +70,8 @@ A few of the checks that are easy to miss:
 | A single line, arch or other two-point model drawn "backwards", with the green start handle to the right of (or above) the blue end handle | Warning: effects render best with the green square on the left, or on the bottom |
 | A DMX model with a shutter channel whose **Shutter On Value** is 0, so the shutter is never held open and Auto Shutter can't work | Warning |
 | A DMX Fountain, Cold Spark, Flame, CO2 Jet or Smoke Machine whose rendered output breaks one of its hardware limits (see below) | Warning |
+| A DMX Servo or Servo 3D whose rendered output sends a pneumatic cylinder back mid-stroke, asks a servo to move faster than its **Travel Time (ms)**, moves more cylinders at once than an air supply's **Air Max**, or leaves a cylinder extended at the end. Render the sequence first. See [Check Sequence servo warnings](DMX-Model#check-sequence-servo-warnings) | Warning, in **Sequence Issues** |
+| A double-acting (**Pneumatic Double**) servo with no **Retract Channel**, or one past the model's last channel | Error, in **Model Checks** |
 | Two models on the same pixel of one LOR unit ID, or a model running past the last unit ID, on an FPP serial port using **LOR Enhanced** (see [LOR Enhanced on FPP](Coming-from-LOR#lor-enhanced-on-fpp)) | Error |
 
 #### Fountain, Cold Spark, Flame, CO2 and Smoke hardware limits
@@ -79,12 +81,14 @@ Check Sequence reads the rendered output of every [DMX Fountain, Cold Spark, Fla
 | Model | Warns when | Limit setting on the model |
 |---|---|---|
 | Fountain | A valve is switched too fast, or (with no valve channel) a pump is restarted too soon after it stopped | **Min Valve Cycle (ms)** / **Min Pump Restart (s)** |
-| Cold Spark | Sparks are fired while the arm channel is outside its window (disarmed), or before the machine has warmed up after arming | **Arm Window Min/Max**, **Warm-Up Time (s)** |
-| Flame | Fire while the safety channel is outside its window, fire from a model with no safety channel, a single burn too long, or burning too much of any minute | **Safety Window Min/Max**, **Require Safety**, **Max Burn (s)**, **Max Duty (%)** |
+| Cold Spark | Sparks are fired while the arm channel is outside its window (disarmed), or before the machine has warmed up after arming; a trigger too short for the machine to respond to; firing too long without a break; or a head firing again too soon after its last shot | **Arm Window Min/Max**, **Warm-Up Time (s)**, **Min Trigger (ms)**, **Max Fire (s)**, **Min Time Between Shots (s)** |
+| Flame | Fire while the safety channel is outside its window, fire from a model with no safety channel, a single burn too long, burning too much of any minute, or every head burning at once for too long | **Safety Window Min/Max**, **Require Safety**, **Max Burn (s)**, **Max Duty (%)**, **Max Burn, All Heads (s)** |
 | CO2 Jet | A valve opens again too soon, or a single blast is too long | **Min Valve Cycle (ms)**, **Max Blast (s)** |
 | Smoke Machine | A machine runs too long without a break | **Max Run (s)** |
 
 Setting a limit to 0 turns that check off. See [Check Sequence limits](DMX-Effect-Models#check-sequence-limits).
+
+Check Sequence also warns about every Flame, Cold Spark or CO2 Jet model that has **Allow Pixel Effects To Fire** on (any lit pixel from an effect on the model or a group it is in fires it), and about an arm or safety channel set to **Follows Fire** on a model that pixel effects can't fire. See [Fire machines and pixel effects](DMX-Effect-Models#fire-machines-and-pixel-effects).
 
 Some checks can be turned off on the **Check Sequence** page of [Preferences](File-Preferences) (for example duplicate universes across controllers, non-contiguous channels on a port, custom model size, transition times). Only turn a check off if you understand what it reports.
 
@@ -94,7 +98,7 @@ To check many sequences at once, run the **BatchCheckSequence** script from **To
 
 ### Cleanup File Locations
 
-Moves all the files used by the layout and the open sequence (audio, videos, pictures, shaders and so on) into the show folder and updates the references to point at them. This is useful before backing up or packaging, so nothing is left behind elsewhere on your computer.
+Moves all the files used by the layout and the open sequence (audio, videos, pictures, shaders, DMX gobo images and so on) into the show folder and updates the references to point at them. This is useful before backing up or packaging, so nothing is left behind elsewhere on your computer.
 
 A sequence must be open. You hear a bell when it finishes.
 
@@ -120,15 +124,20 @@ Batch Render re-renders many sequences in one go. Use it after a layout change s
 | **Folder** | With Recursive Search, limits the search to one subfolder |
 | Sequence list | Tick the sequences to render. Columns show the **Sequence** and its **Last Render Date**; click a heading to sort |
 | **Force High Definition** | Renders at full definition even if low-definition rendering is turned on |
+| **Check for Missing/Relocated Files** | On by default, and remembered. Checks each sequence for missing or relocated referenced files as it renders and lists them in the **Issues** column of the progress window. Untick it to skip the check, which can be slow on a show folder on a network drive or cloud storage |
 
-Right-click the list for **Select All**, **Select None**, **Select Highlighted**, **Deselect Highlighted** and **Select From FPP Playlist**, which asks for an FPP device and one of its playlists and ticks the sequences in that playlist.
+Right-click the list for **Select All**, **Select None**, **Select Highlighted**, **Deselect Highlighted**, **Select All In "*folder*"** (ticks every sequence in the same folder as the one you right-clicked; **Select All In Root Folder** for the show folder itself) and **Select From FPP Playlist**, which asks for an FPP device and one of its playlists and ticks the sequences in that playlist.
 
-Click **Ok** to start. A **Batch Render** window lists each sequence with its status (**Waiting**, **Rendering...**, **Rendered** with the time taken, or **Failed** with the reason), the overall progress, elapsed time and time left. **Stop** abandons the sequence being rendered (its fseq isn't saved) and skips the rest; **Copy Results** copies the list to the clipboard. The main window stays usable during the batch; choosing Batch Render again brings the window back.
+Click **Ok** to start. A **Batch Render** window lists each sequence with its status (**Waiting**, **Rendering...**, **Rendered** with the time taken, or **Failed** with the reason), the overall progress, elapsed time and time left. The **Issues** column lists problems found as each sequence is opened: a file it uses that can't be found (**Missing:** *file*) or a file found somewhere other than where the sequence says (**Relocated:** *old path* -> *new path*). Rows with issues are shown in the warning colour while they render. **Stop** abandons the sequence being rendered (its fseq isn't saved) and skips the rest; **Copy Results** copies the list, including the issues, to the clipboard. The main window stays usable during the batch; choosing Batch Render again brings the window back.
 
 > [!TIP]
 > Tick **Bell on render completion or error** in **Preferences › Effects Grid** to hear a bell when the batch finishes or a render fails. The log also records how long the batch took and whether it finished or was cancelled.
 
+![Batch Render with the list right-click menu open](images/sequencer/batch-render-dialog.png)
+
 ![Batch Render progress window](images/menus/batch-render-progress.png)
+
+<!-- SCREENSHOT: Batch Render progress window with the Issues column filled in for a sequence with a missing file -->
 
 ### FPP Connect
 
@@ -261,4 +270,4 @@ Reads the xLights log files to find the show folders you have opened before and 
 - [FPP Connect](FPP-Connect)
 - [Lua Scripting](Lua-Scripting)
 
-<!-- maintained-in-wiki: updated for xLights 2026.22 from source (src-core/models/DMX/DmxEmitter.cpp, src-core/models/DMX/DmxFountain.cpp, src-core/models/DMX/DmxColdSpark.cpp, src-core/models/DMX/DmxFlame.cpp, src-core/models/DMX/DmxCO2.cpp, src-core/models/DMX/DmxSmoke.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/sequencer/MovingHeadSongDialog.cpp, src-core/diagnostics/CheckSequenceReport.cpp, src-ui-wx/setup/MultiControllerUploadDialog.cpp, src-ui-wx/diagnostics/ShowFolderSearchDialog.cpp, src-ui-wx/import_export/VendorMusicDialog.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-core/diagnostics/SequenceChecker.cpp, src-core/models/DMX/DmxModel.cpp, src-core/controllers/ControllerUploadData.cpp, src-ui-wx/import_export/ExportSettings.cpp); originally from manual chapters/chapter-five-menus/tools/README.md -->
+<!-- maintained-in-wiki: updated for xLights 2026.23 from source (src-core/models/DMX/DmxEmitter.cpp, src-ui-wx/modelproperties/adapters/DmxColdSparkPropertyAdapter.cpp, src-ui-wx/modelproperties/adapters/DmxFlamePropertyAdapter.cpp, src-ui-wx/wxsmith/BatchRenderDialog.wxs, src-core/models/DMX/DmxFountain.cpp, src-core/models/DMX/DmxColdSpark.cpp, src-core/models/DMX/DmxFlame.cpp, src-core/models/DMX/DmxCO2.cpp, src-core/models/DMX/DmxSmoke.cpp, src-ui-wx/xLightsMain.cpp, src-ui-wx/sequencer/BatchRenderDialog.cpp, src-ui-wx/sequencer/BatchRenderProgressDialog.cpp, src-ui-wx/sequencer/MovingHeadSongDialog.cpp, src-core/diagnostics/CheckSequenceReport.cpp, src-ui-wx/setup/MultiControllerUploadDialog.cpp, src-ui-wx/diagnostics/ShowFolderSearchDialog.cpp, src-ui-wx/import_export/VendorMusicDialog.cpp, src-ui-wx/preferences/CheckSequenceSettingsPanel.cpp, src-core/diagnostics/SequenceChecker.cpp, src-core/models/DMX/DmxModel.cpp, src-core/controllers/ControllerUploadData.cpp, src-ui-wx/import_export/ExportSettings.cpp, src-core/models/DMX/ServoMotion.cpp, src-core/models/DMX/DmxServo.cpp); originally from manual chapters/chapter-five-menus/tools/README.md -->
